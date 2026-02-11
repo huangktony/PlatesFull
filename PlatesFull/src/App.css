@@ -925,6 +925,16 @@
   font-size: 0.95rem;
 }
 
+.auth-error {
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  background: rgba(200, 60, 50, 0.1);
+  border: 1px solid rgba(200, 60, 50, 0.3);
+  border-radius: var(--radius);
+  color: #c22;
+  font-size: 0.9rem;
+}
+
 .auth-form .form-row {
   margin-bottom: var(--space-lg);
 }
