@@ -8,8 +8,8 @@ const NAV_LINKS = [
   { label: 'Enquiry', to: '/enquiry' },
 ]
 
-const SUPPORTED_CITIES =
-  'London, Manchester, Birmingham, Leeds, Bristol, Edinburgh, Glasgow, Liverpool, Sheffield, Newcastle'
+const SUPPORTED_CITIES = "Austin, Cedar Park, Dripping Springs, Elgin, Georgetown, Leander, Liberty Hill, Manchaca, Paris";
+  
 
 export default function Footer() {
   return (

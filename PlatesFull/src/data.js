@@ -317,23 +317,31 @@ export const MENU_DETAIL = {
 
 export const FAQ_ITEMS = [
     {
-        q: "Are chefs verified?",
-        a: "Yes. Every chef on Platesfull is vetted, insured, and has passed our background checks. We also collect and display real customer reviews.",
+        q: "What's included? ",
+        a: "For Dinner Parties, pricing includes groceries, cooking, serving, and cleanup. Some chefs may bring additional staff depending on the service. Travel-related charges (if applicable) are discussed upfront. ",
     },
     {
-        q: "What if I need to cancel?",
-        a: "Cancellation policies depend on the chef and how close you are to the booking date. Full details are shown before you confirm. We recommend cancelling at least 48 hours ahead where possible.",
+        q: "Can I customize the menu?",
+        a: "Absolutely! You can customize the menu and share preferences with the chef during the booking process.",
     },
     {
-        q: "Do chefs bring ingredients?",
-        a: "Yes. Unless you prefer to supply your own, your chef will shop for fresh ingredients. Ingredient costs can be included in the quote or itemised separately.",
+        q: "What types of events does Platesfull cater to?",
+        a: "Our chefs specialize in:In-home dinner parties, Birthday & anniversary celebrations, Brunches, Wine-paired dinners, Holiday gatherings, Corporate & team events, Private cooking classes. ",
     },
     {
-        q: "Do I need to tip?",
-        a: "Tipping is never required but always appreciated if you had a great experience. Any tip goes directly to the chef.",
+        q: "Can I chat with the chef?",
+        a: "Yes! You can chat with the chef after booking your event. If you haven’t booked yet, use the “Message Chef” option to ask questions or share event details. ",
     },
     {
-        q: "What kitchen setup is required?",
-        a: "A standard home kitchen with oven, hob, fridge, and basic equipment is enough. Your chef will confirm any specific needs (e.g. blender, stand mixer) when you book.",
+        q: "Where is Platesfull available?",
+        a: "Platesfull currently serves multiple cities across Texas, San Diego, New York, New Jersey, Ashburn and select other markets. Availability depends on chef coverage in your area. If we don’t have a local chef, some chefs may travel based on availability. ",
+    },
+    {
+        q: "Do I have to tip the chef?",
+        a: "Tipping on Platesfull is completely optional. We believe chefs are skilled professionals and should charge what they deserve for their services. Our pricing is designed to be fair and transparent, so tipping is never expected—only appreciated if you feel the experience went above and beyond.",
+    },
+    {
+        q: "How are chef's vetted?",
+        a: "Chefs go through a vetting process that may include: • Experience review • Portfolio or menu samples • Background checks (where applicable) • Interview and quality assessment ",
     },
 ];

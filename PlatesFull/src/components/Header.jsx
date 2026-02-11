@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { label: 'Our Menus', to: '/menus' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Enquiry', to: '/enquiry' },
+  { label: 'FAQ', to: '/faq' },
 ]
 
 export default function Header() {
