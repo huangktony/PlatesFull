@@ -1,0 +1,55 @@
+{
+    "name": "platesfull-api",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "PlatesFull Backend API",
+    "main": "dist/index.js",
+    "scripts": {
+        "dev": "ts-node-dev --respawn --transpile-only -r tsconfig-paths/register src/index.ts",
+        "build": "tsc && tsc-alias",
+        "start": "node dist/index.js",
+        "lint": "eslint . --ext .ts",
+        "format": "prettier --write .",
+        "type-check": "tsc --noEmit",
+        "prepare": "husky install"
+    },
+    "keywords": [
+        "express",
+        "typescript",
+        "api"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "express": "^5.1.0",
+        "cors": "^2.8.5",
+        "helmet": "^8.0.0",
+        "express-rate-limit": "^7.1.5",
+        "dotenv": "^17.2.3",
+        "@supabase/supabase-js": "^2.39.0",
+        "jsonwebtoken": "^9.0.2"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.0",
+        "@types/cors": "^2.8.17",
+        "@types/node": "^22.0.0",
+        "@types/jsonwebtoken": "^9.0.5",
+        "@typescript-eslint/eslint-plugin": "^8.0.0",
+        "@typescript-eslint/parser": "^8.0.0",
+        "eslint": "^9.0.0",
+        "typescript-eslint": "^8.0.0",
+        "prettier": "^3.0.0",
+        "typescript": "^5.9.3",
+        "ts-node-dev": "^2.0.0",
+        "tsconfig-paths": "^4.2.0",
+        "tsc-alias": "^1.8.10",
+        "husky": "^9.0.0",
+        "lint-staged": "^15.0.0"
+    },
+    "lint-staged": {
+        "*.ts": [
+            "eslint --fix",
+            "prettier --write"
+        ]
+    }
+}
