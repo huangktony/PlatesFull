@@ -939,6 +939,45 @@
   margin-bottom: var(--space-lg);
 }
 
+.form-row-phone .form-label { display: block; }
+.form-phone-wrap {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: stretch;
+}
+.form-input-phone-prefix {
+  width: 4.5rem;
+  flex-shrink: 0;
+}
+.form-input-phone {
+  flex: 1;
+  min-width: 0;
+}
+.form-row-checkbox { margin-bottom: var(--space-lg); }
+.form-row-checkbox .form-option { font-size: 0.95rem; }
+.form-row-recaptcha { margin-bottom: var(--space-lg); }
+.recaptcha-placeholder {
+  padding: var(--space-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+.form-select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.form-select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
 .auth-footer {
   text-align: center;
   margin-top: var(--space-lg);
