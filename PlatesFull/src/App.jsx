@@ -11,6 +11,7 @@ import Login from './pages/Login'
 import SignUp from './pages/SignUp'
 import ChefSignUp from './pages/ChefSignUp'
 import FAQ from './pages/FAQ'
+import GetQuote from './pages/GetQuote'
 import './App.css'
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="menus/:id" element={<MenuDetail />} />
         <Route path="pricing" element={<Pricing />} />
         <Route path="enquiry" element={<Enquiry />} />
+        <Route path="get-quote" element={<GetQuote />} />
         <Route path="faq" element={<FAQ />} />
         <Route path="login" element={<Login />} />
         <Route path="signup" element={<SignUp />} />

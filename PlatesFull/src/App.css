@@ -812,6 +812,106 @@
 
 .enquiry-actions .btn + .btn { margin-left: auto; }
 
+/* GetQuote form step styles */
+.form-step-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--space-xs);
+}
+
+.form-step-desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 var(--space-lg);
+}
+
+/* Calendar inside GetQuote page */
+.quote-calendar {
+  width: 100%;
+  max-width: 350px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-body);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+
+.quote-calendar .react-calendar__navigation {
+  display: flex;
+  height: 44px;
+  margin-bottom: 0.5em;
+  background: transparent;
+}
+
+.quote-calendar .react-calendar__navigation button {
+  min-width: 44px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  border: none;
+  cursor: pointer;
+}
+
+.quote-calendar .react-calendar__navigation button:enabled:hover,
+.quote-calendar .react-calendar__navigation button:enabled:focus {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.quote-calendar .react-calendar__month-view__weekdays {
+  color: var(--color-text-muted);
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.quote-calendar .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+.quote-calendar .react-calendar__tile {
+  padding: 10px 6px;
+  background: none;
+  text-align: center;
+  line-height: 16px;
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  color: var(--color-text);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.quote-calendar .react-calendar__tile:disabled {
+  background-color: transparent;
+  color: var(--color-border);
+  cursor: default;
+}
+
+.quote-calendar .react-calendar__tile:enabled:hover,
+.quote-calendar .react-calendar__tile:enabled:focus {
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.quote-calendar .react-calendar__tile--now {
+  background: transparent;
+  color: var(--color-accent);
+  font-weight: 700;
+  border: 1px solid var(--color-accent);
+}
+
+.quote-calendar .react-calendar__tile--active {
+  background: var(--color-accent) !important;
+  color: white !important;
+}
+
 /* Pricing */
 .pricing-layout {
   display: grid;

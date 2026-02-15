@@ -45,8 +45,8 @@ export default function Home() {
             From weekly meals to elegant dinners — your chef, your kitchen, your rules.
           </p>
           <div className="hero-ctas">
-            <Link to="/enquiry" className="btn btn-primary btn-lg">
-              Get Started
+            <Link to="/get-quote" className="btn btn-primary btn-lg">
+              Get a Quote
             </Link>
             <Link to="/chefs" className="btn btn-primary btn-lg">
               Find My Local Chef

@@ -22,8 +22,8 @@ export default function Footer() {
             </Link>
             <p className="site-footer-tagline">Your chef, your kitchen, your rules.</p>
             <div className="site-footer-contact">
-              <a href="mailto:hello@platesfull.com">hello@platesfull.com</a>
-              <a href="tel:+4402012345678">+44 (0)20 1234 5678</a>
+              <a href="mailto:info@platesfull.com">info@platesfull.com</a>
+              <a href="tel:+15122560732">+1 (512) 256-0732</a>
             </div>
           </div>
           <div className="site-footer-links">
