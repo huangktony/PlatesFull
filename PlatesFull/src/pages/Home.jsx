@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CHEFS } from '../data'
+import { fetchChefs, getChefImageUrl } from '../lib/chefs'
+import { isSupabaseConfigured } from '../lib/supabase'
 
 const SEARCH_OPTIONS = ['Party', 'Weekly Meal Prep', 'Private Dinner', 'Event']
 const VALUE_PROPS = [
@@ -31,8 +33,19 @@ const TESTIMONIALS = [
   { quote: 'The best anniversary dinner we could have asked for. Professional and delicious.', author: 'Emma L.', location: 'Birmingham', stars: 5 },
 ]
 
+const FEATURED_LIMIT = 6
+
 export default function Home() {
   const [search, setSearch] = useState({ what: '', location: '' })
+  const [featuredChefs, setFeaturedChefs] = useState(CHEFS.slice(0, FEATURED_LIMIT))
+
+  useEffect(() => {
+    if (isSupabaseConfigured()) {
+      fetchChefs().then(({ chefs }) => {
+        if (chefs?.length) setFeaturedChefs(chefs.slice(0, FEATURED_LIMIT))
+      })
+    }
+  }, [])
 
   return (
     <>
@@ -101,11 +114,15 @@ export default function Home() {
             Hand-picked professionals ready to bring restaurant-quality food to your home.
           </p>
           <div className="chef-grid">
-            {CHEFS.map((chef) => (
+            {featuredChefs.map((chef) => (
               <article key={chef.id} className="chef-card card">
                 <Link to={`/chefs/${chef.id}`} className="chef-card-link">
                   <div className="chef-card-image-wrap">
-                    <img src={chef.image} alt="" className="chef-card-image" />
+                    <img
+                      src={getChefImageUrl(chef.image) || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=600&fit=crop'}
+                      alt=""
+                      className="chef-card-image"
+                    />
                   </div>
                   <div className="chef-card-body">
                     <h3 className="chef-card-name">{chef.name}</h3>
@@ -116,7 +133,7 @@ export default function Home() {
                       ))}
                     </div>
                     <p className="chef-card-location">{chef.location}</p>
-                    <p className="chef-card-min">From £{chef.minPrice}</p>
+                    <p className="chef-card-min">From {chef.currency || '£'}{chef.minPrice}</p>
                     <span className="chef-card-cta">View Profile</span>
                   </div>
                 </Link>

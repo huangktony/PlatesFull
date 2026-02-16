@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CHEFS, CITIES, CUISINES } from '../data'
+import { fetchChefs, getChefImageUrl } from '../lib/chefs'
+import { isSupabaseConfigured } from '../lib/supabase'
 
 const SERVICE_TYPES = ['Party', 'Weekly Meal Prep', 'Private Dinner', 'Event']
 
@@ -10,11 +12,33 @@ export default function OurChefs() {
   const [budgetMin, setBudgetMin] = useState(50)
   const [budgetMax, setBudgetMax] = useState(200)
   const [service, setService] = useState('')
+  const [chefs, setChefs] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  const filteredChefs = CHEFS.filter((chef) => {
+  useEffect(() => {
+    if (isSupabaseConfigured()) {
+      setLoading(true)
+      setError(null)
+      fetchChefs()
+        .then(({ chefs: list, error: err }) => {
+          setError(err?.message ?? null)
+          // Use Supabase chefs when we have any; if no error but empty, show static data so the page isn’t empty
+          setChefs(err ? [] : (list?.length ? list : CHEFS))
+        })
+        .finally(() => setLoading(false))
+    } else {
+      setChefs(CHEFS)
+      setLoading(false)
+    }
+  }, [])
+
+  const filteredChefs = chefs.filter((chef) => {
     if (city && chef.location !== city) return false
     if (cuisine && !chef.cuisines.includes(cuisine)) return false
-    if (chef.minPrice < budgetMin || chef.minPrice > budgetMax) return false
+    // Only filter by budget when chef has a meaningful min price (0 or null = show in any budget)
+    const min = chef.minPrice ?? 0
+    if (min > 0 && (min < budgetMin || min > budgetMax)) return false
     return true
   })
 
@@ -102,31 +126,53 @@ export default function OurChefs() {
 
       <section className="section">
         <div className="container">
-          <div className="chef-grid">
-            {filteredChefs.map((chef) => (
-              <article key={chef.id} className="chef-card card">
-                <Link to={`/chefs/${chef.id}`} className="chef-card-link">
-                  <div className="chef-card-image-wrap">
-                    <img src={chef.image} alt="" className="chef-card-image" />
-                    <span className="chef-card-badge">{chef.experience}</span>
-                  </div>
-                  <div className="chef-card-body">
-                    <h3 className="chef-card-name">{chef.name}</h3>
-                    <p className="chef-card-tagline">{chef.headline}</p>
-                    <div className="chef-card-cuisines">
-                      {chef.cuisines.map((c) => (
-                        <span key={c} className="chef-tag">{c}</span>
-                      ))}
-                    </div>
-                    <p className="chef-card-min">From £{chef.minPrice}</p>
-                    <span className="chef-card-cta">View Full Profile</span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-          {filteredChefs.length === 0 && (
-            <p className="no-results">No chefs match your filters. Try adjusting your criteria.</p>
+          {error && (
+            <div className="chef-load-error" role="alert">
+              <strong>Could not load chefs</strong>
+              <pre className="chef-load-error-detail">{error}</pre>
+              <p className="chef-load-error-hint">Check the browser console (F12 → Console) for full error details.</p>
+            </div>
+          )}
+          {loading && (
+            <p className="no-results">Loading chefs…</p>
+          )}
+          {!loading && !error && (
+            <>
+              <div className="chef-grid">
+                {filteredChefs.map((chef) => (
+                  <article key={chef.id} className="chef-card card">
+                    <Link to={`/chefs/${chef.id}`} className="chef-card-link">
+                      <div className="chef-card-image-wrap">
+                        <img
+                          src={getChefImageUrl(chef.image) || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=600&fit=crop'}
+                          alt=""
+                          className="chef-card-image"
+                        />
+                        {chef.experience && (
+                          <span className="chef-card-badge">{chef.experience}</span>
+                        )}
+                      </div>
+                      <div className="chef-card-body">
+                        <h3 className="chef-card-name">{chef.name}</h3>
+                        <p className="chef-card-tagline">{chef.headline}</p>
+                        <div className="chef-card-cuisines">
+                          {chef.cuisines.map((c) => (
+                            <span key={c} className="chef-tag">{c}</span>
+                          ))}
+                        </div>
+                        <p className="chef-card-min">
+                          From {chef.currency || '£'}{chef.minPrice}
+                        </p>
+                        <span className="chef-card-cta">View Full Profile</span>
+                      </div>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+              {filteredChefs.length === 0 && (
+                <p className="no-results">No chefs match your filters. Try adjusting your criteria.</p>
+              )}
+            </>
           )}
         </div>
       </section>
