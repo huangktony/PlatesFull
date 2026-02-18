@@ -53,13 +53,13 @@ export default function Home() {
         <div className="hero-bg" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&h=800&fit=crop)' }} aria-hidden />
         <div className="hero-overlay" />
         <div className="container hero-inner">
-          <h1 className="hero-title">Hire a Personal Chef for Your Home</h1>
+          <h1 className="hero-title">Your Chef, Your Kitchen, Your Rules.</h1>
           <p className="hero-tagline">
-            From weekly meals to elegant dinners — your chef, your kitchen, your rules.
+            Hire a personal chef for events, parties, and any occasion!
           </p>
           <div className="hero-ctas">
-            <Link to="/get-quote" className="btn btn-primary btn-lg">
-              Get a Quote
+            <Link to="/enquiry" className="btn btn-primary btn-lg">
+              Book Now
             </Link>
             <Link to="/chefs" className="btn btn-primary btn-lg">
               Find My Local Chef

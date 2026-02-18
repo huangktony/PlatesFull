@@ -5,8 +5,6 @@ import OurChefs from './pages/OurChefs'
 import ChefProfile from './pages/ChefProfile'
 import OurMenus from './pages/OurMenus'
 import MenuDetail from './pages/MenuDetail'
-import Pricing from './pages/Pricing'
-import Enquiry from './pages/Enquiry'
 import Login from './pages/Login'
 import SignUp from './pages/SignUp'
 import ChefSignUp from './pages/ChefSignUp'
@@ -23,7 +21,6 @@ export default function App() {
         <Route path="chefs/:id" element={<ChefProfile />} />
         <Route path="menus" element={<OurMenus />} />
         <Route path="menus/:id" element={<MenuDetail />} />
-        <Route path="pricing" element={<Pricing />} />
         <Route path="enquiry" element={<GetQuote />} />
         <Route path="get-quote" element={<GetQuote />} />
         <Route path="faq" element={<FAQ />} />
