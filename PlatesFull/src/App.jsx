@@ -24,7 +24,7 @@ export default function App() {
         <Route path="menus" element={<OurMenus />} />
         <Route path="menus/:id" element={<MenuDetail />} />
         <Route path="pricing" element={<Pricing />} />
-        <Route path="enquiry" element={<Enquiry />} />
+        <Route path="enquiry" element={<GetQuote />} />
         <Route path="get-quote" element={<GetQuote />} />
         <Route path="faq" element={<FAQ />} />
         <Route path="login" element={<Login />} />
