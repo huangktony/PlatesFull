@@ -243,6 +243,10 @@
   border-top: 1px solid var(--color-border);
 }
 
+.section-why {
+  padding-top: var(--space-lg);
+}
+
 .section-cta {
   text-align: center;
   margin-top: var(--space-xl);
@@ -306,6 +310,8 @@
 /* Search section */
 .search-section {
   margin-top: -3rem;
+  padding-top: 6rem;
+  padding-bottom: var(--space-lg);
   position: relative;
   z-index: 2;
 }
