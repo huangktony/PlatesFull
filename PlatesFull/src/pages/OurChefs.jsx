@@ -10,7 +10,7 @@ export default function OurChefs() {
   const [city, setCity] = useState('')
   const [cuisine, setCuisine] = useState('')
   const [budgetMin, setBudgetMin] = useState(50)
-  const [budgetMax, setBudgetMax] = useState(200)
+  const [budgetMax, setBudgetMax] = useState(1000)
   const [service, setService] = useState('')
   const [chefs, setChefs] = useState([])
   const [loading, setLoading] = useState(true)
@@ -25,6 +25,7 @@ export default function OurChefs() {
           setError(err?.message ?? null)
           // Use Supabase chefs when we have any; if no error but empty, show static data so the page isn’t empty
           setChefs(err ? [] : (list?.length ? list : CHEFS))
+          console.log("Fetched chefs:", { chefs: list, error: err });
           for (let chef of list) {
             if (chef.cuisines) {
               Cuisines.getAll().then((allCuisines) => {
@@ -37,7 +38,7 @@ export default function OurChefs() {
             }
           }
         })
-        .finally(() => setLoading(false))
+        .finally(() => {setLoading(false);})
     } else {
       setChefs(CHEFS)
       setLoading(false)
@@ -46,7 +47,7 @@ export default function OurChefs() {
 
   const filteredChefs = chefs.filter((chef) => {
     if (city && chef.location !== city) return false
-    if (cuisine && !chef.cuisines.includes(cuisine)) return false
+    if (cuisine && !cuisines[chef.id]?.includes(cuisine)) return false
     // Only filter by budget when chef has a meaningful min price (0 or null = show in any budget)
     const min = chef.minPrice ?? 0
     if (min > 0 && (min < budgetMin || min > budgetMax)) return false
