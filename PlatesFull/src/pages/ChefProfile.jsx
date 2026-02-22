@@ -3,12 +3,16 @@ import { useState, useEffect } from 'react'
 import { CHEFS } from '../data'
 import { fetchChefById, getChefImageUrl } from '../lib/chefs'
 import { isSupabaseConfigured } from '../lib/supabase'
-
+import { Cuisines } from '../lib/cuisines'
+import { City } from '../lib/city'
+import { DollarSignIcon, LocationEditIcon } from 'lucide-react'
 export default function ChefProfile() {
   const { id } = useParams()
   const [chef, setChef] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [cuisines, setCuisines] = useState([])
+  const [locations, setLocations] = useState([])
 
   useEffect(() => {
     if (isSupabaseConfigured()) {
@@ -18,6 +22,30 @@ export default function ChefProfile() {
         .then(({ chef: c, error: err }) => {
           setChef(c ?? null)
           setError(err?.message ?? null)
+          console.log(`Fetched chef ${id}:`, { chef: c, error: err }); 
+
+          if (c?.cuisines) {
+              Cuisines.getAll().then((allCuisines) => {
+                  const chefCuisineNames = c.cuisines
+                      .map((id) => allCuisines.find((c) => c.cuisinesID == parseInt(id)))
+                      .filter(Boolean)
+                      .map((c) => c.cuisinesName);
+                  console.log("Cuisine Names" + chefCuisineNames);
+                  setCuisines(chefCuisineNames);
+              });
+          }
+          
+          console.log("Chef city IDs:", c?.cityIds);
+          if (c?.cityIds) {
+              console.log(c.cityIds)
+              City.getAll().then((allCities) => {
+                  const chefCityNames = c.cityIds
+                      .map((id) => allCities.find((c) => c.cityID == parseInt(id)))
+                      .filter(Boolean)
+                      .map((c) => c.cityName);
+                  setLocations(chefCityNames);
+              });
+          }
         })
         .finally(() => setLoading(false))
     } else {
@@ -68,11 +96,11 @@ export default function ChefProfile() {
           <p className="chef-hero-headline">{chef.headline}</p>
           <p className="chef-hero-location">{chef.location}</p>
           <div className="chef-hero-tags">
-            {chef.cuisines.map((c) => (
+            {cuisines.map((c) => (
               <span key={c} className="chef-tag">{c}</span>
             ))}
           </div>
-          <p className="chef-hero-price">From {chef.currency || '£'}{chef.minPrice} per booking</p>
+          <span className="chef-hero-price flex gap-2">Minimum <DollarSignIcon className="chef-hero-price-icon" /> <div>{chef.minPrice}</div> per booking</span>
           <Link to={`/enquiry?chef=${chef.id}`} className="btn btn-primary btn-lg">
             Book Now
           </Link>
@@ -123,6 +151,22 @@ export default function ChefProfile() {
             </div>
           </section>
         )}
+
+        <section className="section profile-section">
+          {locations.length > 0 && (
+              <>
+                  <h2 className="section-title">Available Locations</h2>
+                  <div className="flex flex-wrap gap-2 text-sm text-gray-600">
+                      {locations.map((c) => (
+                          <span key={c} className="flex items-center gap-1 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
+                              <LocationEditIcon size={14} />
+                              <span>{c}</span>
+                          </span>
+                      ))}
+                  </div>
+              </>
+          )}
+        </section>
 
         <section className="section profile-section availability-preview">
           <h2 className="section-title">Availability</h2>

@@ -5,7 +5,12 @@ export default function OurMenus() {
   return (
     <div className="page page-menus">
       <header className="page-header hero-menus">
-        <div className="hero-menus-bg" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=600&fit=crop)' }} aria-hidden />
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=600&fit=crop"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+          fetchPriority="high"
+        />
         <div className="hero-menus-overlay" />
         <div className="container hero-menus-inner">
           <h1 className="page-title">Explore Our Chef Experiences</h1>
@@ -22,7 +27,7 @@ export default function OurMenus() {
               <article key={exp.id} className="menu-experience-card card">
                 <Link to={`/menus/${exp.id}`} className="menu-experience-link">
                   <div className="menu-experience-image-wrap">
-                    <img src={exp.image} alt="" />
+                    <img src={exp.image} alt="" loading="lazy" decoding="async" />
                   </div>
                   <div className="menu-experience-body">
                     <h3 className="menu-experience-title">{exp.title}</h3>

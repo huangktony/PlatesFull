@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { CHEFS, CITIES, CUISINES } from '../data'
 import { fetchChefs, getChefImageUrl } from '../lib/chefs'
 import { isSupabaseConfigured } from '../lib/supabase'
-
+import { Cuisines } from '../lib/cuisines'
 const SERVICE_TYPES = ['Party', 'Weekly Meal Prep', 'Private Dinner', 'Event']
 
 export default function OurChefs() {
@@ -15,7 +15,7 @@ export default function OurChefs() {
   const [chefs, setChefs] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-
+  const [cuisines, setCuisines] = useState({}); 
   useEffect(() => {
     if (isSupabaseConfigured()) {
       setLoading(true)
@@ -25,6 +25,17 @@ export default function OurChefs() {
           setError(err?.message ?? null)
           // Use Supabase chefs when we have any; if no error but empty, show static data so the page isn’t empty
           setChefs(err ? [] : (list?.length ? list : CHEFS))
+          for (let chef of list) {
+            if (chef.cuisines) {
+              Cuisines.getAll().then((allCuisines) => {
+                const chefCuisineNames = chef.cuisines
+                  .map((id) => allCuisines.find((c) => c.cuisinesID == parseInt(id)))
+                  .filter(Boolean)
+                  .map((c) => c.cuisinesName);
+                setCuisines(prev => ({ ...prev, [chef.id]: chefCuisineNames }));
+              });
+            }
+          }
         })
         .finally(() => setLoading(false))
     } else {
@@ -156,7 +167,7 @@ export default function OurChefs() {
                         <h3 className="chef-card-name">{chef.name}</h3>
                         <p className="chef-card-tagline">{chef.headline}</p>
                         <div className="chef-card-cuisines">
-                          {chef.cuisines.map((c) => (
+                          {cuisines[chef.id]?.map((c) => (
                             <span key={c} className="chef-tag">{c}</span>
                           ))}
                         </div>

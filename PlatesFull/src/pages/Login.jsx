@@ -47,7 +47,7 @@ export default function Login() {
           <p className="login-subtitle">Log in to your account</p>
 
           {success && (
-            <p style={{ color: 'green', textAlign: 'center' }}>Login successful!</p>
+            <p className="text-green-600 text-center">Login successful!</p>
           )}
 
           <form className="login-form" onSubmit={handleSubmit} noValidate>

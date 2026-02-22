@@ -35,7 +35,7 @@ export default function Enquiry() {
     return (
       <div className="page page-enquiry">
         <div className="container section">
-          <div className="success-card card" style={{ maxWidth: 480, margin: '0 auto', padding: 'var(--space-2xl)', textAlign: 'center' }}>
+          <div className="success-card card max-w-120 mx-auto p-12 text-center">
             <h2 className="section-title">Enquiry sent</h2>
             <p className="page-subtitle">
               Thank you. We’ll match you with a chef and get back to you within 24 hours.

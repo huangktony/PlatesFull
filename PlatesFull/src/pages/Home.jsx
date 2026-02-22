@@ -1,5 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { CHEFS } from '../data'
+import { fetchChefs, getChefImageUrl } from '../lib/chefs'
+import { isSupabaseConfigured } from '../lib/supabase'
+import { Cuisines } from '../lib/cuisines'
 
 const SEARCH_OPTIONS = ['Party', 'Weekly Meal Prep', 'Private Dinner', 'Event']
 const VALUE_PROPS = [
@@ -32,6 +36,26 @@ const TESTIMONIALS = [
 
 export default function Home() {
   const [search, setSearch] = useState({ what: '', location: '' })
+  const [featuredChefs, setFeaturedChefs] = useState(CHEFS.slice(0, FEATURED_LIMIT))
+  const [cuisines, setCuisines] = useState({});
+  useEffect(() => {
+    if (isSupabaseConfigured()) {
+      fetchChefs().then(({ chefs }) => {
+        if (chefs?.length) setFeaturedChefs(chefs.slice(0, FEATURED_LIMIT))
+        for (let chef of list) {
+            if (chef.cuisines) {
+              Cuisines.getAll().then((allCuisines) => {
+                const chefCuisineNames = chef.cuisines
+                  .map((id) => allCuisines.find((c) => c.cuisinesID == parseInt(id)))
+                  .filter(Boolean)
+                  .map((c) => c.cuisinesName);
+                setCuisines(prev => ({ ...prev, [chef.id]: chefCuisineNames }));
+              });
+            }
+          }
+        }) 
+    }
+  }, [])
 
   return (
     <>
@@ -93,7 +117,46 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-why">
+      <section className="section section-alt">
+        <div className="container">
+          <h2 className="section-title">Featured Chefs</h2>
+          <p className="section-subtitle">
+            Hand-picked professionals ready to bring restaurant-quality food to your home.
+          </p>
+          <div className="chef-grid">
+            {featuredChefs.map((chef) => (
+              <article key={chef.id} className="chef-card card">
+                <Link to={`/chefs/${chef.id}`} className="chef-card-link">
+                  <div className="chef-card-image-wrap">
+                    <img
+                      src={getChefImageUrl(chef.image) || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=600&fit=crop'}
+                      alt=""
+                      className="chef-card-image"
+                    />
+                  </div>
+                  <div className="chef-card-body">
+                    <h3 className="chef-card-name">{chef.name}</h3>
+                    <p className="chef-card-tagline">{chef.headline}</p>
+                    <div className="chef-card-cuisines">
+                     {cuisines[chef.id]?.map((c) => (
+                            <span key={c} className="chef-tag">{c}</span>
+                          ))}
+                    </div>
+                    <p className="chef-card-location">{chef.location}</p>
+                    <p className="chef-card-min">From {chef.currency || '£'}{chef.minPrice}</p>
+                    <span className="chef-card-cta">View Profile</span>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+          <div className="section-cta">
+            <Link to="/chefs" className="btn btn-secondary">View all chefs</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <h2 className="section-title">Why Platesfull?</h2>
           <div className="value-grid">

@@ -1,62 +1,12 @@
-import { supabase } from "@/lib/supabase";
-
-export const CuisineEnum = {
-    BBQ: 1,
-    American: 2,
-    Brazilian: 3,
-    British: 4,
-    Brunch: 5,
-    Caribbean: 6,
-    Chinese: 7,
-    Christmas: 8,
-    "Fine Dining": 9,
-    French: 10,
-    Fusion: 11,
-    Greek: 12,
-    Indian: 13,
-    Italian: 14,
-    Japanese: 15,
-    Korean: 16,
-    Malaysian: 17,
-    "Meal Prep": 18,
-    Mediterranean: 19,
-    Mexican: 20,
-    "Middle Eastern": 21,
-    "Modern European": 22,
-    "Pan Asian": 23,
-    Peruvian: 24,
-    Polish: 25,
-    Portuguese: 26,
-    Scottish: 27,
-    Spanish: 28,
-    "Sri Lankan": 29,
-    Thai: 30,
-    Turkish: 31,
-    indian: 32,
-    Indian: 33,
-    French: 34,
-    French: 35,
-    BBQ: 36,
-    European: 37,
-    Spanish: 38,
-    Brazilian: 39,
-    Mediterranean: 40,
-    Moroccan: 41,
-    Dessert: 42,
-    Fusion: 43,
-    American: 44,
-    Mixologists: 45,
-    Baking: 46,
-    "Food Truck": 47,
-    African: 48,
-    Other: 49,
-    Asian: 50,
-};
+import { supabase } from "../lib/supabase";
 
 export const Cuisines = {
     tableName: "lkp_dishes",
+    _cache: null,
 
     async getAll() {
+        if (this._cache) return this._cache;
+
         const { data, error } = await supabase
             .from(this.tableName)
             .select("*")
@@ -66,10 +16,17 @@ export const Cuisines = {
             console.error("Error fetching cuisines:", error);
             return [];
         }
+
+        this._cache = data;
         return data;
     },
 
     async getById(id) {
+        // Try to find in cache first
+        if (this._cache) {
+            return this._cache.find((c) => c.cuisinesID === id) || null;
+        }
+
         const { data, error } = await supabase
             .from(this.tableName)
             .select("*")
@@ -81,6 +38,20 @@ export const Cuisines = {
             return null;
         }
         return data;
+    },
+
+    async getName(id) {
+        const cuisines = await this.getAll();
+        const cuisine = cuisines.find((c) => c.cuisinesID === id);
+        return cuisine ? cuisine.cuisinesName : null;
+    },
+
+    async getId(name) {
+        const cuisines = await this.getAll();
+        const cuisine = cuisines.find(
+            (c) => c.cuisinesName.toLowerCase() === name.toLowerCase(),
+        );
+        return cuisine ? cuisine.cuisinesID : null;
     },
 
     async getActive() {

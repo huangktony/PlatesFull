@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* Design system — Platesfull */
 :root {
   --font-display: 'Playfair Display', Georgia, serif;

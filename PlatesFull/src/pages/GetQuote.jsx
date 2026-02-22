@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import QUOTE_STEPS, { buildEmptyResults } from '../quoteFormConfig'
-
+import { createBooking } from '../lib/bookings'
 /* ------------------------------------------------------------------ */
 /*  Renders a single field based on its config dictionary              */
 /* ------------------------------------------------------------------ */
@@ -47,7 +47,7 @@ function FormField({ field, value, onChange }) {
 
     case 'calendar':
       return (
-        <div className="form-row" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div className="form-row flex flex-col items-center">
           {field.label && <label className="form-label">{field.label}</label>}
           <Calendar
             onChange={(date) => onChange(field.name, date.toISOString().split('T')[0])}
@@ -113,6 +113,7 @@ export default function GetQuote() {
     }
     // Final submission
     console.log('Quote form results:', results)
+    createBooking(results)
     setSubmitted(true)
   }
 
@@ -120,7 +121,7 @@ export default function GetQuote() {
     return (
       <div className="page page-enquiry">
         <div className="container section">
-          <div className="success-card card" style={{ maxWidth: 480, margin: '0 auto', padding: 'var(--space-2xl)', textAlign: 'center' }}>
+          <div className="success-card card max-w-120 mx-auto p-12 text-center">
             <h2 className="section-title">Thank you!</h2>
             <p className="page-subtitle">
               We've received your quote request. A member of our team will be in touch within 24 hours.
