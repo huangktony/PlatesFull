@@ -44,7 +44,7 @@ export default function Home() {
             Hire a personal chef for events, parties, and any occasion!
           </p>
           <div className="hero-ctas">
-            <Link to="/enquiry" className="btn btn-primary btn-lg">
+            <Link to="/book-now" className="btn btn-primary btn-lg">
               Book Now
             </Link>
             <Link to="/chefs" className="btn btn-primary btn-lg">

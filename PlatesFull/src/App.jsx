@@ -9,7 +9,7 @@ import Login from './pages/Login'
 import SignUp from './pages/SignUp'
 import ChefSignUp from './pages/ChefSignUp'
 import FAQ from './pages/FAQ'
-import GetQuote from './pages/GetQuote'
+import BookNow from './pages/BookNow'
 import './App.css'
 
 export default function App() {
@@ -21,8 +21,7 @@ export default function App() {
         <Route path="chefs/:id" element={<ChefProfile />} />
         <Route path="menus" element={<OurMenus />} />
         <Route path="menus/:id" element={<MenuDetail />} />
-        <Route path="enquiry" element={<GetQuote />} />
-        <Route path="get-quote" element={<GetQuote />} />
+        <Route path="book-now" element={<BookNow />} />
         <Route path="faq" element={<FAQ />} />
         <Route path="login" element={<Login />} />
         <Route path="signup" element={<SignUp />} />

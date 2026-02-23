@@ -5,7 +5,7 @@ const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Our Chefs', to: '/chefs' },
   { label: 'Our Menus', to: '/menus' },
-  { label: 'Book Now', to: '/enquiry' },
+  { label: 'Book Now', to: '/book-now' },
   { label: 'FAQ', to: '/faq' },
 ]
 

@@ -2,13 +2,13 @@ import { useState, useCallback, useEffect } from 'react'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import QUOTE_STEPS, { buildEmptyResults } from '../quoteFormConfig'
-import './GetQuoteModal.css'
+import './BookNowModal.css'
 
 /* ------------------------------------------------------------------ */
 /*  Renders a single field based on its config dictionary              */
 /* ------------------------------------------------------------------ */
 function FormField({ field, value, onChange }) {
-  const id = `quote-field-${field.name}`
+  const id = `book-now-field-${field.name}`
 
   switch (field.type) {
     case 'select':
@@ -81,9 +81,9 @@ function FormField({ field, value, onChange }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Main modal component                                               */
+/*  Book Now modal component                                          */
 /* ------------------------------------------------------------------ */
-export default function GetQuoteModal({ isOpen, onClose }) {
+export default function BookNowModal({ isOpen, onClose }) {
   const [currentStep, setCurrentStep] = useState(0)
   const [results, setResults] = useState(() => buildEmptyResults())
   const [submitted, setSubmitted] = useState(false)
@@ -133,8 +133,7 @@ export default function GetQuoteModal({ isOpen, onClose }) {
   }
 
   const handleSubmit = () => {
-    // Log / persist the results however you like
-    console.log('Quote form results:', results)
+    console.log('Book Now form results:', results)
     setSubmitted(true)
   }
 
@@ -143,30 +142,26 @@ export default function GetQuoteModal({ isOpen, onClose }) {
   return (
     <div className="quote-overlay" onClick={onClose}>
       <div className="quote-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        {/* Close button */}
         <button type="button" className="quote-close-btn" onClick={onClose} aria-label="Close">
           &times;
         </button>
 
         {submitted ? (
-          /* ---- Success screen ---- */
           <div className="quote-success">
             <span className="quote-success-icon">&#10003;</span>
             <h2>Thank you!</h2>
-            <p>We've received your quote request. A member of our team will be in touch within 24 hours.</p>
+            <p>We've received your booking request. A member of our team will be in touch within 24 hours.</p>
             <button type="button" className="btn btn-primary" onClick={onClose}>
               Close
             </button>
           </div>
         ) : (
           <>
-            {/* ---- Progress bar ---- */}
             <div className="quote-progress">
               <div className="quote-progress-bar" style={{ width: `${((currentStep + 1) / totalSteps) * 100}%` }} />
             </div>
             <p className="quote-step-indicator">Step {currentStep + 1} of {totalSteps}</p>
 
-            {/* ---- Step content ---- */}
             <h2 className="quote-step-title">{stepConfig.title}</h2>
             <p className="quote-step-desc">{stepConfig.description}</p>
 
@@ -189,7 +184,6 @@ export default function GetQuoteModal({ isOpen, onClose }) {
               )}
             </div>
 
-            {/* ---- Navigation ---- */}
             <div className="quote-nav">
               <button
                 type="button"
@@ -216,12 +210,11 @@ export default function GetQuoteModal({ isOpen, onClose }) {
                   onClick={handleSubmit}
                   disabled={!isStepValid()}
                 >
-                  Submit
+                  Book Now
                 </button>
               )}
             </div>
 
-            {/* ---- Step dots ---- */}
             <div className="quote-dots">
               {QUOTE_STEPS.map((_, i) => (
                 <span

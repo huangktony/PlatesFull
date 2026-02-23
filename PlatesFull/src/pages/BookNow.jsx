@@ -7,7 +7,7 @@ import { createBooking } from '../lib/bookings'
 /*  Renders a single field based on its config dictionary              */
 /* ------------------------------------------------------------------ */
 function FormField({ field, value, onChange }) {
-  const id = `quote-field-${field.name}`
+  const id = `book-now-field-${field.name}`
 
   switch (field.type) {
     case 'select':
@@ -80,9 +80,9 @@ function FormField({ field, value, onChange }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Main GetQuote Page Component                                       */
+/*  Book Now Page Component                                            */
 /* ------------------------------------------------------------------ */
-export default function GetQuote() {
+export default function BookNow() {
   const [currentStep, setCurrentStep] = useState(0)
   const [results, setResults] = useState(() => buildEmptyResults())
   const [submitted, setSubmitted] = useState(false)
@@ -112,19 +112,19 @@ export default function GetQuote() {
       return
     }
     // Final submission
-    console.log('Quote form results:', results)
+    console.log('Book Now form results:', results)
     createBooking(results)
     setSubmitted(true)
   }
 
   if (submitted) {
     return (
-      <div className="page page-enquiry">
+      <div className="page page-book-now">
         <div className="container section">
           <div className="success-card card max-w-120 mx-auto p-12 text-center">
             <h2 className="section-title">Thank you!</h2>
             <p className="page-subtitle">
-              We've received your quote request. A member of our team will be in touch within 24 hours.
+              We've received your booking request. A member of our team will be in touch within 24 hours.
             </p>
           </div>
         </div>
@@ -133,10 +133,10 @@ export default function GetQuote() {
   }
 
   return (
-    <div className="page page-enquiry">
+    <div className="page page-book-now">
       <header className="page-header">
         <div className="container">
-          <h1 className="page-title">Get a Quote</h1>
+          <h1 className="page-title">Book Now</h1>
           <p className="page-subtitle">
             Tell us about your event and we'll send you a personalized quote.
           </p>
@@ -156,7 +156,7 @@ export default function GetQuote() {
 
       <section className="section">
         <div className="container">
-          <form onSubmit={handleSubmit} className="enquiry-form card">
+          <form onSubmit={handleSubmit} className="book-now-form card">
             {/* Step title and description */}
             <h2 className="form-step-title">{stepConfig.title}</h2>
             {stepConfig.description && (
@@ -182,7 +182,7 @@ export default function GetQuote() {
             )}
 
             {/* Navigation */}
-            <div className="form-actions enquiry-actions">
+            <div className="form-actions book-now-actions">
               {currentStep > 0 && (
                 <button
                   type="button"
@@ -197,7 +197,7 @@ export default function GetQuote() {
                 className="btn btn-primary btn-lg"
                 disabled={!isStepValid()}
               >
-                {currentStep < totalSteps - 1 ? 'Continue' : 'Submit Quote Request'}
+                {currentStep < totalSteps - 1 ? 'Continue' : 'Book Now'}
               </button>
             </div>
           </form>

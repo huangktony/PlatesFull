@@ -4,7 +4,7 @@ const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Our Chefs', to: '/chefs' },
   { label: 'Our Menus', to: '/menus' },
-  { label: 'Book Now', to: '/enquiry' },
+  { label: 'Book Now', to: '/book-now' },
 ]
 
 const SUPPORTED_CITIES = "Austin, Cedar Park, Dripping Springs, Elgin, Georgetown, Leander, Liberty Hill, Manchaca, Paris";

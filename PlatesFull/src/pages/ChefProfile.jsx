@@ -101,7 +101,7 @@ export default function ChefProfile() {
             ))}
           </div>
           <span className="chef-hero-price flex gap-2">Minimum <DollarSignIcon className="chef-hero-price-icon" /> <div>{chef.minPrice}</div> per booking</span>
-          <Link to={`/enquiry?chef=${chef.id}`} className="btn btn-primary btn-lg">
+          <Link to={`/book-now?chef=${chef.id}`} className="btn btn-primary btn-lg">
             Book Now
           </Link>
         </div>
@@ -171,10 +171,10 @@ export default function ChefProfile() {
         <section className="section profile-section availability-preview">
           <h2 className="section-title">Availability</h2>
           <p className="page-subtitle">
-            Calendar view and exact slots are shown when you send an enquiry. We’ll match you with this chef based on your date.
+            Calendar view and exact slots are shown when you book. We’ll match you with this chef based on your date.
           </p>
-          <Link to={`/enquiry?chef=${chef.id}`} className="btn btn-primary btn-lg">
-            Send Enquiry
+          <Link to={`/book-now?chef=${chef.id}`} className="btn btn-primary btn-lg">
+            Book Now
           </Link>
         </section>
       </div>

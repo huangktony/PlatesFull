@@ -143,7 +143,7 @@ export default function Pricing() {
                   <p className="pricing-result-included">
                     <strong>What's included:</strong> Chef time, menu design, shopping (ingredients can be itemised), cooking and serving, and cleanup.
                   </p>
-                  <Link to="/enquiry" className="btn btn-primary btn-lg btn-block">
+                  <Link to="/book-now" className="btn btn-primary btn-lg btn-block">
                     Book Now
                   </Link>
                 </>

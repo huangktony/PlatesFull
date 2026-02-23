@@ -45,7 +45,7 @@ export default function MenuDetail() {
           <p className="dietary-options">{detail.dietaryOptions}</p>
 
           <div className="section-cta">
-            <Link to="/enquiry" className="btn btn-primary btn-lg">
+            <Link to="/book-now" className="btn btn-primary btn-lg">
               Book This Experience
             </Link>
           </div>

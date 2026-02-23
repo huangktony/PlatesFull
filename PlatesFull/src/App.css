@@ -791,7 +791,7 @@
   font-size: 0.9rem;
 }
 
-/* Enquiry */
+/* Book Now */
 .progress-steps {
   display: flex;
   justify-content: center;
@@ -831,19 +831,19 @@
   color: #fff;
 }
 
-.enquiry-form {
+.book-now-form {
   max-width: 640px;
   margin: 0 auto;
   padding: var(--space-2xl);
 }
 
-.enquiry-actions {
+.book-now-actions {
   justify-content: flex-end;
 }
 
-.enquiry-actions .btn + .btn { margin-left: auto; }
+.book-now-actions .btn + .btn { margin-left: auto; }
 
-/* GetQuote form step styles */
+/* Book Now form step styles */
 .form-step-title {
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -858,7 +858,7 @@
   margin: 0 0 var(--space-lg);
 }
 
-/* Calendar inside GetQuote page */
+/* Calendar inside Book Now page */
 .quote-calendar {
   width: 100%;
   max-width: 350px;

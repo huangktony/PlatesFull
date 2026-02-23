@@ -1,5 +1,5 @@
 /* ======================================================
-   GetQuoteModal styles — matches Platesfull design system
+   BookNowModal styles — matches Platesfull design system
    ====================================================== */
 
 /* Overlay */
@@ -238,8 +238,8 @@
   margin-bottom: var(--space-xl);
 }
 
-/* Get a Quote trigger button (reusable) */
-.btn-get-quote {
+/* Book Now trigger button (reusable) */
+.btn-book-now {
   background: var(--color-accent);
   color: #fff;
   border: none;
@@ -252,11 +252,11 @@
   transition: background 0.2s, transform 0.1s;
 }
 
-.btn-get-quote:hover {
+.btn-book-now:hover {
   background: var(--color-accent-hover);
 }
 
-.btn-get-quote:active {
+.btn-book-now:active {
   transform: scale(0.97);
 }
 
