@@ -4,6 +4,7 @@ import { CHEFS, CITIES, CUISINES } from '../data'
 import { fetchChefs, getChefImageUrl } from '../lib/chefs'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { Cuisines } from '../lib/cuisines'
+import { DollarSignIcon } from 'lucide-react'
 const SERVICE_TYPES = ['Party', 'Weekly Meal Prep', 'Private Dinner', 'Event']
 
 export default function OurChefs() {
@@ -164,18 +165,21 @@ export default function OurChefs() {
                           <span className="chef-card-badge">{chef.experience}</span>
                         )}
                       </div>
-                      <div className="chef-card-body">
+                      <div className="chef-card-body flex flex-col flex-1">
                         <h3 className="chef-card-name">{chef.name}</h3>
-                        <p className="chef-card-tagline">{chef.headline}</p>
-                        <div className="chef-card-cuisines">
+                        {/* <p className="chef-card-tagline">{chef.headline}</p> */}
+                        <div className="chef-card-cuisines flex-1">
                           {cuisines[chef.id]?.map((c) => (
                             <span key={c} className="chef-tag">{c}</span>
                           ))}
                         </div>
-                        <p className="chef-card-min">
-                          From {chef.currency || '£'}{chef.minPrice}
-                        </p>
-                        <span className="chef-card-cta">View Full Profile</span>
+                        <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                          <span className="flex flex-row gap-x-2 items-center text-sm font-medium text-gray-900">
+                            <DollarSignIcon className="w-4 h-4 text-gray-500" />
+                            <span>{chef.minPrice} <span className="text-gray-500 font-normal">per booking</span></span>
+                          </span>
+                          <span className="chef-card-cta text-sm font-semibold text-accent">View Profile</span>
+                        </div>
                       </div>
                     </Link>
                   </article>
