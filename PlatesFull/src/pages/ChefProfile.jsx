@@ -93,7 +93,7 @@ export default function ChefProfile() {
         <div className="chef-hero-overlay" />
         <div className="container chef-hero-inner">
           <h1 className="chef-hero-name">{chef.name}</h1>
-          <p className="chef-hero-headline">{chef.headline}</p>
+          {/* <p className="chef-hero-headline">{chef.headline}</p> */}
           <p className="chef-hero-location">{chef.location}</p>
           <div className="chef-hero-tags">
             {cuisines.map((c) => (
