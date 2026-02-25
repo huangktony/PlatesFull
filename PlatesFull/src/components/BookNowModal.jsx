@@ -83,7 +83,7 @@ function FormField({ field, value, onChange }) {
 /* ------------------------------------------------------------------ */
 /*  Book Now modal component                                          */
 /* ------------------------------------------------------------------ */
-export default function BookNowModal({ isOpen, onClose }) {
+export default function BookNowModal({ isOpen, onClose, chef }) {
   const [currentStep, setCurrentStep] = useState(0)
   const [results, setResults] = useState(() => buildEmptyResults())
   const [submitted, setSubmitted] = useState(false)
@@ -133,7 +133,12 @@ export default function BookNowModal({ isOpen, onClose }) {
   }
 
   const handleSubmit = () => {
-    console.log('Book Now form results:', results)
+    const bookingData = {
+      ...results,
+      chef: chef?.name || '',
+      chef_id: chef?.id || '',
+    }
+    console.log('Book Now form results:', bookingData)
     setSubmitted(true)
   }
 
@@ -161,7 +166,9 @@ export default function BookNowModal({ isOpen, onClose }) {
               <div className="quote-progress-bar" style={{ width: `${((currentStep + 1) / totalSteps) * 100}%` }} />
             </div>
             <p className="quote-step-indicator">Step {currentStep + 1} of {totalSteps}</p>
-
+            {chef && (
+              <p className="quote-chef-name">Booking for: <strong>{chef.name}</strong></p>
+            )}
             <h2 className="quote-step-title">{stepConfig.title}</h2>
             <p className="quote-step-desc">{stepConfig.description}</p>
 
