@@ -327,7 +327,7 @@ export default function OurChefs() {
 
                         {/* <p className="chef-card-tagline">{chef.headline}</p> */}
                         <div className="chef-card-cuisines flex-1">
-                          {cuisines[chef.id]?.map((c) => (
+                          {cuisineMap[chef.id]?.map((c) => (
                             <span key={c} className="chef-tag">{c}</span>
                           ))}
                         </div>
