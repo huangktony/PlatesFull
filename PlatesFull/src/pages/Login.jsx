@@ -43,17 +43,10 @@ export default function Login() {
     }
 
     console.log('Login success:', result.data)
+    setLoading(false)
     navigate('/')
   }
 
-    setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
-      setSuccess(true)
-      console.log('Logged in:', email)
-    }, 1500)
-    // Supabase auth call will go here later
-  }
   return (
     <div className="login-page">
       <div className="login-left">
