@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import OurChefs from './pages/OurChefs'
 import ChefProfile from './pages/ChefProfile'
+import UserProfile from './pages/UserProfile'
 import OurMenus from './pages/OurMenus'
 import MenuDetail from './pages/MenuDetail'
 import Login from './pages/Login'
@@ -19,6 +20,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="chefs" element={<OurChefs />} />
         <Route path="chefs/:id" element={<ChefProfile />} />
+        <Route path="/profile" element={<UserProfile />} />
         <Route path="menus" element={<OurMenus />} />
         <Route path="menus/:id" element={<MenuDetail />} />
         <Route path="book-now" element={<BookNow />} />

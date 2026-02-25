@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { useAuth } from '../context/AuthContext'
+import { signOut } from '../lib/auth'
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -11,6 +13,8 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { user, profile } = useAuth()
+
 
   return (
     <header className="site-header">
@@ -30,21 +34,47 @@ export default function Header() {
             </Link>
           ))}
           <div className="nav-mobile-actions">
-            <Link to="/login" className="nav-link" onClick={() => setMenuOpen(false)}>
-              Login
-            </Link>
-            <Link to="/signup" className="btn btn-primary btn-sm" onClick={() => setMenuOpen(false)}>
-              Sign Up
-            </Link>
+            {user ? (
+              <>
+                <Link to="/profile" className="nav-link" onClick={() => setMenuOpen(false)}>
+                  Welcome, {profile?.first_name || user.email}
+                </Link>
+                <button className="btn btn-primary btn-sm" onClick={async () => { await signOut(); setMenuOpen(false); window.location.href = '/' }}>
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="nav-link" onClick={() => setMenuOpen(false)}>
+                  Login
+                </Link>
+                <Link to="/signup" className="btn btn-primary btn-sm" onClick={() => setMenuOpen(false)}>
+                  Sign Up
+                </Link>
+              </>
+            )}
           </div>
         </nav>
         <div className="header-actions">
-          <Link to="/login" className="nav-link">
-            Login
-          </Link>
-          <Link to="/signup" className="btn btn-primary btn-sm">
-            Sign Up
-          </Link>
+          {user ? (
+            <>
+              <Link to="/profile" className="nav-link">
+                Welcome, {profile?.first_name || user.email}
+              </Link>
+              <button className="btn btn-primary btn-sm" onClick={async () => { await signOut(); window.location.href = '/' }}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="nav-link">
+                Login
+              </Link>
+              <Link to="/signup" className="btn btn-primary btn-sm">
+                Sign Up
+              </Link>
+            </>
+          )}
         </div>
         <button
           type="button"
