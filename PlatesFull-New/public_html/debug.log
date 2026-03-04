@@ -1,0 +1,656 @@
+Experiences:
+Array
+(
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [category] => Magicians
+            [name] => Animal Kingdom
+            [website] => www.platesfull.com
+            [instagram] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [category] => Photographer
+            [name] => Zero Photographers
+            [website] => 
+            [instagram] => 
+        )
+
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [category] => Magicians
+            [name] => Animal Kingdom
+            [website] => www.platesfull.com
+            [instagram] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [category] => Photographer
+            [name] => Zero Photographers
+            [website] => 
+            [instagram] => 
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [category] => Magicians
+            [name] => Animal Kingdom
+            [website] => www.platesfull.com
+            [instagram] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [category] => Nanny
+            [name] => Nanny
+            [website] => 
+            [instagram] => 
+        )
+
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [category] => Magicians
+            [name] => Animal Kingdom
+            [website] => www.platesfull.com
+            [instagram] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [category] => Photographer
+            [name] => Zero Photographers
+            [website] => 
+            [instagram] => 
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [category] => Magicians
+            [name] => Animal Kingdom
+            [website] => www.platesfull.com
+            [instagram] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [category] => Nanny
+            [name] => Nanny
+            [website] => 
+            [instagram] => 
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Photographer
+            [NAME] => Zero Photographers
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+exp_id_requested: 1,3,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+    [2] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+    [2] => Array
+        (
+            [CATEGORY] => Photographer
+            [NAME] => Zero Photographers
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Photographer
+            [NAME] => Zero Photographers
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+)
+exp_id_requested: 1,3,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+    [2] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [2] => Array
+        (
+            [CATEGORY] => Photographer
+            [NAME] => Zero Photographers
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+)
+exp_id_requested: 1,3
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Rows HTML: 
+                                <tr>
+                                    <td>Magicians</td>
+                                    <td>Animal Kingdom</td>
+                                    <td><a href="https://www.platesfull.com" target="_blank">Visit</a></td>
+                                    <td><a href="https://instagram.com/the.platesfull" target="_blank">Instagram</a></td>
+                                </tr>
+                            
+                                <tr>
+                                    <td>Photographer</td>
+                                    <td>Zero Photographers</td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                             
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Photographer
+            [NAME] => Zero Photographers
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+exp_id_requested: 1,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?
+Rows HTML: 
+                                <tr>
+                                    <td>Magicians</td>
+                                    <td>Animal Kingdom</td>
+                                    <td><a href="https://www.platesfull.com" target="_blank">Visit</a></td>
+                                    <td><a href="https://instagram.com/the.platesfull" target="_blank">Instagram</a></td>
+                                </tr>
+                            
+                                <tr>
+                                    <td>Photographer</td>
+                                    <td>Zero Photographers</td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                             
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Photographer
+            [NAME] => Zero Photographers
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+exp_id_requested: 1,3,4
+expIds:
+Array
+(
+    [0] => 1
+    [1] => 3
+    [2] => 4
+)
+bookingID:  | cityID: 1 | placeholders: ?,?,?
+Rows HTML: <table width="100%" border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+                                    <tr style="background:#f2f2f2;">
+                                    <th>Category</th>
+                                    <th>Partner Name</th>
+                                    <th>Website</th>
+                                    <th>Instagram</th>
+                                    </tr><tr>
+                                            <td>Magicians</td>
+                                            <td>Animal Kingdom</td>
+                                            <td><a href="https://www.platesfull.com" target="_blank">Visit</a></td>
+                                            <td><a href="https://instagram.com/the.platesfull" target="_blank">Instagram</a></td>
+                                        </tr><tr>
+                                            <td>Nanny</td>
+                                            <td>Nanny</td>
+                                            <td><a href="https://www.google.com" target="_blank">Visit</a></td>
+                                            <td><a href="https://instagram.com/the.platesfull" target="_blank">Instagram</a></td>
+                                        </tr><tr>
+                                            <td>Photographer</td>
+                                            <td>Zero Photographers</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                        </tr></table> 
+Experiences:
+Array
+(
+    [0] => Array
+        (
+            [CATEGORY] => Magicians
+            [NAME] => Animal Kingdom
+            [WEBSITE] => https://www.platesfull.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [1] => Array
+        (
+            [CATEGORY] => Nanny
+            [NAME] => Nanny
+            [WEBSITE] => https://www.google.com
+            [INSTAGRAM] => https://instagram.com/the.platesfull
+        )
+
+    [2] => Array
+        (
+            [CATEGORY] => Photographer
+            [NAME] => Zero Photographers
+            [WEBSITE] => 
+            [INSTAGRAM] => 
+        )
+
+)
+Experiences:

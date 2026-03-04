@@ -1,0 +1,576 @@
+[16-Nov-2024 02:16:23 UTC] PHP Warning:  require_once(../vendor/autoload.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/checkout.php on line 3
+[16-Nov-2024 02:16:23 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/checkout.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/checkout.php on line 3
+[18-Nov-2024 23:59:44 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_dhQ4BW3Cwe9AGv) Invalid integer: 30000.00
+Stripe\Exception\InvalidRequestException: Invalid integer: 30000.00 in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(32): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 00:00:26 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_2Kd5rZQUOhLyWd) Invalid integer: 0.00
+Stripe\Exception\InvalidRequestException: Invalid integer: 0.00 in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(33): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 00:00:54 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_Uin2RkmlYuYKSV) Invalid integer: 300.00
+Stripe\Exception\InvalidRequestException: Invalid integer: 300.00 in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(33): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 17:24:22 UTC] PHP Parse error:  Unclosed '{' on line 18 in /home/scd1rib8rf9q/public_html/stripe/success.php on line 63
+[19-Nov-2024 17:24:56 UTC] PHP Parse error:  Unclosed '{' on line 18 in /home/scd1rib8rf9q/public_html/stripe/success.php on line 63
+[19-Nov-2024 17:25:37 UTC] PHP Parse error:  Unclosed '{' on line 18 in /home/scd1rib8rf9q/public_html/stripe/success.php on line 63
+[19-Nov-2024 17:25:39 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:25:39 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:25:40 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:25:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:25:41 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:25:41 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:03 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:03 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:08 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:08 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:09 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:09 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:10 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:10 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:42 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:42 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:43 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:43 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:44 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:44 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:44 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:44 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:44 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:44 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:46 UTC] PHP Warning:  require_once(stripe-php/init.php): Failed to open stream: No such file or directory in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:26:46 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'stripe-php/init.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/scd1rib8rf9q/public_html/stripe/success.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 6
+[19-Nov-2024 17:34:08 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:11 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:13 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:14 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:15 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:38 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:51 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:52 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:54 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:34:55 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:15 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:16 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:18 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:19 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:20 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:21 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:56 UTC] PHP Parse error:  Unmatched '}' in /home/scd1rib8rf9q/public_html/stripe/success.php on line 86
+[19-Nov-2024 17:35:58 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:35:58 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:53 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:53 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:55 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:55 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:57 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:57 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:59 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:36:59 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:33 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:33 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:35 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:35 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:36 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:36 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:38 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:38 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:40 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:40 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:42 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:42 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:43 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:43 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:46 UTC] PHP Warning:  Undefined variable $db in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:37:46 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:54
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 54
+[19-Nov-2024 17:39:44 UTC] PHP Parse error:  syntax error, unexpected token "else" in /home/scd1rib8rf9q/public_html/stripe/success.php on line 87
+[19-Nov-2024 17:39:46 UTC] PHP Parse error:  syntax error, unexpected token "else" in /home/scd1rib8rf9q/public_html/stripe/success.php on line 87
+[19-Nov-2024 17:39:47 UTC] PHP Parse error:  syntax error, unexpected token "else" in /home/scd1rib8rf9q/public_html/stripe/success.php on line 87
+[19-Nov-2024 17:39:51 UTC] PHP Parse error:  syntax error, unexpected token "else" in /home/scd1rib8rf9q/public_html/stripe/success.php on line 87
+[19-Nov-2024 17:39:51 UTC] PHP Parse error:  syntax error, unexpected token "else" in /home/scd1rib8rf9q/public_html/stripe/success.php on line 87
+[19-Nov-2024 17:39:51 UTC] PHP Parse error:  syntax error, unexpected token "else" in /home/scd1rib8rf9q/public_html/stripe/success.php on line 87
+[19-Nov-2024 17:39:52 UTC] PHP Parse error:  syntax error, unexpected token "else" in /home/scd1rib8rf9q/public_html/stripe/success.php on line 87
+[19-Nov-2024 17:46:18 UTC] PHP Warning:  Undefined variable $productName in /home/scd1rib8rf9q/public_html/stripe/success.php on line 122
+[19-Nov-2024 17:46:18 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 123
+[19-Nov-2024 17:46:18 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 123
+[19-Nov-2024 17:47:46 UTC] PHP Warning:  Undefined variable $productName in /home/scd1rib8rf9q/public_html/stripe/success.php on line 122
+[19-Nov-2024 17:47:46 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 123
+[19-Nov-2024 17:47:46 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 123
+[19-Nov-2024 17:47:50 UTC] PHP Warning:  Undefined variable $productName in /home/scd1rib8rf9q/public_html/stripe/success.php on line 122
+[19-Nov-2024 17:47:50 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 123
+[19-Nov-2024 17:47:50 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 123
+[19-Nov-2024 17:58:09 UTC] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: pro_id
+[19-Nov-2024 17:58:09 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 17:58:09 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 17:58:13 UTC] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: pro_id
+[19-Nov-2024 17:58:13 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 17:58:13 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 17:58:22 UTC] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: pro_id
+[19-Nov-2024 17:58:22 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 17:58:22 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 17:59:23 UTC] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: pro_id
+[19-Nov-2024 17:59:23 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 17:59:23 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 12:05:21 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_xPIkteRs80uLet) Received unknown parameter: payment_intent. Did you mean payment_intent_data?
+Stripe\Exception\InvalidRequestException: Received unknown parameter: payment_intent. Did you mean payment_intent_data? in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(31): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 12:05:35 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_BMPLYYMYsAUX3p) Invalid value for `metadata`. Metadata must be a single object containing key-value pairs.  See the metadata documentation for more details: https://docs.stripe.com/api/metadata
+Stripe\Exception\InvalidRequestException: Invalid value for `metadata`. Metadata must be a single object containing key-value pairs.  See the metadata documentation for more details: https://docs.stripe.com/api/metadata in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(31): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 12:05:37 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_ZyQkddVuBY1R50) Invalid value for `metadata`. Metadata must be a single object containing key-value pairs.  See the metadata documentation for more details: https://docs.stripe.com/api/metadata
+Stripe\Exception\InvalidRequestException: Invalid value for `metadata`. Metadata must be a single object containing key-value pairs.  See the metadata documentation for more details: https://docs.stripe.com/api/metadata in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(31): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 12:06:12 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_EwAdJWHXq6Jk5G) Received unknown parameter: payment_intent_data[proid]
+Stripe\Exception\InvalidRequestException: Received unknown parameter: payment_intent_data[proid] in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(31): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 12:06:15 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_qSd340tDhaIrze) Received unknown parameter: payment_intent_data[proid]
+Stripe\Exception\InvalidRequestException: Received unknown parameter: payment_intent_data[proid] in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory()
+#1 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory()
+#2 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError()
+#3 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse()
+#4 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse()
+#5 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request()
+#6 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request()
+#7 /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request()
+#8 /home/scd1rib8rf9q/public_html/stripe/checkout.php(31): Stripe\Service\Checkout\SessionService->create()
+#9 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[19-Nov-2024 18:07:25 UTC] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: pro_id
+[19-Nov-2024 18:07:25 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:07:25 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:09:24 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:09:24 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:11 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:11 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:15 UTC] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[19-Nov-2024 18:12:15 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:15 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:19 UTC] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[19-Nov-2024 18:12:19 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:19 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:40 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:40 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:43 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:43 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:45 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:45 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:46 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:46 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:46 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:46 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:46 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:12:46 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:14:23 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:14:23 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:14:28 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:14:28 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:15:21 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:15:21 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:26:43 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:26:43 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:26:44 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:26:44 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:26:46 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:26:46 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:27:19 UTC] PHP Warning:  Undefined variable $productPrice in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:27:19 UTC] PHP Warning:  Undefined variable $currency in /home/scd1rib8rf9q/public_html/stripe/success.php on line 124
+[19-Nov-2024 18:51:00 UTC] PHP Warning:  Undefined variable $mysqli in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:00 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:02 UTC] PHP Warning:  Undefined variable $mysqli in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:02 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:04 UTC] PHP Warning:  Undefined variable $mysqli in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:04 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:37 UTC] PHP Warning:  Undefined variable $mysqli in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:37 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:39 UTC] PHP Warning:  Undefined variable $mysqli in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:39 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:40 UTC] PHP Warning:  Undefined variable $mysqli in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 18:51:40 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/scd1rib8rf9q/public_html/stripe/success.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 75
+[19-Nov-2024 13:10:16 America/Monterrey] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_array(): Argument #1 ($result) must be of type mysqli_result, null given in /home/scd1rib8rf9q/public_html/stripe/success.php:18
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/success.php(18): mysqli_fetch_array()
+#1 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 18
+[19-Nov-2024 13:12:27 America/Monterrey] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_array(): Argument #1 ($result) must be of type mysqli_result, null given in /home/scd1rib8rf9q/public_html/stripe/success.php:18
+Stack trace:
+#0 /home/scd1rib8rf9q/public_html/stripe/success.php(18): mysqli_fetch_array()
+#1 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 18
+[20-Nov-2024 10:44:20 America/Monterrey] PHP Fatal error:  Uncaught Error: Call to undefined function r() in /home/scd1rib8rf9q/public_html/stripe/success.php:56
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 56
+[30-Jan-2025 05:19:52 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_subtotal
+[30-Jan-2025 05:19:52 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_total
+[30-Jan-2025 05:22:39 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_subtotal
+[30-Jan-2025 05:22:39 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_total
+[30-Jan-2025 05:23:25 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_subtotal
+[30-Jan-2025 05:23:25 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_total
+[30-Jan-2025 05:23:27 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_subtotal
+[30-Jan-2025 05:23:27 America/Monterrey] Stripe Notice: Undefined property of Stripe\PaymentIntent instance: amount_total
+[08-Jun-2025 17:29:18 America/Monterrey] PHP Fatal error:  Cannot redeclare run1() (previously declared in /home/scd1rib8rf9q/public_html/mc-payment-received-successfully-chef.php:9) in /home/scd1rib8rf9q/public_html/mc-payment-received-successfully-chef.php on line 9
+[08-Jun-2025 17:30:15 America/Monterrey] PHP Fatal error:  Cannot redeclare run1() (previously declared in /home/scd1rib8rf9q/public_html/mc-payment-received-successfully-chef.php:9) in /home/scd1rib8rf9q/public_html/mc-payment-received-successfully-chef.php on line 9
+[08-Jun-2025 17:31:17 America/Monterrey] PHP Fatal error:  Cannot redeclare run1() (previously declared in /home/scd1rib8rf9q/public_html/mc-payment-received-successfully-chef.php:9) in /home/scd1rib8rf9q/public_html/mc-payment-received-successfully-chef.php on line 9
+[16-Jun-2025 10:43:25 America/Monterrey] PHP Fatal error:  Uncaught Error: Call to undefined function runchef() in /home/scd1rib8rf9q/public_html/stripe/success.php:180
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 180
+[16-Jun-2025 10:45:19 America/Monterrey] PHP Fatal error:  Uncaught Error: Call to undefined function runchef() in /home/scd1rib8rf9q/public_html/stripe/success.php:180
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 180
+[16-Jun-2025 11:00:09 America/Monterrey] PHP Fatal error:  Uncaught Error: Call to undefined function runchef() in /home/scd1rib8rf9q/public_html/stripe/success.php:215
+Stack trace:
+#0 {main}
+  thrown in /home/scd1rib8rf9q/public_html/stripe/success.php on line 215
+[25-Jun-2025 02:59:14 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:155
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(155): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 155
+[25-Jun-2025 03:08:38 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:155
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(155): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 155
+[25-Jun-2025 03:08:40 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:155
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(155): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 155
+[25-Jun-2025 03:11:33 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:155
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(155): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 155
+[25-Jun-2025 03:11:34 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:155
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(155): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 155
+[25-Jun-2025 03:12:47 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:155
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(155): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 155
+[25-Jun-2025 03:14:08 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:159
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(159): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 159
+[25-Jun-2025 03:35:50 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'orderUniqueID' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:159
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(159): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 159
+[25-Jun-2025 03:53:13 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'paymentAmount' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:159
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(159): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 159
+[25-Jun-2025 03:57:28 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'preEventDetails' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:159
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(159): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 159
+[25-Jun-2025 03:59:35 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'postEventDetails' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:159
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(159): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 159
+[25-Jun-2025 04:00:02 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Incorrect decimal value: '' for column `uat2platesful_dbn_uat2_website`.`booking_orders`.`paymentAmount` at row 1 in /home/uat2platesful/public_html/stripe/success.php:159
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(159): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 159
+[25-Jun-2025 04:00:34 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Incorrect integer value: '' for column `uat2platesful_dbn_uat2_website`.`booking_orders`.`stripTransactionID` at row 1 in /home/uat2platesful/public_html/stripe/success.php:159
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(159): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 159
+[10-Sep-2025 00:12:24 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_SizGlHEFY8Irdn) You cannot enable automatic tax calculation with `payment_intent_data[shipping]` set.
+Stripe\Exception\InvalidRequestException: You cannot enable automatic tax calculation with `payment_intent_data[shipping]` set. in /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory('You cannot enab...', 400, '{\n  "error": {\n...', Array, Object(Stripe\Util\CaseInsensitiveArray), NULL)
+#1 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory('You cannot enab...', 400, '{\n  "error": {\n...', Array, Object(Stripe\Util\CaseInsensitiveArray), NULL, NULL)
+#2 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), Array, Array)
+#3 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), Array, 'v1')
+#4 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), 'v1')
+#5 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request('post', '/v1/checkout/se...', Array, Array, 'v1', Array)
+#6 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request('post', '/v1/checkout/se...', Array, Object(Stripe\Util\RequestOptions))
+#7 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request('post', '/v1/checkout/se...', Array, NULL)
+#8 /home/uat2platesful/public_html/stripe/checkout.php(81): Stripe\Service\Checkout\SessionService->create(Array)
+#9 {main}
+  thrown in /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[10-Sep-2025 00:13:26 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_fXe9FR060Q5tbL) Received unknown parameter: shipping
+Stripe\Exception\InvalidRequestException: Received unknown parameter: shipping in /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory('Received unknow...', 400, '{\n  "error": {\n...', Array, Object(Stripe\Util\CaseInsensitiveArray), 'parameter_unkno...')
+#1 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory('Received unknow...', 400, '{\n  "error": {\n...', Array, Object(Stripe\Util\CaseInsensitiveArray), 'parameter_unkno...', 'shipping')
+#2 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), Array, Array)
+#3 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), Array, 'v1')
+#4 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), 'v1')
+#5 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request('post', '/v1/checkout/se...', Array, Array, 'v1', Array)
+#6 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request('post', '/v1/checkout/se...', Array, Object(Stripe\Util\RequestOptions))
+#7 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request('post', '/v1/checkout/se...', Array, NULL)
+#8 /home/uat2platesful/public_html/stripe/checkout.php(60): Stripe\Service\Checkout\SessionService->create(Array)
+#9 {main}
+  thrown in /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[10-Sep-2025 00:17:07 America/Monterrey] PHP Fatal error:  Uncaught Error sending request to Stripe: (Status 400) (Request req_t7mpDFXyv1PRh3) You cannot enable automatic tax calculation with `payment_intent_data[shipping]` set.
+Stripe\Exception\InvalidRequestException: You cannot enable automatic tax calculation with `payment_intent_data[shipping]` set. in /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php:38
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/InvalidRequestException.php(35): Stripe\Exception\ApiErrorException::factory('You cannot enab...', 400, '{\n  "error": {\n...', Array, Object(Stripe\Util\CaseInsensitiveArray), NULL)
+#1 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(230): Stripe\Exception\InvalidRequestException::factory('You cannot enab...', 400, '{\n  "error": {\n...', Array, Object(Stripe\Util\CaseInsensitiveArray), NULL, NULL)
+#2 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(191): Stripe\ApiRequestor::_specificV1APIError('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), Array, Array)
+#3 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(637): Stripe\ApiRequestor->handleErrorResponse('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), Array, 'v1')
+#4 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/ApiRequestor.php(136): Stripe\ApiRequestor->_interpretResponse('{\n  "error": {\n...', 400, Object(Stripe\Util\CaseInsensitiveArray), 'v1')
+#5 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/BaseStripeClient.php(184): Stripe\ApiRequestor->request('post', '/v1/checkout/se...', Array, Array, 'v1', Array)
+#6 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Service/AbstractService.php(75): Stripe\BaseStripeClient->request('post', '/v1/checkout/se...', Array, Object(Stripe\Util\RequestOptions))
+#7 /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Service/Checkout/SessionService.php(59): Stripe\Service\AbstractService->request('post', '/v1/checkout/se...', Array, NULL)
+#8 /home/uat2platesful/public_html/stripe/checkout.php(60): Stripe\Service\Checkout\SessionService->create(Array)
+#9 {main}
+  thrown in /home/uat2platesful/public_html/stripe/vendor/stripe/stripe-php/lib/Exception/ApiErrorException.php on line 38
+[10-Sep-2025 02:14:20 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[10-Sep-2025 02:14:20 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/uat2platesful/public_html/stripe/success.php:114
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(114): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 114
+[10-Sep-2025 02:16:58 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[10-Sep-2025 02:16:58 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/uat2platesful/public_html/stripe/success.php:114
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(114): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 114
+[10-Sep-2025 02:17:58 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[10-Sep-2025 02:17:58 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/uat2platesful/public_html/stripe/success.php:114
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(114): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 114
+[10-Sep-2025 02:17:59 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[10-Sep-2025 02:17:59 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/uat2platesful/public_html/stripe/success.php:236
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(236): mysqli->query('UPDATE stripe_t...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 236
+[10-Sep-2025 02:18:00 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[10-Sep-2025 02:18:00 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/uat2platesful/public_html/stripe/success.php:236
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(236): mysqli->query('UPDATE stripe_t...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 236
+[10-Sep-2025 02:18:00 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[10-Sep-2025 02:18:00 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/uat2platesful/public_html/stripe/success.php:236
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(236): mysqli->query('UPDATE stripe_t...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 236
+[10-Sep-2025 02:19:03 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[10-Sep-2025 02:19:54 America/Monterrey] Stripe Notice: Undefined property of Stripe\StripeObject instance: payment_unique_code
+[09-Oct-2025 03:09:08 America/Monterrey] PHP Fatal error:  Uncaught mysqli_sql_exception: Field 'reqMailSent' doesn't have a default value in /home/uat2platesful/public_html/stripe/success.php:166
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(166): mysqli_query(Object(mysqli), 'INSERT INTO boo...')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/stripe/success.php on line 166
+[25-Feb-2026 10:52:18 America/Monterrey] PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function runchef(), 4 passed in /home/uat2platesful/public_html/stripe/success.php on line 174 and exactly 5 expected in /home/uat2platesful/public_html/mc-payment-received-successfully-chef.php:10
+Stack trace:
+#0 /home/uat2platesful/public_html/stripe/success.php(174): runchef('Sam', 'BK152675283714', 'info@platesfull...', '5128031236')
+#1 {main}
+  thrown in /home/uat2platesful/public_html/mc-payment-received-successfully-chef.php on line 10
