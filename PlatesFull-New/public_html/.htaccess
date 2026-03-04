@@ -1,0 +1,132 @@
+# Prevent viewing of .htaccess file
+<Files .htaccess>
+order allow,deny
+deny from all
+</Files>
+
+# Prevent directory listings
+Options All -Indexes
+ 
+Options +FollowSymLinks
+RewriteEngine On
+RewriteCond %{HTTPS} !on [OR]
+RewriteCond %{HTTP_HOST} ^platesfull.com$ [NC]
+RewriteRule ^https://platesfull.com/$1 [R=302,L]
+
+RewriteRule ^user-signup/([a-zA-Z0-9-]+) user-signup.php?msg=$1
+RewriteRule ^user-login/([a-zA-Z0-9-]+)/([a-zA-Z&0-9-]+) user-login.php?action=$1&clear=$2
+RewriteRule ^user-login/([a-zA-Z0-9-]+) user-login.php?msg=$1
+RewriteRule ^user-forgot-password/([a-zA-Z0-9-]+) user-forgot-password.php?msg=$1
+RewriteRule ^user-reset-password/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) user-reset-password.php?cuid=$1&cotp=$2
+RewriteRule ^user-reset-password/([a-zA-Z0-9-]+) user-reset-password.php?msg=$1
+RewriteRule ^verify-email/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) verify-email.php?cid=$1&cuid=$2&msg=$3
+RewriteRule ^verify-email/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) verify-email.php?cid=$1&cuid=$2
+RewriteRule ^verify-email/([a-zA-Z0-9-]+) verify-email.php?msg=$1
+RewriteRule ^my-account/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) my-account.php?brequid=$1&msg=$2
+RewriteRule ^my-account/([a-zA-Z0-9-]+) my-account.php?msg=$1
+RewriteRule ^my-booking-details/([a-zA-Z0-9-]+) my-booking-details.php?brequid=$1&msg=$2
+RewriteRule ^my-booking-details/([a-zA-Z0-9-]+) my-booking-details.php?brequid=$1
+RewriteRule ^my-order-details/([a-zA-Z0-9-]+) my-order-details.php?oid=$1
+RewriteRule ^user-ratings-review/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) user-ratings-review.php?brequid=$1&msg=$2
+
+RewriteRule ^user-review/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) user-review.php?chefuid=$1&emailuid=$2
+RewriteRule ^user-review/([a-zA-Z0-9-]+) user-review.php?msg=$1
+
+RewriteRule ^chef-signup/([a-zA-Z0-9-]+) chef-signup.php?msg=$1
+RewriteRule ^chef-register/([a-zA-Z0-9-]+) chef-register.php?msg=$1
+
+RewriteRule ^index index.php
+RewriteRule ^user-signup user-signup.php
+RewriteRule ^user-login user-login.php
+RewriteRule ^user-forgot-password user-forgot-password.php
+RewriteRule ^user-reset-password user-reset-password.php
+RewriteRule ^verify-email verify-email.php
+RewriteRule ^my-account my-account.php
+RewriteRule ^my-booking-details my-booking-details.php
+RewriteRule ^my-order-details my-order-details.php
+
+RewriteRule ^pricing pricing.php
+RewriteRule ^privacy privacy.php
+RewriteRule ^terms terms.php
+RewriteRule ^faq faq.php
+RewriteRule ^our-story our-story.php
+
+RewriteRule ^chef-signup chef-signup.php
+RewriteRule ^chef-register chef-register.php
+
+RewriteRule ^profile/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) profile.php?chefname=$1&chefuid=$2&msg=$3
+RewriteRule ^profile/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) profile.php?chefname=$1&chefuid=$2
+RewriteRule ^course-menu/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) course-menu.php?chefname=$1&menuname=$2&menuid=$3&msg=$4
+RewriteRule ^course-menu/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) course-menu.php?chefname=$1&menuname=$2&menuid=$3
+
+RewriteRule ^set-menu/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) set-menu.php?chefname=$1&chefuid=$2&msg=$3
+RewriteRule ^set-menu/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) set-menu.php?chefname=$1&chefuid=$2
+RewriteRule ^sm-summary/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) sm-summary.php?chefname=$1&chefuid=$2
+
+RewriteRule ^party-menu/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) party-menu.php?chefname=$1&partymenuname=$2&chefuid=$3&menuid=$4
+RewriteRule ^testmenu/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) testmenu.php?chefname=$1&partymenuname=$2&chefuid=$3&menuid=$4
+RewriteRule ^pm-summary/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) pm-summary.php?chefname=$1&chefuid=$2&menuid=$3
+
+RewriteRule ^mixologist-booking/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) mixologist-booking.php?chefname=$1&chefuid=$2
+RewriteRule ^cooking-help-booking/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) cooking-help-booking.php?chefname=$1&chefuid=$2
+RewriteRule ^nutritionist-dietician-booking/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) nutritionist-dietician-booking.php?chefname=$1&chefuid=$2
+
+RewriteRule ^booking-confirmation/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) booking-confirmation.php?buid=$1&msg=$2
+RewriteRule ^booking-confirmation/([a-zA-Z0-9-]+) booking-confirmation.php?buid=$1
+
+RewriteRule ^our-chefs/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) our-chefs.php?cuisinename=$1&cuisineid=$2
+RewriteRule ^our-chefs our-chefs.php
+
+RewriteRule ^our-menus/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) our-menus.php?cuisinename=$1&cuisineid=$2
+RewriteRule ^our-menus our-menus.php
+
+RewriteRule ^find-my-local-chefs/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) find-my-local-chefs.php?cuisinename=$1&cuisineid=$2
+RewriteRule ^find-my-local-chefs find-my-local-chefs.php
+
+RewriteRule ^chef-one-time-slots/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) chef-one-time-slots.php?menu=$1&chefname=$2&chefuid=$3&tcmid=$4
+RewriteRule ^chef-one-time-slots/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) chef-one-time-slots.php?menu=$1&chefname=$2&chefuid=$3
+
+RewriteRule ^chef-weekly-slots/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) chef-weekly-slots.php?menu=$1&chefname=$2&chefuid=$3
+RewriteRule ^weekly-slots/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) chef-weekly-slots1.php?menu=$1&chefname=$2&chefuid=$3
+
+RewriteRule ^chef-setmenu-time-slots/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) chef-setmenu-time-slots.php?menu=$1&chefname=$2&chefuid=$3
+
+RewriteRule ^customer-enquiry/([a-zA-Z0-9-]+) customer-enquiry.php?msg=$1
+RewriteRule ^customer-enquiry customer-enquiry.php
+RewriteRule ^party-helper/?$ party-helper.php [L]
+RewriteRule ^private-chef/([a-zA-Z0-9-]+) private-chef.php?city=$1
+RewriteRule ^bachelorette-party-chef/([a-zA-Z0-9-]+) bachelorette-party-chef.php?city=$1
+RewriteRule ^corporate-chef/([a-zA-Z0-9-]+) corporate-chef.php?city=$1
+RewriteRule ^airbnb-chef/([a-zA-Z0-9-]+) airbnb-chef.php?city=$1
+
+
+RewriteRule ^article/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) article.php?btitle=$1&bloguid=$2
+
+RewriteRule ^blog/([a-zA-Z0-9-]+)/([a-zA-Z0-9-]+) blog.php?blogcategoryname=$1&blogcategoryid=$2
+RewriteRule ^blog blog.php
+
+RewriteRule ^personal-chef/([a-zA-Z0-9-]+) personal-chef.php?city=$1
+
+RewriteRule ^profile profile.php
+RewriteRule ^course-menu course-menu.php
+RewriteRule ^set-menu set-menu.php
+RewriteRule ^party-menu party-menu.php
+RewriteRule ^event-booking event-booking.php
+RewriteRule ^chef-booking chef-booking.php
+
+<Files 403.shtml>
+order allow,deny
+allow from all
+</Files>
+
+deny from 212.102.37.181
+deny from 80.94.95.173
+deny from 185.156.72.92
+deny from 212.126.124.30
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
