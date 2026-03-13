@@ -19,8 +19,8 @@
   font-family: 'Fraunces', serif;
   font-size: 1.08em;
   font-weight: 600;
-  color: #FFFFFF;              /* white text */
-  background-color: #FF0000;   /* solid red background */
+  color: #FFFFFF;
+  background-color: var(--col-primary);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 

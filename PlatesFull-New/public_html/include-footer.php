@@ -125,17 +125,7 @@
                         </div>
                 </div>
             </div>
-        <div class="container-fluid px-4">
-            <div class="row">
-                <div class="col-xl-12">
-                    <div class="footer-content">
-                        <div class="footer-bg">
-                            <img src="<?php echo $domainName; ?>/assets/svg/footer-bg.svg" alt="Platesfull">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- footer-bg SVG removed for clean dark footer design -->
         <div class="container">
             <div class="row">
                 <div class="col-xl-12">

@@ -39,9 +39,8 @@ if(!isset($_SESSION['pf-customerDetails'])) { $pgvisitCustomerID = 0; }
 
       $pgvisitUniqueID        =  date("YmdHis").'-'.rand('10000','99999'); 
       $_SESSION['hk-visitor'] = $pgvisitUniqueID;
-      $pgvisitEndTime         = "0000-00-00 00:00:00";
       $pgvisitDuration        = "0 Min";
 
-      $insertPageHistory = $mysqli->query("INSERT INTO history_page_visit (pgvisitCustomerID, pgvisitIP, pgvisitPageURI, pgvisitPageName, pgvisitStartTime, pgvisitEndTime, pgvisitDuration, pgvisitBrowser, pgvisitOS, pgvisitDevice, pgvisitDetails, pgvisitUniqueID, pgvisitFlag) VALUES ('$pgvisitCustomerID', '$pgvisitIP', '$pgvisitPageURI', '$pgvisitPageName', '$pgvisitStartTime', '$pgvisitEndTime', '$pgvisitDuration', '$pgvisitBrowser', '$pgvisitOS', '$pgvisitDevice', '$pgvisitDetails', '$pgvisitUniqueID', '1')");
+      $insertPageHistory = $mysqli->query("INSERT INTO history_page_visit (pgvisitCustomerID, pgvisitIP, pgvisitPageURI, pgvisitPageName, pgvisitStartTime, pgvisitEndTime, pgvisitDuration, pgvisitBrowser, pgvisitOS, pgvisitDevice, pgvisitDetails, pgvisitUniqueID, pgvisitFlag) VALUES ('$pgvisitCustomerID', '$pgvisitIP', '$pgvisitPageURI', '$pgvisitPageName', '$pgvisitStartTime', NULL, '$pgvisitDuration', '$pgvisitBrowser', '$pgvisitOS', '$pgvisitDevice', '$pgvisitDetails', '$pgvisitUniqueID', '1')");
 
 ?>

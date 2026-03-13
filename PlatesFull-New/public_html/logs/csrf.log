@@ -366,3 +366,7 @@
 [2026-03-03 20:37:40] SESSION_STARTED | session_id=b8a4dbd99cd1b63e43951f3c72d3c94d | IP=35.240.163.173 | HOST=uat3.platesfull.com | UA=Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0 Safari/537.36
 [2026-03-03 21:20:33] SESSION_STARTED | session_id=06db5864003dc4d4dbdb251931f1146a | IP=66.112.231.109 | HOST=uat3.platesfull.com | UA=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36
 [2026-03-03 21:22:26] SESSION_STARTED | session_id=0542c94900f688f760822699ecd97119 | IP=157.143.20.242 | HOST=uat3.platesfull.com | UA=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36
+[2026-03-12 21:37:48] SESSION_STARTED | session_id=ap1kf3cdoj42bvrq68opgk8e4u | IP=::1 | HOST=localhost:8888 | UA=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36
+[2026-03-12 21:39:30] REQ | method=GET | host=localhost:8888 | uri=/our-chefs | ip=::1 | sid=ap1kf3cdoj42bvrq68opgk8e4u | cookie=ap1kf3cdoj42bvrq68opgk8e4u
+[2026-03-12 22:03:24] REQ | method=GET | host=localhost:8888 | uri=/customer-enquiry | ip=::1 | sid=ap1kf3cdoj42bvrq68opgk8e4u | cookie=ap1kf3cdoj42bvrq68opgk8e4u
+[2026-03-12 22:03:26] REQ | method=GET | host=localhost:8888 | uri=/ | ip=::1 | sid=ap1kf3cdoj42bvrq68opgk8e4u | cookie=ap1kf3cdoj42bvrq68opgk8e4u

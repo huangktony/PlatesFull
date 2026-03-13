@@ -1,4 +1,4 @@
-    <div class="w-100 mb-1" style="background: var(--col-primary); height: 32px; display: flex; align-items: center; justify-content: center; position: absolute; z-index: 777;">
+    <div class="w-100 mb-1" style="background: var(--col-primary); height: 32px; display: flex; align-items: center; justify-content: center; position: absolute; z-index: 777; letter-spacing: 0.02em;">
         <!-- <p><a class="text-white" style="font-size: 12px;" href="#">Flash Sale: Get 50% off your first order of 3 course meal!</a></p> -->
         <marquee>
         <?php for($ot=1; $ot<4; $ot++) { 
@@ -33,26 +33,28 @@ if (
                     <div class="nav-logo">
                          <img src="<?php echo LOGO; ?>" alt="<?php echo TITLE; ?>" onclick="location.href = '<?php echo $domainName; ?>';" style="cursor: pointer;">
                     </div>
+                    <!-- Desktop horizontal navigation links -->
+                    <nav class="nav-links">
+                        <a href="<?php echo $domainName; ?>" <?php if($currentFileName == 'index.php') echo 'class="active"'; ?>>Home</a>
+                        <a href="<?php echo $pgl_our_chefs; ?>" <?php if($currentFileName == 'our-chefs.php') echo 'class="active"'; ?>>Our Chefs</a>
+                        <a href="<?php echo $pgl_party_helper; ?>" <?php if($currentFileName == 'party-helper.php') echo 'class="active"'; ?>>Party Helpers</a>
+                        <a href="<?php echo $pgl_our_menus; ?>" <?php if($currentFileName == 'our-menus.php') echo 'class="active"'; ?>>Our Menus</a>
+                        <a href="<?php echo $pgl_pricing; ?>" <?php if($currentFileName == 'pricing.php') echo 'class="active"'; ?>>Pricing</a>
+                        <a href="<?php echo $pgl_request_form; ?>" <?php if($currentFileName == 'customer-enquiry.php') echo 'class="active"'; ?>>Enquiry</a>
+                        <a href="https://giftup.app/place-order/985af9ca-623e-45dd-3a05-08dd210f130d?platform=hosted" target="_blank">Gift Card</a>
+                    </nav>
                     <div class="nav-btn">
-                        <?php //echo "<pre>"; print_r($_SESSION['pf-customerDetails']); ?>
-                        <!--<a class="btn" href="javascript:void(0)" onclick="toggleSearch()"><i class="fas fa-map-marker-alt"></i>Search</a>-->
                         <?php if(isset($_SESSION['pf-customerDetails']) && $currentFileName != 'chef-signup.php' && $currentFileName != 'chef-register.php') { ?>
-                            <span>Welcome <?php echo $customerFirstNameSess; ?>!!</span>
-                            <a class="btn ms-2 px-2" href="<?php echo $pgl_myaccount; ?>">
-                                <i class="fas fa-user"></i> My Account
+                            <span style="font-size:14px; font-weight:500; white-space:nowrap;">Hi, <?php echo $customerFirstNameSess; ?></span>
+                            <a class="btn" style="width:auto; padding: 0 14px; height:2.5rem; font-size:14px;" href="<?php echo $pgl_myaccount; ?>">
+                                <i class="fas fa-user"></i> Account
                             </a>
-                            <a class="btn ms-2" href="<?php echo $pgl_logout; ?>">
-                                <i class="fas fa-sign-in-alt"></i> Logout
-                            </a> 
+                            <a class="btn btn-primary-filled" style="width:auto; padding: 0 14px; height:2.5rem; font-size:14px;" href="<?php echo $pgl_logout; ?>">Logout</a>
                         <?php } ?>
                         <?php if($currentFileName != 'user-login.php' && $currentFileName != 'user-signup.php' && !isset($_SESSION['pf-customerDetails'])) { ?>
-                        <a class="btn" href="<?php echo $pgl_user_login; ?>"><i class="fas fa-sign-in-alt"></i>Login</a>
-                        <a class="btn" href="<?php echo $pgl_user_signup; ?>"><i class="fas fa-sign-in-alt"></i>Sign up</a>
+                        <a class="btn" style="width:auto; padding: 0 14px; height:2.5rem; font-size:14px;" href="<?php echo $pgl_user_login; ?>">Login</a>
+                        <a class="btn btn-primary-filled" style="width:auto; padding: 0 14px; height:2.5rem; font-size:14px;" href="<?php echo $pgl_user_signup; ?>">Sign Up</a>
                         <?php } ?>
-                       <!--  <div class="search-input">
-                            <input type="text" placeholder="Enter Postcode">
-                            <button class="btn">Search<i class="fas fa-arrow-right"></i></button>
-                        </div> -->
                     </div>
                 </div>
                 <div class="menu">

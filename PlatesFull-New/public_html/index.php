@@ -1159,7 +1159,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="pf-hero__wrap">
       <div class="row align-items-center g-4">
         <div class="col-lg-7">
-          <h1 class="pf-hero__title">Book a private chef.<br class="d-none d-lg-block">Host like a pro.</h1>
+          <h1 class="pf-hero__title">Hire a Personal Chef<br class="d-none d-lg-block">For Your Home.</h1>
               <div class="pf-availability">
               <span class="pf-availability__label">Now Serving</span>
               <span class="pf-availability__city" id="cityRotator">Austin</span>
@@ -1256,113 +1256,54 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="pf-how">
-  <div class="container text-center">
-    <h2 class="pf-how__title">How it works</h2>
-    <p class="pf-how__sub">
-      Submit a free quote → choose a chef → pay → confirmed → enjoy your event.
-    </p>
+       <!-- Section How it works -->
+        <section class="section section-process">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="section-title text-center">
+                            <h2>How It Works</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-none d-lg-block">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
+                            <img src="assets/img/steps/1.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
+                        </div>
+                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
+                            <img src="assets/img/steps/2.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
+                        </div>
+                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
+                            <img src="assets/img/steps/3.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
+                        </div>
+                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
+                            <img src="assets/img/steps/4.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
+                        </div>
+                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
+                            <img src="assets/img/steps/5.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
+                        </div>
+                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
+                            <img src="assets/img/steps/6.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
+                        </div>
+                    </div>
+                </div>
 
-    <div class="row g-3 g-lg-4 mt-4 text-start">
-      <!-- Step 1 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="pf-step">
-          <div class="pf-step__media">
-              <img src="/assets/img/how/how-it-works-Platesfull-Step1.webp" alt="Submit a free quote" loading="lazy">
-            
-              <div class="pf-step__badge">
-                <img src="/assets/img/how/how-badge-1-send-a-quote.webp" alt="">
-              </div>
+                
+                <div class="d-block d-lg-none">
+                    <div class="how-slider">
+                        <div><img src="assets/img/steps/1.png" class="img-fluid how-card" alt="how platesfull works"></div>
+                        <div><img src="assets/img/steps/2.png" class="img-fluid how-card" alt="how platesfull works"></div>
+                        <div><img src="assets/img/steps/3.png" class="img-fluid how-card" alt="how platesfull works"></div>
+                        <div><img src="assets/img/steps/4.png" class="img-fluid how-card" alt="how platesfull works"></div>
+                        <div><img src="assets/img/steps/5.png" class="img-fluid how-card" alt="how platesfull works"></div>
+                        <div><img src="assets/img/steps/6.png" class="img-fluid how-card" alt="how platesfull works"></div>
+                    </div>
+                </div>
+
+
             </div>
-          <div class="pf-step__body">
-            <div class="pf-step__num">1</div>
-            <div class="pf-step__title">Submit a free quote</div>
-            <div class="pf-step__text">Share your date, guests, location, cuisine, and budget.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="pf-step">
-          <div class="pf-step__media">
-              <img src="/assets/img/how/how-it-works-Platesfull-Step2.webp" alt="Receive chef proposals" loading="lazy">
-            
-              <div class="pf-step__badge">
-                <img src="/assets/img/how/how-badge-2-receive-proposals.webp" alt="">
-              </div>
-            </div>
-          <div class="pf-step__body">
-            <div class="pf-step__num">2</div>
-            <div class="pf-step__title">Receive proposals</div>
-            <div class="pf-step__text">Chefs send menus + pricing for your request.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="pf-step">
-          <div class="pf-step__media">
-              <img src="/assets/img/how/how-it-works-Platesfull-Step3.webp" alt="Choose a chef and book" loading="lazy">
-            
-              <div class="pf-step__badge">
-                <img src="/assets/img/how/how-badge-3-chef.webp" alt="">
-              </div>
-            </div>
-          <div class="pf-step__body">
-            <div class="pf-step__num">3</div>
-            <div class="pf-step__title">Choose your chef</div>
-            <div class="pf-step__text">Pick the menu and chef that fits your vibe.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="col-md-6 col-lg-6">
-        <div class="pf-step">
-         <div class="pf-step__media">
-              <img src="/assets/img/how/how-it-works-Platesfull-step4.webp" alt="Pay and confirm booking" loading="lazy">
-            
-              <div class="pf-step__badge">
-                <img src="/assets/img/how/how-badge-4-pay.webp" alt="Pay and confirm booking">
-              </div>
-            </div>
-          <div class="pf-step__body">
-            <div class="pf-step__num">4</div>
-            <div class="pf-step__title">Pay & confirm</div>
-            <div class="pf-step__text">Chef sends a payment link. Once paid, your booking is confirmed.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 5 -->
-      <div class="col-md-6 col-lg-6">
-        <div class="pf-step">
-          <div class="pf-step__media">
-              <img src="/assets/img/how/how-it-works-Platesfull-Step5.webp" alt="Enjoy the event while we handle everything" loading="lazy">
-            
-              <div class="pf-step__badge">
-                <img src="/assets/img/how/how-badge-5-enjoy.webp" alt="Enjoy the event while we handle everything">
-              </div>
-            </div>
-          <div class="pf-step__body">
-            <div class="pf-step__num">5</div>
-            <div class="pf-step__title">Enjoy your event</div>
-            <div class="pf-step__text">We handle groceries, cooking, serving, and cleaning up after.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pf-how__cta">
-      <button type="button" class="btn pf-btn-primary" data-bs-toggle="modal" data-bs-target="#chefFlowModal">
-        Get a Free Quote
-      </button>
-    </div>
-  </div>
-</section>
+        </section>
         <!---->
 
         <!-- Section New Chef -->
@@ -1622,24 +1563,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- -->
         
         <!-- Section Enquiry -->
-        <section class="section section-features py-2">
-            <div class="container py-3">
-                <div class="d-flex justify-content-center align-items-center">
-                <h2 class="display-6 me-4 text-white">Need help in choosing the right Chef?</h2>
-               <a href="javascript:void(0);" 
-                   data-bs-toggle="modal" 
-                   data-bs-target="#chefFlowModal" 
-                   style="background-color: var(--col-secondary); color: #000; width: 16rem;" 
-                   class="btn">
-                   Get Started
-                </a>
-                
-                </div>
-            </div>
-        </section>
-        
- 
-
 
           <!-- Section Our Services -->
         <section class="section section-process">
@@ -1656,34 +1579,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <div class="d-none d-lg-block">
                     <div class="row justify-content-center">
                         
-                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-3 d-flex justify-content-center">
-
-
+                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-4">
                             <div class="service-card-wrapper" style="--bg-img: url('assets/img/services/5.webp');">
                                <img src="assets/img/services/5.webp" alt="Casual comfort dining at home">
                             </div>
-                            
-                            
-                          
+                            <div class="pkg-label mt-3 px-1">
+                                <h5 class="pkg-name">Casual Comfort</h5>
+                                <p class="pkg-price">Pricing: $50–$75 / person</p>
+                                <p class="pkg-desc">Everyday favorites cooked fresh. Relaxed dining with a personal touch.</p>
+                            </div>
                         </div>
 
-                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-3 d-flex justify-content-center">
-
+                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-4">
                             <div class="service-card-wrapper" style="--bg-img: url('assets/img/services/6.webp');">
                                <img src="assets/img/services/6.webp" alt="Elevated gourmet dining at home">
                             </div>
-
-                            
+                            <div class="pkg-label mt-3 px-1">
+                                <h5 class="pkg-name">Elevated Gourmet</h5>
+                                <p class="pkg-price">Pricing: $75–$100 / person</p>
+                                <p class="pkg-desc">Chef-crafted menus with premium ingredients and elegant plating.</p>
+                            </div>
                         </div>
                         
-                        
-                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-3 d-flex justify-content-center">
-
+                        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-4">
                             <div class="service-card-wrapper" style="--bg-img: url('assets/img/services/7.webp');">
                                <img src="assets/img/services/7.webp" alt="Signature luxury dining at home">
                             </div>
-                            
-
+                            <div class="pkg-label mt-3 px-1">
+                                <h5 class="pkg-name">Signature Luxury</h5>
+                                <p class="pkg-price">Pricing: $100–$150+ / person</p>
+                                <p class="pkg-desc">Full white-glove experience with custom multi-course menus and wine pairing.</p>
+                            </div>
                         </div>
                         
                         <!--<div class="col-xl-3 col-md-3 col-sm-6 col-xs-12 how-works mb-3">
@@ -1712,239 +1638,138 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
         </section>
         <!---->
-        
-        
-               <!-- Section Party Helpers -->
-   <section class="section section-party-helpers">
-          <div class="container">
-            <div class="section-title text-center mb-4">
-              <h2>Party Helper Packages</h2>
-              
-               <h3 style="color: var(--col-secondary);">Party Helpers to setup, serve, and clean - so you can enjoy with your guests. </h3>
-            </div>
-            <div class="party-helpers-wrapper">
-        
-              <!-- Essentials -->
-              <div class="flip-card" >
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="assets/img/party-helpers/essentials.webp" alt="Essentials Party Helper" />
-                    <h3>Essentials-$120+</h3>
-                  </div>
-                  <div class="flip-card-back">
-                    <h3>Essentials</h3>
-                    <ul class="card-features">
-                      <li>✅ Prepare and beautifully arrange the kitchen counter and dining table for your dinner</li>
-                      <li>🍷 Ensure water glasses are filled and the food is warmed, ready to delight your guests</li>
-                      <li>👋 Welcome and assist your guests for the first 30 minutes, creating a warm and smooth start to your event</li>
-                    </ul>
-                    <ul class="card-info">
-                      <li><span class="info-dot"></span> <strong>Pricing:</strong> $120+</li>
-                      <li><span class="info-dot"></span> <strong>Availability:</strong> Austin</li>
-                    </ul>
-                    <!--<div class="helper-text">Tap again to Book Party Helper</div>-->
-                  </div>
-                </div>
-              </div>
-        
-              <!-- Premium -->
-              <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="assets/img/party-helpers/premium.webp" alt="Premium Party Helper" />
-                    <h3>Premium-$180+</h3>
-                  </div>
-                  <div class="flip-card-back">
-                    <h3>Premium</h3>
-                    <ul class="card-features">
-                      <li>✅ Includes all services from Essentials</li>
-                      <li>🧽 Keep your kitchen sparkling—counters wiped and dishes neatly cleaned</li>
-                      <li>🧹 Floors tidy and trash cleared, so your space is party-ready</li>
-                    </ul>
-                    <ul class="card-info">
-                      <li><span class="info-dot"></span> <strong>Pricing:</strong> $180+</li>
-                      <li><span class="info-dot"></span> <strong>Availability:</strong> Austin</li>
-                    </ul>
-                       <!--<div class="helper-text">Tap again to Book Party Helper</div>-->
-                  </div>
-                </div>
-              </div>
-        
-              <!-- Signature -->
-              <div class="flip-card" >
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="assets/img/party-helpers/signature.webp" alt="Signature Party Helper" />
-                    <h3>Signature-$300+</h3>
-                  </div>
-                  <div class="flip-card-back">
-                    <h3>Signature</h3>
-                    <ul class="card-features">
-                      <li>✅ All Premium services included</li>
-                      <li>🧼 Post-party cleanup—relax while we restore your home to perfect condition</li>
-                      <li>🎉 Optional luxurious add-ons: grazing tables, charcuterie boards, and elegant table decor</li>
-                    </ul>
-                    <ul class="card-info">
-                      <li><span class="info-dot"></span> <strong>Pricing:</strong> $300+</li>
-                      <li><span class="info-dot"></span> <strong>Availability:</strong> Austin</li>
-                    </ul>
-                         <!--<div class="helper-text">Tap again to Book Party Helper</div>-->
-                  </div>
-                </div>
-              </div>
-        
-            </div>
-           <div class="d-flex flex-column align-items-center mt-3">
-                            <div class="d-flex justify-content-center gap-2 flex-nowrap">
 
-                               <button
-                                    type="button"
-                                    class="btn mb-2"
-                                    style="background-color: var(--col-secondary); color: #000;"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#chefFlowModal">
-                                    Get Started
-                                </button>
-                            
-                                <a
-                                    href="<?php echo $domainName; ?>/our-chefs"
-                                    class="btn btn-outline-secondary px-4">
-                                    Browse Party Helpers
-                                </a>
-                            
-                            </div>
-                        
-                            <div class="trust-pill">
-                                <i class="fas fa-shield-check"></i>
-                                <span>Verified helpers</span>
-                                <span class="dot">•</span>
-                                <span>Flexible pricing</span>
-                            </div>
-            </div>
-                        
-
-          </div>
-        </section>
-
-
-
-  <!-- Add-on Party Experiences Section -->
-
-
-        
-        
-       <!-- Section How it works -->
-        <section class="section section-process">
+        <!-- Section Stat Counter -->
+        <section class="section section-features">
             <div class="container">
                 <div class="row">
-                    <div class="col-xl-12">
-                        <div class="section-title text-center">
-                            <h2>How It Works</h2>
+                    <?php $statCount = array(); $s = 1;
+                            $statSql = $mysqli->query("SELECT * FROM stat_counter");
+                            While($statRow = mysqli_fetch_array($statSql)) {
+                                $statCount[$s] = $statRow['statCount'];  $s++; } ?>
+                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
+                        <div class="features-content">
+                            <div class="features-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="features-text">
+                                <h4><?php echo $statCount[1]; ?>+</h4>
+                                <p>Verified & trained chefs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
+                        <div class="features-content">
+                            <div class="features-icon">
+                                <i class="fas fa-house-user"></i>
+                            </div>
+                            <div class="features-text">
+                                <h4 class="title"><?php echo $statCount[2]; ?>+</h4>
+                                <p>Households served</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
+                        <div class="features-content">
+                            <div class="features-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="features-text">
+                                <h4 class="title"><?php echo $statCount[3]; ?>+</h4>
+                                <p>Meals cooked with love</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
+                        <div class="features-content">
+                            <div class="features-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="features-text">
+                                <h4 class="title"><?php echo $statCount[4]; ?>+</h4>
+                                <p>Guests Served</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="d-none d-lg-block">
-                    <div class="row justify-content-center">
-                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
-                            <img src="assets/img/steps/1.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
-                        </div>
-                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
-                            <img src="assets/img/steps/2.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
-                        </div>
-                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
-                            <img src="assets/img/steps/3.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
-                        </div>
-                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
-                            <img src="assets/img/steps/4.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
-                        </div>
-                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
-                            <img src="assets/img/steps/5.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
-                        </div>
-                        <div class="col-xl-2 col-md-3 col-sm-6 how-works mb-3">
-                            <img src="assets/img/steps/6.png" class="img-fluid how-card" style="border: 1px solid var(--col-primary); border-radius: 10px;" alt="how platesfull works">
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div class="d-block d-lg-none">
-                    <div class="how-slider">
-                        <div><img src="assets/img/steps/1.png" class="img-fluid how-card" alt="how platesfull works"></div>
-                        <div><img src="assets/img/steps/2.png" class="img-fluid how-card" alt="how platesfull works"></div>
-                        <div><img src="assets/img/steps/3.png" class="img-fluid how-card" alt="how platesfull works"></div>
-                        <div><img src="assets/img/steps/4.png" class="img-fluid how-card" alt="how platesfull works"></div>
-                        <div><img src="assets/img/steps/5.png" class="img-fluid how-card" alt="how platesfull works"></div>
-                        <div><img src="assets/img/steps/6.png" class="img-fluid how-card" alt="how platesfull works"></div>
-                    </div>
-                </div>
-
-
             </div>
         </section>
         <!---->
 
-        
-        
-         <!-- Section Why Platesfull -->
-       <!-- Section Why Platesfull -->
-            <section class="section section-process">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xl-12">
-                            <div class="section-title text-center">
-                                <h2>Why Platesfull</h2>
-                                <h3 style="color: var(--col-secondary);">Provides Personalized dining and Personal Chef services</h3>
-                            </div>
+        <!-- Section Testimonial -->
+        <section class="section section-testimonial">
+        <section class="section section-testimonial">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-xl-6">
+                        <div class="section-title">
+                            <span>Our Testimonials</span>
+                            <h2>What Our Clients Say</h2>
                         </div>
                     </div>
-            
-                    <!-- Desktop Grid -->
-                    <div class="d-none d-lg-flex row justify-content-center">
-                        <div class="col-xl-3 col-md-3 col-sm-6 col-xs-12 how-works mb-3">
-                            <img class="img-fluid" alt="Why choose Platesfull" loading="lazy" src="assets/img/why-platesfull/why-platesfull-1.webp" style="border: 1px solid var(--col-primary);border-radius: 10px;" alt="Why Choose Platesfull as a Personal Chef Service">
-                        </div>
-                        <div class="col-xl-3 col-md-3 col-sm-6 col-xs-12 how-works mb-3">
-                            <img class="img-fluid" alt="Why choose Platesfull" loading="lazy" src="assets/img/why-platesfull/why-platesfull-2.webp" style="border: 1px solid var(--col-primary);border-radius: 10px;" alt="Why Choose Platesfull as a Personal Chef Service">
-                        </div>
-                        <div class="col-xl-3 col-md-3 col-sm-6 col-xs-12 how-works mb-3">
-                            <img class="img-fluid" alt="Why choose Platesfull" loading="lazy" src="assets/img/why-platesfull/why-platesfull-3.webp" style="border: 1px solid var(--col-primary);border-radius: 10px;" alt="Why Choose Platesfull as a Personal Chef Service">
-                        </div>
-                        <div class="col-xl-3 col-md-3 col-sm-6 col-xs-12 how-works mb-3">
-                            <img class="img-fluid" alt="Why choose Platesfull" loading="lazy" src="assets/img/why-platesfull/why-platesfull-4.webp" style="border: 1px solid var(--col-primary);border-radius: 10px;" alt="Why Choose Platesfull as a Personal Chef Service">
+                    <div class="col-xl-6">
+                        <div class="testimonial-nav">
+                            <button class="testimonial-nav-prev"><i class="fas fa-arrow-left"></i></button>
+                            <button class="testimonial-nav-next"><i class="fas fa-arrow-right"></i></button>
                         </div>
                     </div>
-            
-                    <!-- Mobile -->
-                    <div class="d-block d-lg-none">
-                        
-                    
-                        <div class="why-slider">
-                            <div>
-                                <img src="assets/img/why-platesfull/why-platesfull-1.webp" class="img-fluid why-card" alt="Why Choose Platesfull as a Personal Chef Service">
-                            </div>
-                            <div>
-                                <img src="assets/img/why-platesfull/why-platesfull-2.webp" class="img-fluid why-card" alt="Why Choose Platesfull as a Personal Chef Service">
-                            </div>
-                            <div>
-                                <img src="assets/img/why-platesfull/why-platesfull-3.webp" class="img-fluid why-card" alt="Why Choose Platesfull as a Personal Chef Service">
-                            </div>
-                            <div>
-                                <img src="assets/img/why-platesfull/why-platesfull-4.webp" class="img-fluid why-card" alt="Why Choose Platesfull as a Personal Chef Service">
-                            </div>
-                        </div>
-                    </div>
-
-
                 </div>
-            </section>
-
-        
+                <div class="swiper-container">
+                    <div class="swiper-wrapper">
+                    <?php
+                    $i = 1;
+                    $testimonialSql = $mysqli->query("SELECT * FROM testimonial WHERE testimonialActive='Online' AND testimonialFlag=1 ORDER BY testimonialID DESC");
+                    $testimonialSqlCount = mysqli_num_rows($testimonialSql);
+                    if($testimonialSqlCount > 0) {
+                        while($testimonialRow    = mysqli_fetch_array($testimonialSql)){
+                            $testimonialID           = trim($testimonialRow['testimonialID']);
+                            $testimonialPersonName   = trim($testimonialRow['testimonialPersonName']);
+                            $testimonialProfileTitle = trim($testimonialRow['testimonialProfileTitle']);
+                            $testimonialTitle        = trim($testimonialRow['testimonialTitle']);
+                            $testimonialMessage      = trim($testimonialRow['testimonialMessage']);
+                            $testimonialRating       = trim($testimonialRow['testimonialRating']); 
+                            $testimonialImage        = trim($testimonialRow['testimonialImage']);
+                            $testimonialActive       = trim($testimonialRow['testimonialActive']);
+                            $testimonialCreatedDate  = trim($testimonialRow['testimonialCreatedDate']); ?>
+                        <div class="swiper-slide">
+                            <div class="testimonial-item">
+                                <div class="testimonial-item-header">
+                                    <div>
+                                        <h5> <?php echo $testimonialTitle; ?></h5>
+                                        <div>
+                                            <?php for($s=1;$s<=$testimonialRating;$s++) { ?><i class="fas fa-star"></i><?php } ?>
+                                        </div>
+                                    </div>
+                                   <div>
+                                        <i class="fas fa-quote-right quote-icon"></i>
+                                   </div>
+                                </div>
+                                <div class="testimonial-item-content" style="overflow: auto; scrollbar-width: thin; scrollbar-color: var(--col-primary) var(--col-secondary);">
+                                    <p>“<?php echo $testimonialMessage; ?>”</p>
+                                </div>
+                                <div class="testimonial-item-footer">
+                                    <div>
+                                        <?php if($testimonialImage != '') { ?>
+                                        <img class="img-thumbnail" alt="Customers feedback about Platesfull"  loading="lazy" src="<?php echo $urlCMSImagesLink; ?>/<?php echo $testimonialImage; ?>">
+                                        <?php } ?>
+                                    </div>
+                                    <div>
+                                        <h5><?php echo $testimonialPersonName; ?></h5>
+                                        <span><?php echo $testimonialProfileTitle; ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php } } ?>
+                    </div>
+                </div>
+            </div>
+        </section>
         <!---->
 
+        <!---->
  <!--FAQs on Home page---->
         
-        <!-- FAQs Section -->
-<!-- FAQs Section -->
 <section class="faq-section py-5">
     <div class="container">
         <div class="row justify-content-center">
@@ -2128,668 +1953,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
 </section>
 
-
-   <!-- Add-on Party Experiences Section -->
-<section class="section section-experiences">
-  <div class="container overflow-visible">
-    <div class="section-title text-center">
-      <h2>Turn Dinner Into an Experience</h2>
-      
-       <h3 style="color: var(--col-secondary);">Connect with our party partners to elevate your chef experience</h3>
-    </div>
-
-    <div class="experience-slider">
-
-      <!-- Magician (Live) -->
-      <div class="experience-card">
-        <div class="experience-card-inner">
-
-          <!-- Front -->
-          <div class="experience-card-front">
-            <img src="assets/img/experiences/Magician.webp" alt="Magician" loading="lazy" />
-            <div class="experience-overlay">
-              <h5>Magician</h5>
-              <span>Perfect for birthdays & celebrations</span>
-            </div>
-          </div>
-
-          <!-- Back -->
-          <div class="experience-card-back">
-            <h5>Magician</h5>
-            <p>
-              Curated magic performances tailored to your guests, theme, and
-              occasion.
-            </p>
-            <ul>
-              <li><strong>Starting from:</strong> $750</li>
-              <li><strong>Availability:</strong> Greater Austin Area</li>
-            </ul>
-            <span class="flip-hint">Tap to go back</span>
-          </div>
-
-        </div>
-      </div>
-
-<!-- Photographer (Coming Soon) -->
-      <div class="experience-card">
-        <div class="experience-card-inner">
-
-          <div class="experience-card-front">
-            <img src="assets/img/experiences/photographer.webp" alt="Poet" loading="lazy" />
-            <div class="experience-overlay">
-              <h5>Photographers</h5>
-              <span>Picture-Perfect Memories</span>
-            </div>
-           
-          </div>
-
-          <div class="experience-card-back">
-            <h5>Photographers</h5>
-            <p>
-              Capture every smile, candid moment, and special detail with professional photography tailored to your event.
-            </p>
-            <ul>
-              <li><strong>Starting from:</strong> $175</li>
-              <li><strong>Availability:</strong> Greater Austin Area</li>
-            </ul>
-            <span class="flip-hint">Tap to go back</span>
-          </div>
-
-        </div>
-      </div>
-      <!-- Violinist (Coming Soon) -->
-     <div class="experience-card">
-        <div class="experience-card-inner">
-
-          <div class="experience-card-front">
-            <img src="assets/img/experiences/violnist.webp" alt="Violinist" loading="lazy" />
-            <div class="experience-overlay">
-              <h5>Live Violinist</h5>
-              <span>Elegant & romantic evenings</span>
-            </div>
-
-          </div>
-
-          <div class="experience-card-back">
-            <h5>Live Violinist</h5>
-            <p>
-              Sophisticated live violin performances perfect for intimate
-              dinners and celebrations.
-            </p>
-            <ul>
-              <li><strong>Starting from:</strong> TBD</li>
-              <li><strong>Availability:</strong> Coming Soon</li>
-            </ul>
-            <span class="flip-hint">Tap to go back</span>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Dancers (Coming Soon) -->
-      <div class="experience-card coming-soon">
-        <div class="experience-card-inner">
-
-          <div class="experience-card-front">
-            <img src="assets/img/experiences/dancers.webp" alt="Dancers" loading="lazy" />
-            <div class="experience-overlay">
-              <h5>Live Dancers</h5>
-              <span>Elegant & vibrant evenings</span>
-            </div>
-            <div class="coming-soon-badge">
-              <span>Coming Soon</span>
-            </div>
-          </div>
-
-          <div class="experience-card-back">
-            <h5>Live Dancers</h5>
-            <p>
-              High-energy dance performances customized to your event vibe.
-            </p>
-            <ul>
-              <li><strong>Starting from:</strong> TBD</li>
-              <li><strong>Availability:</strong> Coming Soon</li>
-            </ul>
-            <span class="flip-hint">Tap to go back</span>
-          </div>
-
-        </div>
-      </div>
-
-      
-
-      <!-- & More -->
-      <div class="experience-card experience-more">
-        <div class="experience-more-content">
-          <h5>& more</h5>
-          <span>Surprise experiences available</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-    
-    <!--Add on party Experiences-->     
-        
-        
-        <!---->
-        
-        <!-- Section Stat Counter -->
-        <section class="section section-features">
-            <div class="container">
-                <div class="row">
-                    <?php $statCount = array(); $s = 1;
-                            $statSql = $mysqli->query("SELECT * FROM stat_counter");
-                            While($statRow = mysqli_fetch_array($statSql)) {
-                                $statCount[$s] = $statRow['statCount'];  $s++; } ?>
-                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
-                        <div class="features-content">
-                            <div class="features-icon">
-                                <i class="fas fa-user-check"></i>
-                            </div>
-                            <div class="features-text">
-                                <h4><?php echo $statCount[1]; ?>+</h4>
-                                <p>Verified & trained chefs</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
-                        <div class="features-content">
-                            <div class="features-icon">
-                                <i class="fas fa-house-user"></i>
-                            </div>
-                            <div class="features-text">
-                                <h4 class="title"><?php echo $statCount[2]; ?>+</h4>
-                                <p>Households served</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
-                        <div class="features-content">
-                            <div class="features-icon">
-                                <i class="fas fa-utensils"></i>
-                            </div>
-                            <div class="features-text">
-                                <h4 class="title"><?php echo $statCount[3]; ?>+</h4>
-                                <p>Meals cooked with love</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="column col-xl-3 col-lg-6 col-md-6 col-sm-12 mb-3">
-                        <div class="features-content">
-                            <div class="features-icon">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <div class="features-text">
-                                <h4 class="title"><?php echo $statCount[4]; ?>+</h4>
-                                <p>Guests Served</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!---->
-        
-        <!-- Section Cuisines 
-        <section class="section section-cuisines">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="section-title">
-                            
-                            <h2>Our Top Menus</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                <?php
-                    $c = 1;
-                    $cravingSql = $mysqli->query("SELECT * FROM craving_for ORDER BY cravingID ASC");
-                    While($cravingRow = mysqli_fetch_array($cravingSql)) {
-                        $cravingID        = $cravingRow['cravingID'];
-                        $cravingCuisineID = $cravingRow['cravingCuisineID'];
-                        $cuisinesNameSql  = $mysqli->query("SELECT * FROM sm_cuisines WHERE cuisinesID=$cravingCuisineID");
-                        $cuisinesNameRow  = mysqli_fetch_array($cuisinesNameSql);
-                        $cuisinesName     = $cuisinesNameRow['cuisinesName'];
-                        $cuisinesNameUrl  = str_replace(' ', '-', strtolower($cuisinesName)); 
-                        
-                        $cuisineIDSearchQuery = '(chefDishesSupported LIKE'."'%". '"' .$cravingCuisineID. '"' ."%') AND"; 
-                        //$idishSearchSql        = $mysqli->query("SELECT * FROM individual_dish id JOIN ppl_chef pc ON id.chefID = pc.chefID WHERE id.idishCuisine=$cravingCuisineID AND id.idishActive = 'Active' AND id.idishStatus = 1 AND id.idishFlag = 1 AND pc.chefRegisterDone = 1 AND pc.chefActive = 'Active' AND pc.chefShowInWeb = 'Yes' AND pc.chefFlag = 1");
-
-                          $idishSearchSql = $mysqli->query("SELECT * FROM party_menu pm JOIN ppl_chef pc ON pm.chefID = pc.chefID WHERE (pm.partymenuCuisine=$cravingCuisineID) AND pm.partymenuActiveStatus='Active' AND pm.partymenuFlag=1 AND pc.chefRegisterDone = 1 AND pc.chefActive = 'Active' AND pc.chefShowInWeb = 'Yes' AND pc.chefFlag = 1  AND pc.chefInterestedIn='Chef'");
-
-                        $idishSearchCount    = mysqli_num_rows($idishSearchSql); 
-                        
-                        $cravingImage1      = $cravingRow['cravingImage1'];
-                        $cravingImage2      = $cravingRow['cravingImage2'];
-                ?>
-                    <?php if($c < 5) { ?>
-                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 d-none d-lg-block">
-                        <div class="food-item">
-                            <div id="carousel<?php echo $c; ?>" class="carousel slide" data-bs-ride="carousel">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <a style="cursor: pointer;" onclick='javacript: document.getElementById("ourtopmenusSearch").value = <?php echo $cravingCuisineID; ?>; document.getElementById("searchByCuisines").submit();'>
-                                             
-                                            <img loading="lazy"  alt="Top Menus prepared by Personal Chefs at Platesfull" class="d-block w-100" src="<?php echo $urlCMSImagesLink; ?>/<?php echo $cravingImage1; ?>">
-                                        </a>
-                                    </div>
-                                    <div class="carousel-item">
-                                       
-                                        <a style="cursor: pointer;" onclick='javacript: document.getElementById("ourtopmenusSearch").value = <?php echo $cravingCuisineID; ?>; document.getElementById("searchByCuisines").submit();'>
-                                            <img loading="lazy"  alt="Top Menus prepared by Personal Chefs at Platesfull" src="<?php echo $urlCMSImagesLink; ?>/<?php echo $cravingImage2; ?>">
-                                        </a>
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carousel<?php echo $c; ?>" data-bs-slide="prev">
-                                    <img  alt="Top Menus prepared by Personal Chefs at Platesfull"  src="assets/svg/svg-left-arrow.svg">
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carousel<?php echo $c; ?>" data-bs-slide="next">
-                                    <img  alt="Top Menus prepared by Personal Chefs at Platesfull"  src="assets/svg/svg-right-arrow.svg">
-                                </button>
-                            </div>
-                            <a class="bg-warning" style="font-size: small; height: auto; cursor: pointer;" onclick='javacript: document.getElementById("ourtopmenusSearch").value = <?php echo $cravingCuisineID; ?>; document.getElementById("searchByCuisines").submit();'><?php echo $cuisinesName; ?>
-                                <span>(<?php echo $idishSearchCount; ?>)</span>
-                            </a>
-                        </div>
-                    </div>
-                <?php } $c++; } ?>
-                </div>
-                
-                <div class="row d-block d-lg-none">
-                    <div class="col-xl-12">
-                        <div class="sscuisine">
-                             <?php
-                                $cravingSql = $mysqli->query("SELECT * FROM craving_for ORDER BY cravingID ASC");
-                                While($cravingRow = mysqli_fetch_array($cravingSql)) {
-                                    $cravingID        = $cravingRow['cravingID'];
-                                    $cravingCuisineID = $cravingRow['cravingCuisineID'];
-                                    $cuisinesNameSql  = $mysqli->query("SELECT * FROM sm_cuisines WHERE cuisinesID=$cravingCuisineID");
-                                    $cuisinesNameRow  = mysqli_fetch_array($cuisinesNameSql);
-                                    $cuisinesName     = $cuisinesNameRow['cuisinesName'];
-                                    $cuisinesNameUrl  = str_replace(' ', '-', strtolower($cuisinesName)); 
-                                    
-                                    $cuisineIDSearchQuery = '(chefDishesSupported LIKE'."'%". '"' .$cravingCuisineID. '"' ."%') AND"; 
-                                  //  $idishSearchSql        = $mysqli->query("SELECT * FROM individual_dish id JOIN ppl_chef pc ON id.chefID = pc.chefID WHERE id.idishCuisine=$cravingCuisineID AND id.idishActive = 'Active' AND id.idishStatus = 1 AND id.idishFlag = 1 AND pc.chefRegisterDone = 1 AND pc.chefActive = 'Active' AND pc.chefShowInWeb = 'Yes' AND pc.chefFlag = 1");
-
-                                       $idishSearchSql = $mysqli->query("SELECT * FROM party_menu pm JOIN ppl_chef pc ON pm.chefID = pc.chefID WHERE (pm.partymenuCuisine=$cravingCuisineID) AND pm.partymenuActiveStatus='Active' AND pm.partymenuFlag=1 AND pc.chefRegisterDone = 1 AND pc.chefActive = 'Active' AND pc.chefShowInWeb = 'Yes' AND pc.chefFlag = 1  AND pc.chefInterestedIn='Chef'");
-
-                                    $idishSearchCount    = mysqli_num_rows($idishSearchSql); 
-                                    
-                                    $cravingImage1      = $cravingRow['cravingImage1'];
-                                    $cravingImage2      = $cravingRow['cravingImage2'];
-                            ?>
-                                <div class="p-1">
-                                    <a style="cursor: pointer;" onclick='javacript: document.getElementById("ourtopmenusSearch").value = <?php echo $cravingCuisineID; ?>; document.getElementById("searchByCuisines").submit();'>
-                                        <img loading="lazy"  alt="Top Menus prepared by Personal Chefs at Platesfull" class="img-fluid rounded" src="<?php echo $urlCMSImagesLink; ?>/<?php echo $cravingImage1; ?>">
-                                        <p class="bg-warning rounded-bottom" style="position: relative; bottom: 20px; text-align: center;"><?php echo $cuisinesName; ?> <span style="font-size: small;">(<?php echo $idishSearchCount; ?>)</span></p>
-                                    </a>
-                                </div>
-                            <?php } ?>
-                        </div>
-                    </div>
-                </div>
-                
-                <form name="searchByCuisines" id="searchByCuisines" action="<?php echo $pgl_our_menus; ?>" method="POST">
-                    <input type="hidden" name="ourtopmenusSearch" id="ourtopmenusSearch" value="All">
-                </form>
-                
-            </div>
-        </section>
-       -->
-        
-        <!-- Section Promo Videos 
-        <section class="section section-blog">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="section-title text-center">
-                            <span>Promotions & How-to's</span>
-                            <h2>Our Videos</h2>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="row justify-content-center">
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <div class="blog-item" style="height: 375px;">
-                            <div class="blog-img">
-                                <div class="vcontainer">
-                                    <iframe class="responsive-iframe" src="<?php echo $homePageVideoLink1; ?>" allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="blog-content p-3" style="gap: unset;">
-                                <h5 class="fs-6" style="color:var(--col-secondary);"><?php echo $homePageVideoTitle1; ?></h5>
-                                <p style="font-size: small; color:var(--col-primary);"><?php echo $homePageVideoDescription1; ?></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <div class="blog-item" style="height: 375px;">
-                            <div class="blog-img">
-                                <div class="vcontainer">
-                                     <iframe class="responsive-iframe" src="<?php echo $homePageVideoLink2; ?>" allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="blog-content p-3" style="gap: unset;">
-                                <h5 class="fs-6" style="color:var(--col-secondary);"><?php echo $homePageVideoTitle2; ?></h5>
-                                <p style="font-size: small; color:var(--col-primary);"><?php echo $homePageVideoDescription2; ?></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <div class="blog-item" style="height: 375px;">
-                            <div class="blog-img">
-                                <div class="vcontainer">
-                                     <iframe class="responsive-iframe" src="<?php echo $homePageVideoLink3; ?>" allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="blog-content p-3" style="gap: unset;">
-                                <h5 class="fs-6" style="color:var(--col-secondary);"><?php echo $homePageVideoTitle3; ?></h5>
-                                <p style="font-size: small; color:var(--col-primary);"><?php echo $homePageVideoDescription3; ?></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="row d-block d-lg-none">
-                    <div class="col-xl-12">
-                        <div class="ssvideo">
-                            <div class="p-1">
-                                <div class="blog-item" style="height: 350px;">
-                                    <div class="blog-img">
-                                        <div class="vcontainer">
-                                             <iframe class="responsive-iframe" loading="lazy" src="<?php echo $homePageVideoLink1; ?>" allowfullscreen></iframe>
-                                        </div>
-                                    </div>
-                                    <div class="blog-content p-3" style="gap: unset;">
-                                        <h5 class="fs-6 mb-2" style="color:var(--col-secondary); line-height: 1.25rem;"><?php echo $homePageVideoTitle1; ?></h5>
-                                        <p style="font-size: small; color:var(--col-primary);"><?php echo $homePageVideoDescription1; ?></p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-1">
-                                <div class="blog-item" style="height: 350px;">
-                                    <div class="blog-img">
-                                        <div class="vcontainer">
-                                             <iframe class="responsive-iframe" loading="lazy" src="<?php echo $homePageVideoLink2; ?>" allowfullscreen></iframe>
-                                        </div>
-                                    </div>
-                                    <div class="blog-content p-3" style="gap: unset;">
-                                        <h5 class="fs-6 mb-2" style="color:var(--col-secondary); line-height: 1.25rem;"><?php echo $homePageVideoTitle2; ?></h5>
-                                        <p style="font-size: small; color:var(--col-primary);"><?php echo $homePageVideoDescription2; ?></p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-1">
-                                <div class="blog-item" style="height: 350px;">
-                                    <div class="blog-img">
-                                        <div class="vcontainer">
-                                             <iframe class="responsive-iframe" loading="lazy" src="<?php echo $homePageVideoLink3; ?>" allowfullscreen></iframe>
-                                        </div>
-                                    </div>
-                                    <div class="blog-content p-3" style="gap: unset;">
-                                        <h5 class="fs-6 mb-2" style="color:var(--col-secondary); line-height: 1.25rem;"><?php echo $homePageVideoTitle3; ?></h5>
-                                        <p style="font-size: small; color:var(--col-primary);"><?php echo $homePageVideoDescription3; ?></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-        </section>
-      -->
-        
-        <!-- Section Blog-->
-        <section class="section section-blog">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="section-title text-center">
-                            <span>News & Blogs</span>
-                            <h2>Our Latest News Feed</h2>
-                            <p>Tips for hosting a dinner party: Receipe drops form celebrity chefs, top tips for alfresco <br> dining, favourite dinner party games and much more</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- show only larger devices -->
-                <div class="row justify-content-center">
-                    <?php
-                    $blogSql = $mysqli->query("SELECT * FROM blog WHERE blogActive='Online' AND blogFlag=1 ORDER BY RAND() LIMIT 3");
-                    $blogSqlCount = mysqli_num_rows($blogSql);
-                    if($blogSqlCount > 0) {
-                        while($blogRow      = mysqli_fetch_array($blogSql)) {
-                            $blogID       = trim($blogRow['blogID']);
-                            $blogUniqueID = trim($blogRow['blogUniqueID']);
-                            $blogTitle    = trim($blogRow['blogTitle']);
-
-                            $blogTitleUrl = str_replace(' ', '-', strtolower($blogTitle)); 
-                            $blogTitleUrl = clean($blogTitleUrl);
-
-                            $blogCategory     = trim($blogRow['blogCategory']);
-                            $bcSql  = $mysqli->query("SELECT * FROM sm_blog_category WHERE blogcategoryID=$blogCategory");
-                            $bcRow            = mysqli_fetch_array($bcSql);
-                            $blogcategoryID   = trim($bcRow['blogcategoryID']);
-                            $blogcategoryName = trim($bcRow['blogcategoryName']); 
-
-                            $blogLink    = trim($blogRow['blogLink']);
-                            $blogDate    = date_create($blogRow['blogDate']);
-                            $blogDate    = date_format($blogDate, 'd-M-Y');
-
-                            $blogImage   = trim($blogRow['blogImage']);
-                            $blogActive  = trim($blogRow['blogActive']);
-
-                            $blogDetails = trim($blogRow['blogDetails']);
-                            $blogAuthor  = trim($blogRow['blogAuthor']);  
-
-                            // echo $_SERVER['DOCUMENT_ROOT'];
-
-                            $imagePath        = $urlCMSImagesLink.'/'.$blogImage; 
-
-                            if(file_exists($_SERVER['DOCUMENT_ROOT']."/cms-images/".$blogImage)) {
-                               $imagePath = $urlCMSImagesLink.'/'.$blogImage;
-                            }
-                            if($blogImage == '' || (!file_exists($_SERVER['DOCUMENT_ROOT']."/cms-images/".$blogImage))) {
-                                $imagePath = $urlNoImagesLink.'/no-image-blog.png';
-                            }
-                    ?>
-                   <div class="col-lg-4 d-none d-lg-block">
-                        <div class="blog-item" style="height: 390px;"> <!-- FIXED HERE -->
-                            
-                            <div class="blog-img">
-                                <a href="<?php echo $pgl_blog_details; ?>/<?php echo $blogTitleUrl; ?>/<?php echo $blogUniqueID; ?>"
-                                    class="blog-image-link">
-                                    <img class="img-thumbnail"
-                                         alt="<?php echo $blogTitle; ?>"
-                                         loading="lazy"
-                                         src="<?php echo $imagePath; ?>">
-                                </a>
-                            </div>
-                    
-                            <div class="blog-content p-3" style="gap: unset;">
-                                <ul>
-                                    <li><i class="far fa-calendar-check"></i> <?php echo $blogDate; ?></li>
-                                    <li><i class="far fa-user-circle"></i> by <?php echo $blogAuthor; ?></li>
-                                </ul>
-                    
-                                <a class="m-2 blog-title-link"
-                                   href="<?php echo $pgl_blog_details; ?>/<?php echo $blogTitleUrl; ?>/<?php echo $blogUniqueID; ?>">
-                                    <h5 class="fs-6 my-2"><?php echo $blogTitle; ?></h5>
-                                </a>
-                            </div>
-                    
-                        </div>
-                    </div>
-                <?php } } ?>
-                </div>
-                
-                <!-- show only mobile devices -->
-                <div class="row d-block d-lg-none">
-                    <div class="col-xl-12">
-                        <div class="ssblog">
-                            <?php
-                            $i = 0;
-                            $blogSql = $mysqli->query("SELECT * FROM blog WHERE blogActive='Online' AND blogFlag=1 ORDER BY RAND() LIMIT 3");
-                            $blogSqlCount = mysqli_num_rows($blogSql);
-                            if($blogSqlCount > 0) {
-                                while($blogRow      = mysqli_fetch_array($blogSql)) {
-                                    $blogID       = trim($blogRow['blogID']);
-                                    $blogUniqueID = trim($blogRow['blogUniqueID']);
-                                    $blogTitle    = trim($blogRow['blogTitle']);
-        
-                                    $blogTitleUrl = str_replace(' ', '-', strtolower($blogTitle)); 
-                                    $blogTitleUrl = clean($blogTitleUrl);
-        
-                                    $blogCategory     = trim($blogRow['blogCategory']);
-                                    $bcSql  = $mysqli->query("SELECT * FROM sm_blog_category WHERE blogcategoryID=$blogCategory");
-                                    $bcRow            = mysqli_fetch_array($bcSql);
-                                    $blogcategoryID   = trim($bcRow['blogcategoryID']);
-                                    $blogcategoryName = trim($bcRow['blogcategoryName']); 
-        
-                                    $blogLink    = trim($blogRow['blogLink']);
-                                    $blogDate    = date_create($blogRow['blogDate']);
-                                    $blogDate    = date_format($blogDate, 'd-M-Y');
-        
-                                    $blogImage   = trim($blogRow['blogImage']);
-                                    $blogActive  = trim($blogRow['blogActive']);
-        
-                                    $blogDetails = trim($blogRow['blogDetails']);
-                                    $blogAuthor  = trim($blogRow['blogAuthor']);  
-        
-                                    // echo $_SERVER['DOCUMENT_ROOT'];
-        
-                                    $imagePath        = $urlCMSImagesLink.'/'.$blogImage; 
-        
-                                    if(file_exists($_SERVER['DOCUMENT_ROOT']."/cms-images/".$blogImage)) {
-                                       $imagePath = $urlCMSImagesLink.'/'.$blogImage;
-                                    }
-                                    if($blogImage == '' || (!file_exists($_SERVER['DOCUMENT_ROOT']."/cms-images/".$blogImage))) {
-                                        $imagePath = $urlNoImagesLink.'/no-image-blog.png';
-                                    }
-                            ?>
-                            
-                            <div class="p-1">
-                            <div class="blog-item" style="height: 390px;">
-                                
-                                <!-- Make this entire image area clickable -->
-                                <a href="<?php echo $pgl_blog_details; ?>/<?php echo $blogTitleUrl; ?>/<?php echo $blogUniqueID; ?>"
-                                   class="blog-image-link" 
-                                   style="text-decoration:none; color:inherit;">
-                                    <div class="blog-img">
-                                        <img class="img-thumbnail" 
-                                             alt="<?php echo $blogTitle; ?>" 
-                                             loading="lazy" 
-                                             src="<?php echo $imagePath; ?>">
-                                       
-                                    </div>
-                                </a>
-                        
-                                <div class="blog-content p-3" style="gap: unset;">
-                                    <ul>
-                                        <li><span style="color:var(--col-secondary);"><i class="far fa-calendar-check"></i></span><span style="font-size: smaller;"><?php echo $blogDate; ?></span></li>
-                                        <li><span style="color:var(--col-secondary);"><i class="far fa-user-circle"></i></span><span style="font-size: smaller;">by <?php echo $blogAuthor; ?></span></li>
-                                    </ul>
-                        
-                                    <!-- Title also clickable -->
-                                    <a class="m-2 blog-title-link"
-                                       href="<?php echo $pgl_blog_details; ?>/<?php echo $blogTitleUrl; ?>/<?php echo $blogUniqueID; ?>">
-                                        <h5 class="fs-6 my-2"><?php echo $blogTitle; ?></h5>
-                                    </a>
-                                </div>
-                            </div>
-                          </div>
-                            <?php $i++; } } ?>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="chef-item-btn">
-                            <a class="btn" href="<?php echo $pgl_blog_listing; ?>">Explore all<i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-        <!---->
-
-        <!-- Section Testimonial -->
-        <section class="section section-testimonial">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-xl-6">
-                        <div class="section-title">
-                            <span>Our Testimonials</span>
-                            <h2>What Our Customers Think And <br> Say About Platesfull</h2>
-                        </div>
-                    </div>
-                    <div class="col-xl-6">
-                        <div class="testimonial-nav">
-                            <button class="testimonial-nav-prev"><i class="fas fa-arrow-left"></i></button>
-                            <button class="testimonial-nav-next"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-container">
-                    <div class="swiper-wrapper">
-                    <?php
-                    $i = 1;
-                    $testimonialSql = $mysqli->query("SELECT * FROM testimonial WHERE testimonialActive='Online' AND testimonialFlag=1 ORDER BY testimonialID DESC");
-                    $testimonialSqlCount = mysqli_num_rows($testimonialSql);
-                    if($testimonialSqlCount > 0) {
-                        while($testimonialRow    = mysqli_fetch_array($testimonialSql)){
-                            $testimonialID           = trim($testimonialRow['testimonialID']);
-                            $testimonialPersonName   = trim($testimonialRow['testimonialPersonName']);
-                            $testimonialProfileTitle = trim($testimonialRow['testimonialProfileTitle']);
-                            $testimonialTitle        = trim($testimonialRow['testimonialTitle']);
-                            $testimonialMessage      = trim($testimonialRow['testimonialMessage']);
-                            $testimonialRating       = trim($testimonialRow['testimonialRating']); 
-                            $testimonialImage        = trim($testimonialRow['testimonialImage']);
-                            $testimonialActive       = trim($testimonialRow['testimonialActive']);
-                            $testimonialCreatedDate  = trim($testimonialRow['testimonialCreatedDate']); ?>
-                        <div class="swiper-slide">
-                            <div class="testimonial-item">
-                                <div class="testimonial-item-header">
-                                    <div>
-                                        <h5> <?php echo $testimonialTitle; ?></h5>
-                                        <div>
-                                            <?php for($s=1;$s<=$testimonialRating;$s++) { ?><i class="fas fa-star"></i><?php } ?>
-                                        </div>
-                                    </div>
-                                   <div>
-                                        <i class="fas fa-quote-right quote-icon"></i>
-                                   </div>
-                                </div>
-                                <div class="testimonial-item-content" style="overflow: auto; scrollbar-width: thin; scrollbar-color: var(--col-primary) var(--col-secondary);">
-                                    <p>“<?php echo $testimonialMessage; ?>”</p>
-                                </div>
-                                <div class="testimonial-item-footer">
-                                    <div>
-                                        <?php if($testimonialImage != '') { ?>
-                                        <img class="img-thumbnail" alt="Customers feedback about Platesfull"  loading="lazy" src="<?php echo $urlCMSImagesLink; ?>/<?php echo $testimonialImage; ?>">
-                                        <?php } ?>
-                                    </div>
-                                    <div>
-                                        <h5><?php echo $testimonialPersonName; ?></h5>
-                                        <span><?php echo $testimonialProfileTitle; ?></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    <?php } } ?>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!---->
 
     </main>
     <!---->

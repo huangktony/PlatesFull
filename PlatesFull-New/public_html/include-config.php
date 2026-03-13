@@ -65,13 +65,16 @@ if (!$isBot) {
     }
 }
 
-   
-$mysqli = new mysqli('localhost', 'uat3platesfull_dbun_u3pf_user', '5)qQm2=^.6vvHSR(', 'uat3platesfull_dbn_uat3_website');
+
+//CHANGE LATER
+//$mysqli = new mysqli('localhost', 'uat3platesfull_dbun_u3pf_user', '5)qQm2=^.6vvHSR(', 'uat3platesfull_dbn_uat3_website');
+$mysqli = new mysqli('localhost', 'root', 'root', 'platesfull_local');
 if ($mysqli->connect_error) {
     die('Error : (' . $mysqli->connect_errno . ') ' . $mysqli->connect_error);
 } 
           
-$domainName               = "https://uat3.platesfull.com";
+//$domainName               = "https://uat3.platesfull.com";
+$domainName = "http://localhost:8888";
 $urlRewriteSiteLink       = $domainName; 
 $urlDashboardLink         = $urlRewriteSiteLink. "/pf-dboard";   
 $urlChefDocumentsLink     = $urlRewriteSiteLink. "/chef-documents";  

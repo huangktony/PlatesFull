@@ -38,22 +38,24 @@
     --col-white: #FFFFFF;
     --col-black: #000000;
 
-    --col-primary: #220934;
+    --col-primary: #E05B4B;
     --col-secondary: #E3A814;
 
-    --col-primary-light: #745dc5;
+    --col-primary-light: #F07B6B;
 
     --col-star: rgb(250, 195, 60);
 
     --col-bg: #FFFFFF;
-    --col-bg-light: #f9f1ff;
-    --col-bg-primary-light: #ede2ff;
+    --col-bg-light: #fff5f3;
+    --col-bg-primary-light: #ffe8e5;
     --col-bg-secondary-light: #f9f3e7;
 
-    --col-text: #161439;
-    --col-text-light: #aaa6d3;
+    --col-text: #1a1a2e;
+    --col-text-light: #9a9aaa;
 
-    --col-border: #c9c2e0;
+    --col-border: #e8d5d2;
+
+    --col-footer: #2B2D3A;
 }
 
 *,
@@ -441,7 +443,7 @@ textarea::placeholder {
 /*--------------- Main ----------------*/
 /*=====================================*/
 .main {
-    padding-top: 10rem;
+    padding-top: 7.5rem;
     overflow: hidden;
 }
 
@@ -451,15 +453,20 @@ textarea::placeholder {
 /*=====================================*/
 .header {
     z-index: 777;
-    height: 7.5rem;
+    height: 5rem;
     display: flex;
     align-items: center;
     background: var(--col-white);
     transition: 0.5s ease;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
 }
 
 .header.sticky {
-    box-shadow: 0px 10px 2var(--6px) rgb(100, 100, 100, 0.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.transparent-header .header {
+    border-bottom: none;
 }
 
 
@@ -467,24 +474,62 @@ textarea::placeholder {
 .nav-item {
     display: flex;
     align-items: center;
-    gap: var(--24px);
+    gap: var(--16px);
 }
 
 .nav-item>.nav-icon>i {
     cursor: pointer;
-    width: var(--48px);
-    height: var(--48px);
+    width: 2.25rem;
+    height: 2.25rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--col-secondary);
+    color: var(--col-white);
     background: var(--col-primary);
-    font-size: var(--font-normal);
+    font-size: var(--font-small);
     border-radius: var(--6px);
 }
 
 .nav-item>.nav-logo>img {
-    max-width: 12.5rem;
+    max-width: 10rem;
+}
+
+/* Desktop horizontal nav links */
+.nav-links {
+    display: none;
+    align-items: center;
+    gap: var(--4px);
+    margin-left: var(--16px);
+}
+
+@media (min-width: 992px) {
+    .nav-links {
+        display: flex;
+    }
+    .nav-item>.nav-icon {
+        display: none;
+    }
+}
+
+.nav-links > a {
+    padding: 6px 12px;
+    color: var(--col-text);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--6px);
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-links > a:hover {
+    color: var(--col-primary);
+    background: var(--col-bg-primary-light);
+}
+
+.nav-links > a.active {
+    color: var(--col-primary);
+    font-weight: 600;
 }
 
 .nav-item>.nav-btn {
@@ -496,7 +541,21 @@ textarea::placeholder {
 }
 
 .nav-item>.nav-btn>.btn {
-    width: 9.375rem;
+    width: 8rem;
+    height: 2.5rem;
+    font-size: 14px;
+    border-radius: var(--6px);
+}
+
+.nav-item>.nav-btn>.btn.btn-primary-filled {
+    color: var(--col-white);
+    background: var(--col-primary);
+    border-color: var(--col-primary);
+}
+
+.nav-item>.nav-btn>.btn.btn-primary-filled:hover {
+    background: #c94a3a;
+    border-color: #c94a3a;
 }
 
 .nav-item>.nav-btn>.search-input {
@@ -557,7 +616,7 @@ textarea::placeholder {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--col-primary);
+    background: var(--col-footer);
     overflow-y: scroll;
     transition: 0.5s ease;
 }
@@ -686,7 +745,7 @@ textarea::placeholder {
 /*=====================================*/
 .footer {
     padding: 6.25rem 0 0;
-    background: var(--col-primary);
+    background: var(--col-footer);
 }
 
 .footer-content>.footer-text>img {
@@ -768,13 +827,14 @@ textarea::placeholder {
 
 .footer-bottom {
     padding: var(--16px);
-    background: var(--col-primary);
+    background: rgba(0,0,0,0.25);
     text-align: center;
+    margin-top: 3rem;
 }
 
 .footer-bottom p {
-    color: var(--col-text-light);
-    opacity: 0.5;
+    color: rgba(255,255,255,0.45);
+    font-size: 13px;
 }
 
 
@@ -3530,38 +3590,7 @@ assets/img/others/sample-img-6.png
   border-color: var(--col-primary);
 }
 
-.faq-section {
-    background: #f9fafb;
-}
-
-.faq-accordion .accordion-item {
-    border-radius: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #eaeaea;
-    overflow: hidden;
-}
-
-.faq-accordion .accordion-button {
-    font-weight: 500;
-    padding: 1rem 1.25rem;
-    background: #fff;
-    transition: all 0.3s ease;
-}
-
-.faq-accordion .accordion-button:not(.collapsed) {
-    background: #f1f5ff;
-    color: #0d6efd;
-}
-
-.faq-accordion .accordion-body {
-    font-size: 0.95rem;
-    color: #555;
-    line-height: 1.6;
-}
-
-.faq-accordion .accordion-button::after {
-    background-size: 1rem;
-}
+/* faq-section styles consolidated further below */
 
 /* Force visible text for FAQ CTA */
 .faq-cta-btn {
@@ -5374,5 +5403,273 @@ textarea.form-control {
 /* End Section spacing for Location specific content */
 .section-party-helpers .btn {
     width: auto !important;
+}
+
+/*====================================================*/
+/*--------- DESIGN REVAMP: New component styles ------*/
+/*====================================================*/
+
+/* ---- FAQ Accordion ---- */
+.faq-section {
+    background: #fff;
+    padding: 72px 0;
+}
+
+.faq-section .section-title h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.faq-accordion .accordion-item {
+    border: none;
+    border-radius: 12px !important;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: var(--col-primary);
+}
+
+.faq-accordion .accordion-button {
+    background: var(--col-primary);
+    color: var(--col-white);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 12px !important;
+    padding: 18px 20px;
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    background: var(--col-primary);
+    color: var(--col-white);
+    border-radius: 12px 12px 0 0 !important;
+    box-shadow: none;
+    opacity: 0.92;
+}
+
+.faq-accordion .accordion-button::after {
+    filter: brightness(10);
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.faq-accordion .accordion-button i {
+    color: var(--col-white);
+    transition: color 0.2s ease;
+}
+
+.faq-accordion .accordion-body {
+    background: var(--col-primary);
+    color: rgba(255,255,255,0.92);
+    font-size: 15px;
+    line-height: 1.65;
+    padding: 8px 20px 20px;
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ---- Stats / Features bar ---- */
+.section-features {
+    padding: 3.5rem 0;
+}
+
+.features-content {
+    gap: var(--16px);
+}
+
+.features-content>.features-icon>i {
+    width: 4rem;
+    height: 4rem;
+    font-size: var(--24px);
+    color: var(--col-white);
+    background: rgba(255,255,255,0.18);
+    border-radius: 50%;
+}
+
+.features-content>.features-text>h4 {
+    font-size: var(--24px);
+    font-weight: 800;
+}
+
+.features-content>.features-text>p {
+    font-size: var(--font-small);
+    color: rgba(255,255,255,0.8);
+}
+
+/* ---- Testimonials ---- */
+.testimonial-item {
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.testimonial-item .testimonial-item-header h5 {
+    font-weight: 700;
+}
+
+.testimonial-item .fa-star {
+    color: var(--col-star);
+}
+
+.testimonial-item .quote-icon {
+    color: var(--col-primary);
+    opacity: 0.3;
+    font-size: 2rem;
+}
+
+/* ---- Navigation (announcement bar) ---- */
+.announcement-bar a {
+    letter-spacing: 0.02em;
+    font-size: 12px;
+}
+
+/* ---- Footer updates ---- */
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-bottom p {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+}
+
+.footer-content>.footer-icons>ul>li>a>i {
+    color: var(--col-primary);
+    font-size: var(--20px);
+    transition: color 0.2s ease;
+}
+
+.footer-content>.footer-icons>ul>li>a:hover>i {
+    color: var(--col-secondary);
+}
+
+.footer-content>.footer-links>h4::after {
+    background: var(--col-primary);
+}
+
+/* ---- How it works steps — updated ---- */
+.pf-step__num {
+    background: var(--col-bg-primary-light);
+    color: var(--col-primary);
+    font-weight: 800;
+}
+
+/* ---- General button update ---- */
+.btn.btn-light:hover {
+    background: var(--col-primary);
+    border-color: var(--col-primary);
+    color: var(--col-white);
+}
+
+/* ---- Hero "Now Serving" availability pill ---- */
+.pf-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 18px;
+    padding: 6px 14px;
+    background: var(--col-bg-primary-light);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--col-primary);
+}
+
+.pf-availability__label {
+    color: var(--col-primary);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.pf-availability__city {
+    color: var(--col-primary);
+    font-weight: 700;
+}
+
+/* ---- Slick prev/next arrows color update ---- */
+.slick-prev:before,
+.slick-next:before {
+    background: var(--col-primary) !important;
+    color: var(--col-white) !important;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+/* ---- Section divider pattern ---- */
+.section,
+.section-chef,
+.section-testimonial,
+.pf-how {
+    position: relative;
+}
+
+/* ---- Input/form coral accents ---- */
+.input-box:hover > i,
+.input-box:has(.input:focus) > i {
+    background: var(--col-primary);
+    color: var(--col-white);
+}
+
+/* ---- Responsive nav adjustments ---- */
+@media (max-width: 991px) {
+    .nav-links {
+        display: none !important;
+    }
+    .nav-item > .nav-icon {
+        display: block;
+    }
+}
+
+/* ---- Section features column dividers ---- */
+@media (min-width: 992px) {
+    .section-features .column:not(:last-child) .features-content {
+        border-right: 1px solid rgba(255,255,255,0.12);
+        padding-right: 1.5rem;
+    }
+}
+
+/* ---- Package text labels ---- */
+.service-card-wrapper img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.pkg-label { text-align: left; }
+
+.pkg-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--col-text);
+    margin-bottom: 4px;
+}
+
+.pkg-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--col-primary);
+    margin-bottom: 4px;
+}
+
+.pkg-desc {
+    font-size: 13px;
+    color: var(--col-text-light);
+    line-height: 1.45;
+    margin-bottom: 0;
+}
+
+/* ---- FAQ section overrides ---- */
+.faq-section { background: #fafafa; }
+
+.faq-cta-btn {
+    border-color: var(--col-primary) !important;
+    color: var(--col-primary) !important;
+}
+
+.faq-cta-btn:hover {
+    background: var(--col-primary) !important;
+    color: #fff !important;
 }
 
