@@ -65,17 +65,19 @@ if (!$isBot) {
     }
 }
 
+// CHANGE LATER
+// $mysqli = new mysqli('localhost', 'uat3platesfull', '(-aRs5%T)WN!8x9#', 'uat3platesfull_dbn_uat3_website'); // UAT3 (production)
+$mysqli = new mysqli('localhost', 'root', 'root', 'platesfull_local'); // local dev
 
-//CHANGE LATER
-//$mysqli = new mysqli('localhost', 'uat3platesfull_dbun_u3pf_user', '5)qQm2=^.6vvHSR(', 'uat3platesfull_dbn_uat3_website');
-$mysqli = new mysqli('localhost', 'root', 'root', 'platesfull_local');
 if ($mysqli->connect_error) {
     die('Error : (' . $mysqli->connect_errno . ') ' . $mysqli->connect_error);
 } 
           
-//$domainName               = "https://uat3.platesfull.com";
-$domainName = "http://localhost:8888";
-$urlRewriteSiteLink       = $domainName; 
+// CHANGE LATER
+// $domainName = "https://uat3.platesfull.com"; // UAT3 (production)
+$domainName               = "http://localhost:8888"; // local dev
+$urlRewriteSiteLink       = "https://uat3.platesfull.com"; // remote assets (images, documents)
+
 $urlDashboardLink         = $urlRewriteSiteLink. "/pf-dboard";   
 $urlChefDocumentsLink     = $urlRewriteSiteLink. "/chef-documents";  
 $urlCustomerDocumentsLink = $urlRewriteSiteLink. "/customer-documents";   

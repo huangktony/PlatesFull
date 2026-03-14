@@ -7,8 +7,13 @@ const NAV_LINKS = [
   { label: 'Book Now', to: '/book-now' },
 ]
 
-const SUPPORTED_CITIES = "Austin, Cedar Park, Dripping Springs, Elgin, Georgetown, Leander, Liberty Hill, Manchaca, Paris";
-  
+const SOCIAL_LINKS = [
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61561139441687', icon: 'FB' },
+  { label: 'Instagram', href: 'https://www.instagram.com/the.platesfull/', icon: 'IG' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/platesfull/', icon: 'LI' },
+]
+
+const SUPPORTED_CITIES = "Austin, Cedar Park, Dripping Springs, Elgin, Georgetown, Leander, Liberty Hill, Pflugerville, Round Rock, Dallas, Houston, San Antonio, San Diego, New York"
 
 export default function Footer() {
   return (
@@ -19,10 +24,10 @@ export default function Footer() {
             <Link to="/" className="logo-text-footer">
               Platesfull
             </Link>
-            <p className="site-footer-tagline">Your chef, your kitchen, your rules.</p>
+            <p className="site-footer-tagline">Connecting chefs &amp; home cooks to consumers.</p>
             <div className="site-footer-contact">
               <a href="mailto:info@platesfull.com">info@platesfull.com</a>
-              <a href="tel:+15122560732">+1 (512) 256-0732</a>
+              <a href="sms:+15122560732">+1 (512) 256-0732</a>
             </div>
           </div>
           <div className="site-footer-links">
@@ -36,22 +41,26 @@ export default function Footer() {
           <div className="site-footer-links">
             <p className="site-footer-heading">Support</p>
             <Link to="/faq">FAQ</Link>
-            <Link to="/chef-signup">Become a chef</Link>
-            <a href="/#privacy">Privacy Policy</a>
-            <a href="/#terms">Terms of Use</a>
+            <Link to="/chef-signup">Become a Chef</Link>
+            <a href="https://uat3.platesfull.com/privacy">Privacy Policy</a>
+            <a href="https://uat3.platesfull.com/terms">Terms of Use</a>
+            <a href="https://uat3.platesfull.com/our-story">Our Story</a>
+            <a href="https://giftup.app/place-order/985af9ca-623e-45dd-3a05-08dd210f130d?platform=hosted" target="_blank" rel="noopener noreferrer">Gift Card</a>
           </div>
           <div className="site-footer-cities">
-            <p className="site-footer-heading">We're in</p>
+            <p className="site-footer-heading">We're In</p>
             <p className="site-footer-cities-list">{SUPPORTED_CITIES}</p>
             <div className="site-footer-social" aria-label="Social links">
-              <a href="#" aria-label="Instagram">IG</a>
-              <a href="#" aria-label="Facebook">FB</a>
-              <a href="#" aria-label="Twitter">TW</a>
+              {SOCIAL_LINKS.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                  {s.icon}
+                </a>
+              ))}
             </div>
           </div>
         </div>
         <p className="site-footer-copy">
-          © {new Date().getFullYear()} Platesfull. All rights reserved.
+          © {new Date().getFullYear()} Platesfull.com. All rights reserved.
         </p>
       </div>
     </footer>

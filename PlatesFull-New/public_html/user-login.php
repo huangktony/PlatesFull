@@ -116,115 +116,73 @@ if(isset($_COOKIE['encryptedUsername']) && isset($_COOKIE['encryptedPassword']))
         }   
     }
 }
+
+// ── Page metadata ────────────────────────────────────────────
+$pageTitle       = 'Login | Platesfull';
+$pageDescription = 'Log in to your Platesfull account to manage bookings and connect with your personal chef.';
+$extraHead = '
+<style>
+  .login-page { min-height: calc(100vh - 72px); }
+  .login-alert-success { color: var(--color-success); font-size: 0.9rem; margin-bottom: var(--space-lg); padding: var(--space-md); background: rgba(74,124,89,0.1); border: 1px solid rgba(74,124,89,0.3); border-radius: var(--radius); }
+</style>';
+
+include('include-header-new.php');
 ?>
-<!doctype html>
-<html class="no-js" lang="en">
 
-<head>
-    <?php include('include-gtag.php'); ?>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Login | Platesfull</title>
-    <meta name="description" content="Platesfull">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="shortcut icon" type="image/x-icon" href="<?php echo FAVICON; ?>">
-
-    <!-- CSS Plugins -->
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/custom.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/responsive.css">
-</head>
-
-<body>
-
-    <!--Preloader-->
-    <?php include('include-preloader.php'); ?>
-    <!---->
-
-    <!-- Scroll Top -->
-    <div class="scroll-top" data-target="html">
-        <i class="fas fa-chevron-up"></i>
+<div class="login-page">
+    <!-- Left: gradient brand panel -->
+    <div class="login-left">
+        <div style="text-align:center;padding:2rem">
+            <h2 class="login-brand">PlatesFull</h2>
+            <p style="color:rgba(255,255,255,0.82);font-size:1.05rem;margin-top:0.75rem;max-width:260px;line-height:1.6;margin-left:auto;margin-right:auto">
+                Exceptional chefs. Extraordinary experiences.
+            </p>
+        </div>
     </div>
-    <!---->
 
-    <!-- Header -->
-     <?php include('include-header.php'); ?>
-    <!---->
+    <!-- Right: form -->
+    <div class="login-right">
+        <div class="login-card">
+            <h1 class="login-title">Welcome back</h1>
+            <p class="login-subtitle">Log in to your account</p>
 
-    <!-- Main -->
-    <main class="main">
+            <form id="form-login" action="<?php echo $pgl_user_login ?>" method="POST" novalidate>
+                <input type="hidden" name="action" value="login">
 
-        <!--Section Authentication -->
-        <section class="section section-auth">
-            <div class="container">
-                <div class="auth-page">
-                    <div class="auth-img">
-                        <img src="<?php echo $domainName; ?>/assets/img/others/chef2.png">
-                    </div>
-                    <div class="form-content">
-                        <form class="form-login" id="form-login" name="form-login" action="<?php echo $pgl_user_login ?>" method="POST">
-                            <input type="hidden" id="action" name="action" value="login">
-                            
-                            <?php if (isset($_GET['msg']) && $_GET['msg'] == 'logout') {?>
-                            <div class="alert alert-warning alert-container mb-3" role="alert"> You have successfully logged out !!</div>
-                            <?php } ?>
+                <?php if (isset($_GET['msg']) && $_GET['msg'] == 'logout') { ?>
+                <p class="login-alert-success">You have successfully logged out.</p>
+                <?php } ?>
+                <?php if (isset($_GET['msg']) && $_GET['msg'] == 'invalid') { ?>
+                <p class="login-error">Invalid email or password. Please try again.</p>
+                <?php } ?>
+                <?php if (isset($_GET['msg']) && $_GET['msg'] == 'logintocontinue') { ?>
+                <p class="login-error">Please log in to continue.</p>
+                <?php } ?>
+                <?php if (isset($_GET['msg']) && $_GET['msg'] == 'notverified') { ?>
+                <p class="login-error">Please verify your email address before logging in.</p>
+                <?php } ?>
 
-                            <?php if(isset($_GET['msg']) && $_GET['msg'] == 'invalid') {?>
-                            <div class="alert alert-danger alert-container mb-3" role="alert">Invalid Username / Password.. Try Again !!  </div>
-                            <?php } ?>
-
-                            <?php if(isset($_GET['msg']) && $_GET['msg'] == 'logintocontinue') {?>
-                            <div class="alert alert-warning alert-container mb-3" role="alert">Please Login to continue !!  </div>
-                            <?php } ?>
-
-                            <?php if(isset($_GET['msg']) && $_GET['msg'] == 'notverified') {?>
-                            <div class="alert alert-warning alert-container mb-3" role="alert">Verify your Email to continue !!  </div>
-                            <?php } ?>
-                            
-                            <div class="form-title">
-                                <h1>Login to continue</h1>
-                                <p>Please enter below details to login</p>
-                            </div>
-                            <div class="form-input">
-                                <label for="email">Email Address</label>
-                                <div class="input-box">
-                                    <input class="input" type="email" name="username" id="username" required>
-                                </div>
-                            </div>
-                            <div class="form-input">
-                                <label for="password">Password</label>
-                                <div class="input-box">
-                                    <input class="input" type="password" name="password" id="password" required>
-                                </div>
-                            </div>
-                            <div class="form-input">
-                                <!--<a class="btn" href="<?php echo $pgl_user_signup; ?>">Sign Up</a>-->
-                                <button type="submit" id="loginsubmit" name="loginsubmit" class="btn btn-dark btn-lg">Login</button>
-                            </div>
-                            <div class="form-link">
-                                <a href="<?php echo $pgl_user_forgotpassword; ?>">Forgot Password?</a>
-                            </div>
-                        </form>
-                    </div>
+                <div class="login-field">
+                    <label for="username">Email</label>
+                    <input type="email" name="username" id="username" placeholder="you@example.com" required autocomplete="email">
                 </div>
-            </div>
-        </section>
-        <!---->
 
-    </main>
-    <!---->
+                <div class="login-field">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
 
-    <!-- Footer -->
-    <?php include('include-footer.php'); ?>
-    <!---->
+                <button type="submit" id="loginsubmit" name="loginsubmit" class="login-btn">Login</button>
 
-    <!-- Script -->
-    <script src="<?php echo $domainName; ?>/js/jquery-3.6.0.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/bootstrap.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/custom.js"></script>
-    <!---->
+                <p class="login-footer">
+                    <a href="<?php echo $pgl_user_forgotpassword; ?>">Forgot Password?</a>
+                </p>
+                <p class="login-footer">
+                    Don't have an account? <a href="<?php echo $pgl_user_signup; ?>">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
 
-</body>
-</html>
+<?php include('include-footer-new.php'); ?>
