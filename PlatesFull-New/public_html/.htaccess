@@ -1,17 +1,23 @@
 # Prevent viewing of .htaccess file
-<Files .htaccess>
-order allow,deny
-deny from all
+<Files ".htaccess">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </Files>
 
 # Prevent directory listings
 Options All -Indexes
  
 Options +FollowSymLinks
+<IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteCond %{HTTPS} !on [OR]
-RewriteCond %{HTTP_HOST} ^platesfull.com$ [NC]
-RewriteRule ^https://platesfull.com/$1 [R=302,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?platesfull\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://platesfull.com%{REQUEST_URI} [R=302,L]
 
 RewriteRule ^user-signup/([a-zA-Z0-9-]+) user-signup.php?msg=$1
 RewriteRule ^user-login/([a-zA-Z0-9-]+)/([a-zA-Z&0-9-]+) user-login.php?action=$1&clear=$2
@@ -113,16 +119,24 @@ RewriteRule ^set-menu set-menu.php
 RewriteRule ^party-menu party-menu.php
 RewriteRule ^event-booking event-booking.php
 RewriteRule ^chef-booking chef-booking.php
+</IfModule>
 
-<Files 403.shtml>
-order allow,deny
-allow from all
+<Files "403.shtml">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
 </Files>
 
+<IfModule mod_access_compat.c>
 deny from 212.102.37.181
 deny from 80.94.95.173
 deny from 185.156.72.92
 deny from 212.126.124.30
+</IfModule>
 
 # CHANGE THIS LATER
 

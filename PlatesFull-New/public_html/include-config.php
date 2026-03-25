@@ -70,7 +70,11 @@ if (!$isBot) {
 $mysqli = new mysqli('localhost', 'root', 'root', 'platesfull_local'); // local dev
 
 if ($mysqli->connect_error) {
-    die('Error : (' . $mysqli->connect_errno . ') ' . $mysqli->connect_error);
+    $dbErrorMessage = 'Error : (' . $mysqli->connect_errno . ') ' . $mysqli->connect_error;
+    if (defined('PF_ALLOW_DB_FALLBACK') && PF_ALLOW_DB_FALLBACK) {
+        throw new RuntimeException($dbErrorMessage);
+    }
+    die($dbErrorMessage);
 } 
           
 // CHANGE LATER

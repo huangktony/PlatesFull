@@ -10,6 +10,7 @@ if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 $dbAvailable = false;
 try {
+    define('PF_ALLOW_DB_FALLBACK', true);
     include('include-config.php');
     $dbAvailable = isset($mysqli) && !$mysqli->connect_error;
 } catch (\Throwable $e) {
