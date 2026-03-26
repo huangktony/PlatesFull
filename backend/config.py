@@ -1,0 +1,55 @@
+from __future__ import annotations
+
+"""Runtime configuration for the matching service.
+
+This module centralizes the environment variables used by the Flask app so the
+rest of the code can ask for a single Settings object instead of reading
+os.environ directly.
+"""
+
+import os
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+
+BACKEND_DIR = Path(__file__).resolve().parent
+REPO_ROOT = BACKEND_DIR.parent
+DEFAULT_SQL_DUMP_PATH = REPO_ROOT / "PlatesFull-New" / "public_html" / "database.sql"
+
+# Prefer backend-local env vars, but also allow a repo-root .env.
+load_dotenv(REPO_ROOT / ".env")
+load_dotenv(BACKEND_DIR / ".env")
+
+
+@dataclass(frozen=True)
+class Settings:
+    sql_dump_path: Path
+    supabase_url: str
+    supabase_service_role_key: str
+    supabase_vector_table: str
+    supabase_vector_id_column: str
+    supabase_vector_embedding_column: str
+    supabase_vector_lookup_key: str
+    embedding_model_name: str
+    flask_host: str
+    flask_port: int
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Read environment variables once and expose them as typed settings."""
+    return Settings(
+        sql_dump_path=Path(os.getenv("SQL_DUMP_PATH", str(DEFAULT_SQL_DUMP_PATH))).expanduser(),
+        supabase_url=os.getenv("SUPABASE_URL", "").strip(),
+        supabase_service_role_key=os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip(),
+        supabase_vector_table=os.getenv("SUPABASE_VECTOR_TABLE", "chef_embeddings").strip(),
+        supabase_vector_id_column=os.getenv("SUPABASE_VECTOR_ID_COLUMN", "chef_id").strip(),
+        supabase_vector_embedding_column=os.getenv("SUPABASE_VECTOR_EMBEDDING_COLUMN", "embedding").strip(),
+        supabase_vector_lookup_key=os.getenv("SUPABASE_VECTOR_LOOKUP_KEY", "chef_id").strip(),
+        embedding_model_name=os.getenv("EMBEDDING_MODEL", "Supabase/gte-small").strip(),
+        flask_host=os.getenv("FLASK_HOST", "0.0.0.0").strip(),
+        flask_port=int(os.getenv("FLASK_PORT", "4242")),
+    )
