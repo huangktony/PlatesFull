@@ -177,19 +177,24 @@ include('include-header-new.php');
 
 <!-- ─── HERO ─── -->
 <section class="hero hero-home">
-    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=900&fit=crop')" aria-hidden="true"></div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-inner">
-        <h1 class="hero-title">Your chef. Your kitchen.<br>Your rules.</h1>
-        <div class="hero-availability">
-            <span class="city-label">Now Serving</span>
-            <span class="city-name js-rotating-city">Austin</span>
-        </div>
-        <p class="hero-tagline">Chef-curated menus, grocery shopping, cooking, serving &amp; clean-up. Verified chefs in your city.</p>
+    <!-- Left: Message -->
+    <div class="hero-content">
+        <span class="hero-badge">&#9733; In-Home Dining &amp; Celebrations, Reimagined</span>
+        <h1 class="hero-title">Hire a personal chef for elevated dining at home.</h1>
+        <p class="hero-tagline">Perfect for private dinners, Airbnb stays, bachelorette weekends, and corporate events in one clean booking flow.</p>
         <div class="hero-ctas">
-            <a href="/customer-enquiry" class="btn btn-primary btn-lg">Get a Free Quote</a>
-            <a href="/our-chefs" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.3)">Browse Chefs</a>
+            <a href="/customer-enquiry" class="btn hero-btn-primary">Get Started</a>
+            <a href="/our-chefs" class="btn hero-btn-ghost">Explore Menus</a>
+            <a href="/our-chefs" class="btn hero-btn-ghost">Meet Chefs</a>
         </div>
+    </div>
+    <!-- Right: Collage — 3-col × 2-row mosaic matching reference design -->
+    <!-- col1 full-height | col2 top-wide | col2 bottom-left | col2 bottom-right -->
+    <div class="hero-collage" aria-hidden="true">
+        <img src="/assets/img/services/1.webp"                alt="" class="collage-img collage-tall">
+        <img src="/assets/img/services/private-dining-1.webp" alt="" class="collage-img collage-wide">
+        <img src="/assets/img/services/5.webp"                alt="" class="collage-img">
+        <img src="/assets/img/services/6.webp"                alt="" class="collage-img">
     </div>
 </section>
 

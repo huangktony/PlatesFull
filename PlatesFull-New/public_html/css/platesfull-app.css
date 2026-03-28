@@ -127,17 +127,127 @@ img { max-width: 100%; height: auto; display: block; }
 .section-cta { text-align: center; margin-top: var(--space-xl); }
 
 /* ── Hero ──────────────────────────────────────────────────── */
-.hero-home { position: relative; min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; }
-.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
-.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(44,40,37,0.5), rgba(44,40,37,0.7)); }
-.hero-inner { position: relative; z-index: 1; padding: var(--space-3xl) var(--space-lg); }
-.hero-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.2; color: #fff; margin: 0 0 var(--space-md); letter-spacing: -0.02em; }
-.hero-tagline { font-size: 1.2rem; color: rgba(255,255,255,0.9); margin: 0 0 var(--space-xl); max-width: 520px; margin-left: auto; margin-right: auto; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: center; }
-.hero-availability { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px; border-radius: 999px; background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); margin: 0 auto 1rem; font-size: 0.9rem; color: #fff; }
-.hero-availability .city-label { opacity: 0.8; }
-.hero-availability .city-name { font-weight: 800; color: #F6BE2D; min-width: 120px; transition: opacity 0.2s ease, transform 0.2s ease; }
-.hero-availability .city-name.fading { opacity: 0; transform: translateY(4px); }
+.hero-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 82vh;
+  background: #faf6f1;
+  overflow: hidden;
+}
+
+/* Left panel – cream card */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 60px;
+  background: #faf6f1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e8e0d8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3d2f23;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #1a1210;
+  margin: 0 0 20px;
+  letter-spacing: -0.03em;
+}
+.hero-tagline {
+  font-size: 1rem;
+  color: #6b5c52;
+  margin: 0 0 32px;
+  max-width: 460px;
+  line-height: 1.65;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-btn-primary {
+  background: #c0604a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.hero-btn-primary:hover { background: #a84f3b; color: #fff; }
+.hero-btn-ghost {
+  background: transparent;
+  color: #1a1210;
+  border: 1.5px solid #c9bdb5;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.hero-btn-ghost:hover { border-color: #9a8880; background: rgba(0,0,0,0.03); color: #1a1210; }
+
+/* Right panel – 3-col × 2-row mosaic */
+/* Layout:
+   | tall (rows 1-2) | top-wide (cols 2-3, row 1) |
+   | tall (rows 1-2) | bottom-sm  | bottom-sm      |
+*/
+.hero-collage {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  padding: 20px 20px 20px 10px;
+  background: #faf6f1;
+}
+.collage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+.collage-tall  { grid-row: span 2; }
+.collage-wide  { grid-column: span 2; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-home { grid-template-columns: 1fr; min-height: auto; }
+  .hero-content { padding: 48px 32px; }
+  .hero-collage {
+    grid-template-columns: 1.1fr 1fr 1fr;
+    grid-template-rows: 180px 180px;
+    padding: 0 16px 24px;
+  }
+}
+@media (max-width: 600px) {
+  .hero-content { padding: 36px 20px; text-align: center; align-items: center; }
+  .hero-ctas { justify-content: center; }
+  .hero-collage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 140px 140px;
+    padding: 0 12px 20px;
+  }
+  .collage-wide { grid-column: span 1; }
+}
 
 /* ── Chef Cards ────────────────────────────────────────────── */
 .chef-grid { display: grid; gap: var(--space-xl); grid-template-columns: 1fr; }
