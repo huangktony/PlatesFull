@@ -130,124 +130,111 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-home {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 82vh;   /* explicit height so collage grid rows resolve */
-  overflow: hidden;
+  background: #f2efeb;
+  align-items: center;
+  min-height: 88vh;
 }
 
-/* Left panel */
+/* ── Left panel ── */
 .hero-home .hero-content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 56px 60px;
-  background: #faf6f1;
-}
-.hero-home .hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid #e2d8cf;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #3d2f23;
-  width: fit-content;
-  margin-bottom: 22px;
-  text-decoration: none;
+  align-items: flex-start;
+  padding: 64px 56px;
+  background: #f2efeb;
 }
 .hero-home .hero-title {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: clamp(2.4rem, 3.8vw, 3.8rem);
-  font-weight: 900;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
   color: #1a1210;
-  margin: 0 0 18px;
-  letter-spacing: -0.03em;
+  margin: 0 0 20px;
 }
+.hero-home .hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ddd5cb;
+  font-size: 0.9rem;
+  color: #1a1210;
+  margin-bottom: 20px;
+}
+.hero-home .hero-availability .city-label { opacity: 0.7; }
+.hero-home .hero-availability .city-name  { font-weight: 700; color: var(--color-accent); min-width: 100px; transition: opacity 0.2s, transform 0.2s; }
+.hero-home .hero-availability .city-name.fading { opacity: 0; transform: translateY(4px); }
 .hero-home .hero-tagline {
   font-size: 1rem;
   color: #5a4d45;
   margin: 0 0 32px;
-  max-width: 420px;
+  max-width: 400px;
   line-height: 1.65;
 }
-.hero-home .hero-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
+.hero-home .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-home .hero-btn-primary {
   background: #c0604a;
-  color: #fff !important;   /* override global a{color} */
+  color: #fff !important;
   border: none;
   border-radius: 999px;
-  padding: 13px 28px;
-  font-size: 0.95rem;
+  padding: 14px 30px;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   transition: background 0.2s;
 }
 .hero-home .hero-btn-primary:hover { background: #a84f3b; }
 .hero-home .hero-btn-ghost {
-  background: transparent;
-  color: #1a1210 !important; /* override global a{color} */
-  border: 1.5px solid #c9bdb5;
+  background: #e4dfd9;
+  color: #1a1210 !important;
+  border: none;
   border-radius: 999px;
-  padding: 12px 24px;
-  font-size: 0.95rem;
+  padding: 14px 30px;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.2s, background 0.2s;
+  transition: background 0.2s;
 }
-.hero-home .hero-btn-ghost:hover { border-color: #9a8880; background: rgba(0,0,0,0.04); }
+.hero-home .hero-btn-ghost:hover { background: #d6cfc8; }
 
-/* Right panel – 2-col collage (tall left + 2 stacked right) */
+/* ── Right panel — 3-col × 2-row mosaic ──
+   Each image lives inside a .collage-cell div (overflow:hidden + fixed height).
+   Grid: [sm][tall][sm]
+         [sm][tall][sm]                        */
 .hero-home .hero-collage {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 8px;
-  padding: 20px 20px 20px 8px;
-  background: #faf6f1;
-  overflow: hidden; /* contain children to the panel */
+  grid-template-columns: 1fr 1.1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 10px;
+  padding: 40px 40px 40px 20px;
+  background: #f2efeb;
 }
-/* Each cell clips the image to its bounds */
-.hero-home .hero-collage > * {
+.hero-home .collage-cell {
   overflow: hidden;
-  min-height: 0;  /* prevents grid blowout from intrinsic image size */
-  border-radius: 14px;
+  border-radius: 16px;
+  background: #ddd;
 }
-.hero-home .collage-img {
+.hero-home .collage-cell--tall { grid-row: span 2; }
+.hero-home .collage-cell img {
   width: 100%;
   height: 100% !important; /* beat global img{height:auto} */
-  max-height: 100%;
   object-fit: cover;
-  border-radius: 14px;
   display: block;
-  min-height: 0;
 }
-.hero-home .collage-tall { grid-row: span 2; }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .hero-home {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
-  }
+  .hero-home { grid-template-columns: 1fr; min-height: auto; }
   .hero-home .hero-content { padding: 48px 32px; }
-  .hero-home .hero-collage {
-    grid-template-rows: 180px 180px;
-    padding: 0 16px 24px;
-  }
+  .hero-home .hero-collage { grid-template-rows: 160px 160px; padding: 0 24px 32px; }
 }
 @media (max-width: 600px) {
-  .hero-home .hero-content { padding: 36px 20px; text-align: center; align-items: center; }
+  .hero-home .hero-content { padding: 36px 20px; align-items: center; text-align: center; }
   .hero-home .hero-ctas { justify-content: center; }
-  .hero-home .hero-collage { grid-template-rows: 140px 140px; padding: 0 12px 20px; }
+  .hero-home .hero-collage { grid-template-columns: 1fr 1fr; grid-template-rows: 130px 130px; padding: 0 16px 24px; }
+  .hero-home .collage-cell--tall { grid-row: span 1; }
 }
 
 /* ── Chef Cards ────────────────────────────────────────────── */

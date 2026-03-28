@@ -179,20 +179,25 @@ include('include-header-new.php');
 <section class="hero hero-home">
     <!-- Left: Message -->
     <div class="hero-content">
-        <span class="hero-badge">&#9733; In-Home Dining &amp; Celebrations, Reimagined</span>
-        <h1 class="hero-title">Hire a personal chef for elevated dining at home.</h1>
-        <p class="hero-tagline">Perfect for private dinners, Airbnb stays, bachelorette weekends, and corporate events in one clean booking flow.</p>
+        <h1 class="hero-title">Your chef. Your kitchen.<br>Your Rules.</h1>
+        <div class="hero-availability">
+            <span class="city-label">Now serving</span>
+            <span class="city-name js-rotating-city">Austin</span>
+        </div>
+        <p class="hero-tagline">Chef-curated menus, grocery shopping, cooking, serving &amp; clean-up. Verified chefs in your city.</p>
         <div class="hero-ctas">
-            <a href="/customer-enquiry" class="btn hero-btn-primary">Get Started</a>
-            <a href="/our-chefs" class="btn hero-btn-ghost">Explore Menus</a>
-            <a href="/our-chefs" class="btn hero-btn-ghost">Meet Chefs</a>
+            <a href="/customer-enquiry" class="btn hero-btn-primary">Get a free quote</a>
+            <a href="/our-chefs" class="btn hero-btn-ghost">Browse chefs</a>
         </div>
     </div>
-    <!-- Right: Collage -->
+    <!-- Right: Collage — 3-col × 2-row mosaic, each image in a wrapper div -->
+    <!-- Layout: [sm][tall][sm] / [sm][tall][sm] -->
     <div class="hero-collage" aria-hidden="true">
-        <img src="/dish-images/idish-7-3735.png"  alt="" class="collage-img collage-tall">
-        <img src="/dish-images/idish-7-8819.png"  alt="" class="collage-img">
-        <img src="/dish-images/idish-16-3770.jpg" alt="" class="collage-img">
+        <div class="collage-cell"><img src="/dish-images/idish-7-3735.png"  alt=""></div>
+        <div class="collage-cell collage-cell--tall"><img src="/dish-images/idish-7-8819.png"  alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-16-3770.jpg" alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-1-1844.png"  alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-1-3771.jpg"  alt=""></div>
     </div>
 </section>
 
