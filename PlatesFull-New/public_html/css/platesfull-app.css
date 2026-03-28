@@ -213,13 +213,22 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 8px;
   padding: 20px 20px 20px 8px;
   background: #faf6f1;
+  overflow: hidden; /* contain children to the panel */
+}
+/* Each cell clips the image to its bounds */
+.hero-home .hero-collage > * {
+  overflow: hidden;
+  min-height: 0;  /* prevents grid blowout from intrinsic image size */
+  border-radius: 14px;
 }
 .hero-home .collage-img {
   width: 100%;
-  height: 100%;
+  height: 100% !important; /* beat global img{height:auto} */
+  max-height: 100%;
   object-fit: cover;
   border-radius: 14px;
   display: block;
+  min-height: 0;
 }
 .hero-home .collage-tall { grid-row: span 2; }
 
