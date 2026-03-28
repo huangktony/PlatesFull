@@ -130,59 +130,59 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-home {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 82vh;
-  background: #faf6f1;
+  grid-template-rows: 82vh;   /* explicit height so collage grid rows resolve */
   overflow: hidden;
 }
 
-/* Left panel – cream card */
-.hero-content {
+/* Left panel */
+.hero-home .hero-content {
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 56px 60px;
   background: #faf6f1;
 }
-.hero-badge {
+.hero-home .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
   background: #fff;
-  border: 1px solid #e8e0d8;
+  border: 1px solid #e2d8cf;
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #3d2f23;
   width: fit-content;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  text-decoration: none;
 }
-.hero-title {
+.hero-home .hero-title {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-size: clamp(2.4rem, 3.8vw, 3.8rem);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.08;
   color: #1a1210;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   letter-spacing: -0.03em;
 }
-.hero-tagline {
+.hero-home .hero-tagline {
   font-size: 1rem;
-  color: #6b5c52;
+  color: #5a4d45;
   margin: 0 0 32px;
-  max-width: 460px;
+  max-width: 420px;
   line-height: 1.65;
 }
-.hero-ctas {
+.hero-home .hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
-.hero-btn-primary {
+.hero-home .hero-btn-primary {
   background: #c0604a;
-  color: #fff;
+  color: #fff !important;   /* override global a{color} */
   border: none;
   border-radius: 999px;
   padding: 13px 28px;
@@ -191,10 +191,10 @@ img { max-width: 100%; height: auto; display: block; }
   text-decoration: none;
   transition: background 0.2s;
 }
-.hero-btn-primary:hover { background: #a84f3b; color: #fff; }
-.hero-btn-ghost {
+.hero-home .hero-btn-primary:hover { background: #a84f3b; }
+.hero-home .hero-btn-ghost {
   background: transparent;
-  color: #1a1210;
+  color: #1a1210 !important; /* override global a{color} */
   border: 1.5px solid #c9bdb5;
   border-radius: 999px;
   padding: 12px 24px;
@@ -203,50 +203,42 @@ img { max-width: 100%; height: auto; display: block; }
   text-decoration: none;
   transition: border-color 0.2s, background 0.2s;
 }
-.hero-btn-ghost:hover { border-color: #9a8880; background: rgba(0,0,0,0.03); color: #1a1210; }
+.hero-home .hero-btn-ghost:hover { border-color: #9a8880; background: rgba(0,0,0,0.04); }
 
-/* Right panel – 3-col × 2-row mosaic */
-/* Layout:
-   | tall (rows 1-2) | top-wide (cols 2-3, row 1) |
-   | tall (rows 1-2) | bottom-sm  | bottom-sm      |
-*/
-.hero-collage {
+/* Right panel – 2-col collage (tall left + 2 stacked right) */
+.hero-home .hero-collage {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 6px;
-  padding: 20px 20px 20px 10px;
+  gap: 8px;
+  padding: 20px 20px 20px 8px;
   background: #faf6f1;
 }
-.collage-img {
+.hero-home .collage-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 14px;
   display: block;
 }
-.collage-tall  { grid-row: span 2; }
-.collage-wide  { grid-column: span 2; }
+.hero-home .collage-tall { grid-row: span 2; }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .hero-home { grid-template-columns: 1fr; min-height: auto; }
-  .hero-content { padding: 48px 32px; }
-  .hero-collage {
-    grid-template-columns: 1.1fr 1fr 1fr;
+  .hero-home {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  .hero-home .hero-content { padding: 48px 32px; }
+  .hero-home .hero-collage {
     grid-template-rows: 180px 180px;
     padding: 0 16px 24px;
   }
 }
 @media (max-width: 600px) {
-  .hero-content { padding: 36px 20px; text-align: center; align-items: center; }
-  .hero-ctas { justify-content: center; }
-  .hero-collage {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 140px 140px;
-    padding: 0 12px 20px;
-  }
-  .collage-wide { grid-column: span 1; }
+  .hero-home .hero-content { padding: 36px 20px; text-align: center; align-items: center; }
+  .hero-home .hero-ctas { justify-content: center; }
+  .hero-home .hero-collage { grid-template-rows: 140px 140px; padding: 0 12px 20px; }
 }
 
 /* ── Chef Cards ────────────────────────────────────────────── */

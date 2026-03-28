@@ -188,13 +188,11 @@ include('include-header-new.php');
             <a href="/our-chefs" class="btn hero-btn-ghost">Meet Chefs</a>
         </div>
     </div>
-    <!-- Right: Collage — 3-col × 2-row mosaic matching reference design -->
-    <!-- col1 full-height | col2 top-wide | col2 bottom-left | col2 bottom-right -->
+    <!-- Right: Collage -->
     <div class="hero-collage" aria-hidden="true">
-        <img src="/assets/img/services/1.webp"                alt="" class="collage-img collage-tall">
-        <img src="/assets/img/services/private-dining-1.webp" alt="" class="collage-img collage-wide">
-        <img src="/assets/img/services/5.webp"                alt="" class="collage-img">
-        <img src="/assets/img/services/6.webp"                alt="" class="collage-img">
+        <img src="/dish-images/idish-7-3735.png"  alt="" class="collage-img collage-tall">
+        <img src="/dish-images/idish-7-8819.png"  alt="" class="collage-img">
+        <img src="/dish-images/idish-16-3770.jpg" alt="" class="collage-img">
     </div>
 </section>
 
