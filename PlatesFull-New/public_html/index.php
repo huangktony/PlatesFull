@@ -177,19 +177,24 @@ include('include-header-new.php');
 
 <!-- ─── HERO ─── -->
 <section class="hero hero-home">
-    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=900&fit=crop')" aria-hidden="true"></div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-inner">
-        <h1 class="hero-title">Your chef. Your kitchen.<br>Your rules.</h1>
+    <div class="hero-content">
+        <h1 class="hero-title">Your chef. Your kitchen.<br>Your Rules.</h1>
+        <p class="hero-tagline">Chef-curated menus, grocery shopping, cooking, serving &amp; clean-up. Verified chefs in your city.</p>
         <div class="hero-availability">
-            <span class="city-label">Now Serving</span>
+            <span class="city-label">Now serving</span>
             <span class="city-name js-rotating-city">Austin</span>
         </div>
-        <p class="hero-tagline">Chef-curated menus, grocery shopping, cooking, serving &amp; clean-up. Verified chefs in your city.</p>
         <div class="hero-ctas">
-            <a href="/customer-enquiry" class="btn btn-primary btn-lg">Get a Free Quote</a>
-            <a href="/our-chefs" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.3)">Browse Chefs</a>
+            <a href="/customer-enquiry" class="btn hero-btn-primary">Get a free quote</a>
+            <a href="/our-chefs" class="btn hero-btn-ghost">Browse chefs</a>
         </div>
+    </div>
+    <div class="hero-collage" aria-hidden="true">
+        <div class="collage-cell"><img src="/dish-images/idish-7-3735.png" alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-7-8819.png" alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-16-3770.jpg" alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-1-1844.png" alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-16-9983.jpg" alt=""></div>
     </div>
 </section>
 
@@ -224,33 +229,43 @@ include('include-header-new.php');
     <div class="container">
         <h2 class="section-title">Book Your Personal Chef in <span style="color:var(--color-accent)" class="js-rotating-city">Austin</span></h2>
         <p class="section-subtitle">Fine Dining at Home — Your personal chef. A truly private experience.</p>
-        <div class="chef-grid">
-            <?php foreach ($chefs as $chef): ?>
-            <a href="<?php echo $chef['profileUrl']; ?>" class="chef-card-link" style="text-decoration:none;color:inherit">
-                <div class="card">
-                    <div class="chef-card-image-wrap">
-                        <img src="<?php echo $chef['profilePhoto']; ?>" alt="Chef <?php echo htmlspecialchars($chef['lastName']); ?>" class="chef-card-image" loading="lazy">
-                        <?php if (!empty($chef['usp'])): ?>
-                        <span class="chef-card-badge"><?php echo htmlspecialchars($chef['usp']); ?></span>
-                        <?php endif; ?>
-                    </div>
-                    <div class="chef-card-body">
-                        <h3 class="chef-card-name"><?php echo htmlspecialchars($chef['lastName']); ?></h3>
-                        <?php if ($chef['rating'] > 0): ?>
-                        <div style="margin-bottom:0.35rem">
-                            <span class="stars"><?php echo str_repeat('★', round($chef['rating'])); ?></span>
-                            <span style="font-size:0.75rem;color:var(--color-text-muted);margin-left:6px">(<?php echo $chef['reviewCount']; ?>)</span>
+
+        <div class="chef-carousel-wrap">
+            <button class="chef-carousel-btn chef-carousel-prev" aria-label="Previous">&#8249;</button>
+            <div class="chef-carousel-track-wrap">
+                <div class="chef-carousel-track">
+                    <?php foreach ($chefs as $chef): ?>
+                    <a href="<?php echo $chef['profileUrl']; ?>" class="chef-carousel-slide" style="text-decoration:none;color:inherit">
+                        <div class="card">
+                            <div class="chef-card-image-wrap">
+                                <img src="<?php echo $chef['profilePhoto']; ?>" alt="Chef <?php echo htmlspecialchars($chef['lastName']); ?>" class="chef-card-image" loading="lazy">
+                                <?php if (!empty($chef['usp'])): ?>
+                                <span class="chef-card-badge"><?php echo htmlspecialchars($chef['usp']); ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <div class="chef-card-body">
+                                <h3 class="chef-card-name"><?php echo htmlspecialchars($chef['lastName']); ?></h3>
+                                <?php if ($chef['rating'] > 0): ?>
+                                <div style="margin-bottom:0.35rem">
+                                    <span class="stars"><?php echo str_repeat('★', round($chef['rating'])); ?></span>
+                                    <span style="font-size:0.75rem;color:var(--color-text-muted);margin-left:6px">(<?php echo $chef['reviewCount']; ?>)</span>
+                                </div>
+                                <?php endif; ?>
+                                <p class="chef-card-location">📍 <?php echo htmlspecialchars($chef['city']); ?></p>
+                                <p class="chef-card-tagline"><?php echo htmlspecialchars($chef['cuisinesDisplay']); ?></p>
+                                <p class="chef-card-min">Min. Order <strong>$<?php echo $chef['minimumSpend']; ?>+</strong></p>
+                                <span class="chef-card-cta">View Profile →</span>
+                            </div>
                         </div>
-                        <?php endif; ?>
-                        <p class="chef-card-location">📍 <?php echo htmlspecialchars($chef['city']); ?></p>
-                        <p class="chef-card-tagline"><?php echo htmlspecialchars($chef['cuisinesDisplay']); ?></p>
-                        <p class="chef-card-min">Min. Order <strong>$<?php echo $chef['minimumSpend']; ?>+</strong></p>
-                        <span class="chef-card-cta">View Profile →</span>
-                    </div>
+                    </a>
+                    <?php endforeach; ?>
                 </div>
-            </a>
-            <?php endforeach; ?>
+            </div>
+            <button class="chef-carousel-btn chef-carousel-next" aria-label="Next">&#8250;</button>
         </div>
+
+        <div class="chef-carousel-dots"></div>
+
         <div style="text-align:center;margin-top:2rem">
             <a href="/customer-enquiry" class="btn btn-primary btn-lg" style="margin-right:0.75rem">Get Started</a>
             <a href="/our-chefs" class="btn btn-secondary">Browse Chefs</a>

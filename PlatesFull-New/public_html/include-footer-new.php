@@ -49,6 +49,84 @@
 </footer>
 </div><!-- /.app-layout -->
 <script src="/js/platesfull-app.js"></script>
-<?php if (isset($extraScripts)) echo $extraScripts; ?>
+<script>
+(function() {
+  var track = document.querySelector('.chef-carousel-track');
+  if (!track) return;
+
+  var slides = Array.from(track.querySelectorAll('.chef-carousel-slide'));
+  var prevBtn = document.querySelector('.chef-carousel-prev');
+  var nextBtn = document.querySelector('.chef-carousel-next');
+  var dotsWrap = document.querySelector('.chef-carousel-dots');
+  var current = 0;
+
+  function getVisible() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 999) return 2;
+    return 4;
+  }
+
+  function getMaxIndex() {
+    return Math.max(0, slides.length - getVisible());
+  }
+
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    var total = getMaxIndex() + 1;
+    for (var i = 0; i < total; i++) {
+      var dot = document.createElement('button');
+      dot.className = 'chef-carousel-dot' + (i === current ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      (function(idx) {
+        dot.addEventListener('click', function() { goTo(idx); });
+      })(i);
+      dotsWrap.appendChild(dot);
+    }
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(index, getMaxIndex()));
+    var slide = slides[0];
+    if (!slide) return;
+    var gap = parseFloat(getComputedStyle(track).gap) || 24;
+    var slideWidth = slide.offsetWidth + gap;
+    track.style.transform = 'translateX(-' + (current * slideWidth) + 'px)';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current >= getMaxIndex();
+    dotsWrap.querySelectorAll('.chef-carousel-dot').forEach(function(d, i) {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  prevBtn.addEventListener('click', function() { goTo(current - 1); });
+  nextBtn.addEventListener('click', function() { goTo(current + 1); });
+
+  // Touch swipe
+  var startX = 0, startY = 0, isDragging = false;
+  track.addEventListener('touchstart', function(e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    isDragging = true;
+  }, { passive: true });
+  track.addEventListener('touchend', function(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    var diffX = e.changedTouches[0].clientX - startX;
+    var diffY = e.changedTouches[0].clientY - startY;
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+      if (diffX < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+  }, { passive: true });
+
+  function init() {
+    if (current > getMaxIndex()) current = getMaxIndex();
+    buildDots();
+    goTo(current);
+  }
+  init();
+  window.addEventListener('resize', init);
+})();
+</script>
 </body>
 </html>
