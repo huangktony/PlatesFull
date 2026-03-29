@@ -149,14 +149,46 @@ if (isset($_POST['submit_enquiry'])) {
     $enquiryEmail      = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
     $enquiryPhone      = preg_replace('/\D/', '', $_POST['phone'] ?? '');
     $enquiryType       = trim($_POST['service_type'] ?? '');
-    $enquiryChoice     = trim($_POST['occasion'] ?? '');
+    $occasionOther     = trim(strip_tags($_POST['occasion_other'] ?? ''));
+    $enquiryChoice     = $occasionOther !== '' ? $occasionOther : trim($_POST['occasion'] ?? '');
     $enquiryEventDate  = $_POST['event_date'] ?? '';
     $enquiryPostalCode = preg_replace('/[^0-9]/', '', $_POST['postal_code'] ?? '');
     $enquiryGuests     = $_POST['guests'] ?? '';
     $enquiryMealTime   = trim($_POST['meal_time'] ?? '');
     $enquiryDetails    = trim($_POST['description'] ?? '');
-    $cuisinetype       = isset($_POST['cuisine']) ? implode(', ', array_map('strip_tags', $_POST['cuisine'])) : '';
-    $dietary           = isset($_POST['dietaryrestrictions']) ? implode(', ', array_map('strip_tags', $_POST['dietaryrestrictions'])) : '';
+
+    $allowedCuisines = ['Italian', 'Mediterranean', 'Asian', 'American', 'French', 'Japanese'];
+    $selectedCuisines = [];
+    if (isset($_POST['cuisine']) && is_array($_POST['cuisine'])) {
+        foreach ($_POST['cuisine'] as $cuisineValue) {
+            $cuisineValue = trim(strip_tags($cuisineValue));
+            if (in_array($cuisineValue, $allowedCuisines, true)) {
+                $selectedCuisines[] = $cuisineValue;
+            }
+        }
+    }
+    $cuisineOther = trim(strip_tags($_POST['cuisine_other'] ?? ''));
+    if ($cuisineOther !== '') {
+        $selectedCuisines[] = $cuisineOther;
+    }
+    $selectedCuisines = array_values(array_unique($selectedCuisines));
+    $cuisinetype = implode(', ', $selectedCuisines);
+
+    $allowedDietary = ['Gluten-Free', 'Vegan', 'Vegetarian', 'Kosher', 'Halal', 'No Restrictions'];
+    $selectedDietary = [];
+    if (isset($_POST['dietaryrestrictions']) && is_array($_POST['dietaryrestrictions'])) {
+        foreach ($_POST['dietaryrestrictions'] as $dietaryValue) {
+            $dietaryValue = trim(strip_tags($dietaryValue));
+            if (in_array($dietaryValue, $allowedDietary, true)) {
+                $selectedDietary[] = $dietaryValue;
+            }
+        }
+    }
+    $selectedDietary = array_values(array_unique($selectedDietary));
+    if (in_array('No Restrictions', $selectedDietary, true) && count($selectedDietary) > 1) {
+        $selectedDietary = array_values(array_diff($selectedDietary, ['No Restrictions']));
+    }
+    $dietary = implode(', ', $selectedDietary);
 
     if (empty($enquiryFullname) || empty($enquiryEmail) || empty($enquiryEventDate) || ($enquiryPhone !== '' && strlen($enquiryPhone) !== 10)) { exit; }
 
@@ -452,6 +484,8 @@ $extraHead = $gtagOutput . '
 
   .date-field { margin-top: 0.5rem; }
   .date-label  { display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  .custom-other-field { margin-top: 1rem; }
+  .custom-other-field input { margin-bottom: 0; }
   .flatpickr-input {
     width: 100%; padding: 0.75rem 1rem;
     border: 1px solid var(--color-border); border-radius: var(--radius);
@@ -540,7 +574,10 @@ include('include-header-new.php');
                         <label class="option-card"><input type="radio" name="occasion" value="Romantic"> <span>Romantic Dinner</span></label>
                         <label class="option-card"><input type="radio" name="occasion" value="Corporate"> <span>Corporate</span></label>
                         <label class="option-card"><input type="radio" name="occasion" value="Family"> <span>Family Reunion</span></label>
-                        <label class="option-card" style="grid-column:1/-1"><input type="radio" name="occasion" value="Other"> <span>Other</span></label>
+                    </div>
+                    <div class="custom-other-field">
+                        <label class="date-label" for="occasionOther">Other occasion</label>
+                        <input type="text" id="occasionOther" name="occasion_other" placeholder="Type your occasion if it is not listed above">
                     </div>
                 </div>
 
@@ -605,7 +642,10 @@ include('include-header-new.php');
                         <label class="option-card"><input type="checkbox" name="cuisine[]" value="American"> <span>American</span></label>
                         <label class="option-card"><input type="checkbox" name="cuisine[]" value="French"> <span>French</span></label>
                         <label class="option-card"><input type="checkbox" name="cuisine[]" value="Japanese"> <span>Japanese</span></label>
-                        <label class="option-card" style="grid-column:1/-1"><input type="checkbox" name="cuisine[]" value="Other"> <span>Other</span></label>
+                    </div>
+                    <div class="custom-other-field">
+                        <label class="date-label" for="cuisineOther">Other cuisine or dish preference</label>
+                        <input type="text" id="cuisineOther" name="cuisine_other" placeholder="Type any cuisine, dish, or flavor preference">
                     </div>
                 </div>
 
@@ -715,9 +755,51 @@ document.addEventListener("DOMContentLoaded", function () {
   var submitBtn   = document.querySelector(".submit-btn");
   var totalSteps  = steps.length;
   var stepCount   = document.getElementById("stepCount");
+  var occasionOtherInput = document.getElementById("occasionOther");
+  var cuisineOtherInput = document.getElementById("cuisineOther");
+  var occasionInputs = document.querySelectorAll("input[name='occasion']");
+  var dietaryInputs = document.querySelectorAll("input[name='dietaryrestrictions[]']");
+  var noRestrictionsInput = document.querySelector("input[name='dietaryrestrictions[]'][value='No Restrictions']");
 
   document.querySelectorAll("input[name='budget[]']").forEach(function(input) {
     input.addEventListener("change", function() { updateContinueButton(10); });
+  });
+
+  occasionInputs.forEach(function(input) {
+    input.addEventListener("change", function() {
+      if (occasionOtherInput && input.checked) {
+        occasionOtherInput.value = "";
+      }
+      updateContinueButton(2);
+    });
+  });
+
+  if (occasionOtherInput) {
+    occasionOtherInput.addEventListener("input", function() {
+      if (occasionOtherInput.value.trim() !== "") {
+        occasionInputs.forEach(function(input) { input.checked = false; });
+      }
+      updateContinueButton(2);
+    });
+  }
+
+  if (cuisineOtherInput) {
+    cuisineOtherInput.addEventListener("input", function() { updateContinueButton(7); });
+  }
+
+  dietaryInputs.forEach(function(input) {
+    input.addEventListener("change", function() {
+      if (noRestrictionsInput && input === noRestrictionsInput && noRestrictionsInput.checked) {
+        dietaryInputs.forEach(function(otherInput) {
+          if (otherInput !== noRestrictionsInput) {
+            otherInput.checked = false;
+          }
+        });
+      } else if (noRestrictionsInput && input !== noRestrictionsInput && input.checked) {
+        noRestrictionsInput.checked = false;
+      }
+      updateContinueButton(9);
+    });
   });
 
   function updatePills(step) {
@@ -787,8 +869,13 @@ function updateContinueButton(step) {
 
   var isValid = false;
   switch (String(step)) {
-    case "1": case "2": case "4": case "6":
+    case "1": case "4": case "6":
       isValid = !!stepDiv.querySelector("input:checked");
+      break;
+    case "2":
+      var customOccasion = stepDiv.querySelector("#occasionOther");
+      isValid = !!stepDiv.querySelector("input[name='occasion']:checked")
+        || (customOccasion && customOccasion.value.trim() !== "");
       break;
     case "3":
       var pi = stepDiv.querySelector("#postalCode");
@@ -797,8 +884,13 @@ function updateContinueButton(step) {
     case "5":
       isValid = !!stepDiv.querySelector("input[name='guests']:checked");
       break;
-    case "7": case "9":
-      isValid = stepDiv.querySelectorAll("input:checked").length > 0;
+    case "7":
+      var customCuisine = stepDiv.querySelector("#cuisineOther");
+      isValid = stepDiv.querySelectorAll("input[name='cuisine[]']:checked").length > 0
+        || (customCuisine && customCuisine.value.trim() !== "");
+      break;
+    case "9":
+      isValid = stepDiv.querySelectorAll("input[name='dietaryrestrictions[]']:checked").length > 0;
       break;
     case "8":
       var di = stepDiv.querySelector("#datePicker");

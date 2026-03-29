@@ -4,3 +4,6 @@
 [2026-03-29 14:25:55] MATCHER_FAIL | enquiry_id=88 | endpoint=http://127.0.0.1:4242/match-chefs | status=NO_STATUS | error=Operation timed out after 4002 milliseconds with 0 bytes received
 [2026-03-29 14:34:10] MATCHER_OK | enquiry_id=90 | endpoint=http://127.0.0.1:4242/match-chefs | status=200 | elapsed_ms=2806 | candidate_count=24 | embedded_candidate_count=24 | matches=5
 [2026-03-29 14:42:52] MATCHER_OK | enquiry_id=91 | endpoint=http://127.0.0.1:4242/match-chefs | status=200 | elapsed_ms=2532 | candidate_count=24 | embedded_candidate_count=24 | matches=5
+[2026-03-29 16:34:58] MATCHER_OK | enquiry_id=92 | endpoint=http://127.0.0.1:4242/match-chefs | status=200 | elapsed_ms=6917 | candidate_count=24 | embedded_candidate_count=24 | matches=5
+[2026-03-29 16:38:50] MATCHER_OK | enquiry_id=93 | endpoint=http://127.0.0.1:4242/match-chefs | status=200 | elapsed_ms=992 | candidate_count=24 | embedded_candidate_count=24 | matches=5
+[2026-03-29 16:44:34] MATCHER_OK | enquiry_id=94 | endpoint=http://127.0.0.1:4242/match-chefs | status=200 | elapsed_ms=4082 | candidate_count=24 | embedded_candidate_count=24 | matches=5

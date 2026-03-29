@@ -390,3 +390,8 @@
 [2026-03-29 14:31:44] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
 [2026-03-29 14:34:07] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
 [2026-03-29 14:42:49] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 16:34:51] REQ | method=POST | host=localhost:8888 | uri=/customer-enquiry | ip=::1 | sid=sobcnld4fic8r9kgu419df96t6 | cookie=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 16:34:51] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 16:35:54] REQ | method=GET | host=localhost:8888 | uri=/customer-enquiry | ip=::1 | sid=sobcnld4fic8r9kgu419df96t6 | cookie=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 16:38:49] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 16:44:30] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
