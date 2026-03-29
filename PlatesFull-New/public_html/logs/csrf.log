@@ -381,3 +381,12 @@
 [2026-03-14 03:44:08] REQ | method=GET | host=localhost:8888 | uri=/faq | ip=::1 | sid=ap1kf3cdoj42bvrq68opgk8e4u | cookie=ap1kf3cdoj42bvrq68opgk8e4u
 [2026-03-25 16:43:41] SESSION_STARTED | session_id=sobcnld4fic8r9kgu419df96t6 | IP=::1 | HOST=localhost:8888 | UA=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15
 [2026-03-25 16:43:41] CSRF_TOKEN_CREATED | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:03:55] REQ | method=GET | host=localhost:8888 | uri=/customer-enquiry | ip=::1 | sid=sobcnld4fic8r9kgu419df96t6 | cookie=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:17:42] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:17:43] REQ | method=GET | host=localhost:8888 | uri=/thank-you.php | ip=::1 | sid=sobcnld4fic8r9kgu419df96t6 | cookie=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:20:27] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:21:49] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:25:51] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:31:44] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:34:07] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6
+[2026-03-29 14:42:49] CSRF_OK | IP=::1 | session_id=sobcnld4fic8r9kgu419df96t6

@@ -214,8 +214,101 @@ if (isset($_POST['submit_enquiry'])) {
     );
 
     if ($stmt->execute()) {
+        $enquiryId = (int) $mysqli->insert_id;
+        $stmt->close();
+
         $successLog = sprintf("[%s] CSRF_OK | IP=%s | session_id=%s\n", date('Y-m-d H:i:s'), $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN', session_id());
         error_log($successLog, 3, __DIR__ . '/logs/csrf.log');
+
+        $matcherPayload = [
+            'postal_code' => $enquiryPostalCode,
+            'cuisine' => isset($_POST['cuisine']) && is_array($_POST['cuisine']) ? array_values($_POST['cuisine']) : [],
+            'description' => $enquiryDetails,
+            'dietaryrestrictions' => isset($_POST['dietaryrestrictions']) && is_array($_POST['dietaryrestrictions'])
+                ? array_values($_POST['dietaryrestrictions'])
+                : [],
+        ];
+
+        $bookNowMatchResult = [
+            'status' => 'unavailable',
+            'matches' => [],
+            'candidate_count' => 0,
+            'embedded_candidate_count' => 0,
+            'enquiry_id' => $enquiryId,
+        ];
+
+        $matcherResponse = pf_call_chef_matcher($matcherPayload);
+        if ($matcherResponse['ok']) {
+            $matcherData = $matcherResponse['data'];
+            $rawMatches = isset($matcherData['matches']) && is_array($matcherData['matches'])
+                ? array_slice($matcherData['matches'], 0, 5)
+                : [];
+
+            $trimmedMatches = [];
+            foreach ($rawMatches as $matchRow) {
+                $chef = isset($matchRow['chef']) && is_array($matchRow['chef']) ? $matchRow['chef'] : [];
+                $chefUniqueId = trim((string) ($chef['chef_unique_id'] ?? ''));
+                $profileSlugSource = trim((string) ($chef['last_name'] ?? ''));
+                if ($profileSlugSource === '') {
+                    $profileSlugSource = trim((string) ($chef['name'] ?? ''));
+                }
+
+                $profileSlug = $profileSlugSource !== ''
+                    ? clean(str_replace(' ', '-', strtolower($profileSlugSource)))
+                    : '';
+                $profileUrl = ($chefUniqueId !== '' && $profileSlug !== '')
+                    ? $pgl_chef_profile . '/' . $profileSlug . '/' . $chefUniqueId
+                    : '';
+
+                $trimmedMatches[] = [
+                    'chef_id' => isset($chef['chef_id']) ? (int) $chef['chef_id'] : 0,
+                    'chef_unique_id' => $chefUniqueId,
+                    'name' => trim((string) ($chef['name'] ?? '')),
+                    'city_name' => trim((string) ($chef['city_name'] ?? '')),
+                    'cuisines' => isset($chef['cuisines']) && is_array($chef['cuisines']) ? array_values($chef['cuisines']) : [],
+                    'dietary_support' => isset($chef['dietary_support']) && is_array($chef['dietary_support']) ? array_values($chef['dietary_support']) : [],
+                    'areas_of_expertise' => isset($chef['areas_of_expertise']) && is_array($chef['areas_of_expertise']) ? array_values($chef['areas_of_expertise']) : [],
+                    'profile_url' => $profileUrl,
+                ];
+            }
+
+            $bookNowMatchResult = [
+                'status' => !empty($trimmedMatches) ? 'matched' : 'no_matches',
+                'matches' => $trimmedMatches,
+                'candidate_count' => isset($matcherData['candidate_count']) ? (int) $matcherData['candidate_count'] : 0,
+                'embedded_candidate_count' => isset($matcherData['embedded_candidate_count']) ? (int) $matcherData['embedded_candidate_count'] : 0,
+                'enquiry_id' => $enquiryId,
+            ];
+
+            pf_log_matcher(sprintf(
+                'MATCHER_OK | enquiry_id=%d | endpoint=%s | status=%s | elapsed_ms=%d | candidate_count=%d | embedded_candidate_count=%d | matches=%d',
+                $enquiryId,
+                $chefMatcherEndpoint,
+                isset($matcherResponse['status_code']) ? (string) $matcherResponse['status_code'] : 'NO_STATUS',
+                isset($matcherResponse['elapsed_ms']) ? (int) $matcherResponse['elapsed_ms'] : 0,
+                $bookNowMatchResult['candidate_count'],
+                $bookNowMatchResult['embedded_candidate_count'],
+                count($trimmedMatches)
+            ));
+        } else {
+            $bodyPreview = '';
+            if (isset($matcherResponse['body']) && is_string($matcherResponse['body']) && $matcherResponse['body'] !== '') {
+                $bodyPreview = ' | body=' . substr(preg_replace('/\s+/', ' ', $matcherResponse['body']), 0, 240);
+            }
+
+            pf_log_matcher(sprintf(
+                'MATCHER_FAIL | enquiry_id=%d | endpoint=%s | status=%s | elapsed_ms=%d | error=%s%s',
+                $enquiryId,
+                $chefMatcherEndpoint,
+                isset($matcherResponse['status_code']) ? (string) $matcherResponse['status_code'] : 'NO_STATUS',
+                isset($matcherResponse['elapsed_ms']) ? (int) $matcherResponse['elapsed_ms'] : 0,
+                $matcherResponse['error'] ?? 'Unknown matcher error',
+                $bodyPreview
+            ));
+        }
+
+        $_SESSION['book_now_match_result'] = $bookNowMatchResult;
+
         require_once('mailchimp/vendor/autoload.php');
         include('mc-new-enquiry-platesfull.php');
         include('mc-thanks-for-the-enquiry-platesfull.php');

@@ -38,11 +38,35 @@ class Settings:
     flask_port: int
 
 
+def resolve_sql_dump_path() -> Path:
+    """Use the configured SQL dump when it exists, otherwise fall back locally.
+
+    This keeps machine-specific `.env` files from breaking the app when the repo
+    is moved to a different absolute path.
+    """
+    configured = os.getenv("SQL_DUMP_PATH", "").strip()
+    candidates: list[Path] = []
+
+    if configured:
+        configured_path = Path(configured).expanduser()
+        candidates.append(configured_path)
+        if not configured_path.is_absolute():
+            candidates.append((REPO_ROOT / configured_path).resolve())
+
+    candidates.append(DEFAULT_SQL_DUMP_PATH)
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    return candidates[0]
+
+
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     """Read environment variables once and expose them as typed settings."""
     return Settings(
-        sql_dump_path=Path(os.getenv("SQL_DUMP_PATH", str(DEFAULT_SQL_DUMP_PATH))).expanduser(),
+        sql_dump_path=resolve_sql_dump_path(),
         supabase_url=os.getenv("SUPABASE_URL", "").strip(),
         supabase_service_role_key=os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip(),
         supabase_vector_table=os.getenv("SUPABASE_VECTOR_TABLE", "chef_embeddings").strip(),

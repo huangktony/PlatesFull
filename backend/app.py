@@ -12,6 +12,7 @@ Control flow for POST /match-chefs:
 """
 
 import json
+import traceback
 from functools import lru_cache
 from typing import Any
 
@@ -22,11 +23,21 @@ from supabase import Client, create_client
 
 try:
     from backend.config import BACKEND_DIR, get_settings
-    from backend.matching import build_semantic_text, cosine_similarity, filter_chefs, parse_match_request
+    from backend.matching import (
+        build_semantic_text,
+        cosine_similarity,
+        filter_chefs,
+        parse_match_request,
+    )
     from backend.sql_dump_loader import ChefCatalog, ChefRecord, load_chef_catalog
 except ModuleNotFoundError:  # pragma: no cover - supports `python backend/app.py`
     from config import BACKEND_DIR, get_settings
-    from matching import build_semantic_text, cosine_similarity, filter_chefs, parse_match_request
+    from matching import (
+        build_semantic_text,
+        cosine_similarity,
+        filter_chefs,
+        parse_match_request,
+    )
     from sql_dump_loader import ChefCatalog, ChefRecord, load_chef_catalog
 
 
@@ -54,7 +65,9 @@ def get_supabase_client() -> Client:
     """Create the Supabase client once for embedding lookups."""
     settings = get_settings()
     if not settings.supabase_url or not settings.supabase_service_role_key:
-        raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be configured")
+        raise RuntimeError(
+            "SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be configured"
+        )
     return create_client(settings.supabase_url, settings.supabase_service_role_key)
 
 
@@ -191,7 +204,9 @@ def match_chefs():
             ranked.append((chef, cosine_similarity(query_embedding, embedding)))
 
         ranked.sort(key=lambda item: item[1], reverse=True)
-        top_matches = [serialize_match(chef, similarity) for chef, similarity in ranked[:5]]
+        top_matches = [
+            serialize_match(chef, similarity) for chef, similarity in ranked[:5]
+        ]
 
         return (
             jsonify(
@@ -212,6 +227,7 @@ def match_chefs():
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
     except Exception as exc:  # pragma: no cover - runtime error path
+        traceback.print_exc()
         return jsonify({"error": str(exc)}), 500
 
 

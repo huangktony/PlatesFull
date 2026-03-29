@@ -100,13 +100,32 @@ $partyHelperID    = 14;
 $infoPFMailID = 'info@platesfull.com'; //'info@platesfull.com';
 define('MCFROMID', "webmaster@platesfull.com");
 
+$chefMatcherBaseUrl = getenv('PF_CHEF_MATCHER_URL') ?: 'http://127.0.0.1:4242';
+$chefMatcherTimeoutSeconds = (int) (getenv('PF_CHEF_MATCHER_TIMEOUT') ?: 12);
+if ($chefMatcherTimeoutSeconds <= 0) {
+    $chefMatcherTimeoutSeconds = 12;
+}
+$chefMatcherEndpoint = rtrim($chefMatcherBaseUrl, '/') . '/match-chefs';
+$matcherLogFile = $logDir . '/matcher.log';
+
 define('LOGO', "/assets/img/logo/logo-rounded.png");
 define('FAVICON', "/assets/img/logo/favicon.png");
 define('TITLE', "Platesfull");
 
 // G-Captcha
-define('SITE_KEY', "6LdWySQqAAAAAD9UXcKXRgYAd5w1kPJuwZXJHQCd");  //v2
-define('SECRET_KEY', "6LdWySQqAAAAAOTXXs2jRw4thUpj0kWSSKCNXdx-"); 
+$currentHost = strtolower($_SERVER['HTTP_HOST'] ?? '');
+$isLocalDevHost = strpos($currentHost, 'localhost') !== false
+    || strpos($currentHost, '127.0.0.1') !== false
+    || strpos($currentHost, '::1') !== false;
+
+if ($isLocalDevHost) {
+    // Google reCAPTCHA v2 test keys work on localhost and should never be used in production.
+    define('SITE_KEY', '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI');
+    define('SECRET_KEY', '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe');
+} else {
+    define('SITE_KEY', '6LdWySQqAAAAAD9UXcKXRgYAd5w1kPJuwZXJHQCd');  // v2
+    define('SECRET_KEY', '6LdWySQqAAAAAOTXXs2jRw4thUpj0kWSSKCNXdx-');
+}
 
 //page links - pgl
 $pgl_user_login           = $domainName.'/user-login'; 
@@ -229,6 +248,120 @@ function encryptData($data, $key) {
 function decryptData($data, $key) {
     list($encryptedData, $iv) = explode('::', base64_decode($data), 2);
     return openssl_decrypt($encryptedData, 'aes-256-cbc', $key, 0, $iv);
+}
+
+if (!function_exists('pf_log_matcher')) {
+    function pf_log_matcher($message) {
+        global $matcherLogFile;
+
+        $logLine = sprintf("[%s] %s\n", date('Y-m-d H:i:s'), $message);
+        error_log($logLine, 3, $matcherLogFile);
+    }
+}
+
+if (!function_exists('pf_call_chef_matcher')) {
+    function pf_call_chef_matcher(array $payload) {
+        global $chefMatcherEndpoint, $chefMatcherTimeoutSeconds;
+
+        $startedAt = microtime(true);
+        $jsonPayload = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        if ($jsonPayload === false) {
+            return [
+                'ok' => false,
+                'status_code' => null,
+                'error' => 'Unable to encode matcher payload',
+                'elapsed_ms' => (int) round((microtime(true) - $startedAt) * 1000),
+            ];
+        }
+
+        $responseBody = false;
+        $statusCode = null;
+        $transportError = '';
+
+        if (function_exists('curl_init')) {
+            $ch = curl_init($chefMatcherEndpoint);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_HTTPHEADER => [
+                    'Content-Type: application/json',
+                    'Accept: application/json',
+                ],
+                CURLOPT_POSTFIELDS => $jsonPayload,
+                CURLOPT_CONNECTTIMEOUT => min(2, $chefMatcherTimeoutSeconds),
+                CURLOPT_TIMEOUT => $chefMatcherTimeoutSeconds,
+            ]);
+
+            $responseBody = curl_exec($ch);
+            if ($responseBody === false) {
+                $transportError = curl_error($ch);
+            }
+
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            if ($httpCode > 0) {
+                $statusCode = (int) $httpCode;
+            }
+
+            curl_close($ch);
+        } else {
+            $context = stream_context_create([
+                'http' => [
+                    'method' => 'POST',
+                    'header' => "Content-Type: application/json\r\nAccept: application/json\r\n",
+                    'content' => $jsonPayload,
+                    'timeout' => $chefMatcherTimeoutSeconds,
+                    'ignore_errors' => true,
+                ],
+            ]);
+
+            $responseBody = @file_get_contents($chefMatcherEndpoint, false, $context);
+            if ($responseBody === false) {
+                $lastError = error_get_last();
+                $transportError = $lastError['message'] ?? 'Unknown HTTP transport error';
+            }
+
+            if (!empty($http_response_header[0]) && preg_match('#HTTP/\S+\s+(\d{3})#', $http_response_header[0], $matches)) {
+                $statusCode = (int) $matches[1];
+            }
+        }
+
+        if ($responseBody === false) {
+            return [
+                'ok' => false,
+                'status_code' => $statusCode,
+                'error' => $transportError ?: 'No response from matcher',
+                'elapsed_ms' => (int) round((microtime(true) - $startedAt) * 1000),
+            ];
+        }
+
+        $decoded = json_decode($responseBody, true);
+        if (!is_array($decoded)) {
+            return [
+                'ok' => false,
+                'status_code' => $statusCode,
+                'error' => 'Matcher returned invalid JSON',
+                'elapsed_ms' => (int) round((microtime(true) - $startedAt) * 1000),
+                'body' => $responseBody,
+            ];
+        }
+
+        if ($statusCode !== 200) {
+            return [
+                'ok' => false,
+                'status_code' => $statusCode,
+                'error' => $decoded['error'] ?? 'Matcher returned a non-200 response',
+                'elapsed_ms' => (int) round((microtime(true) - $startedAt) * 1000),
+                'data' => $decoded,
+            ];
+        }
+
+        return [
+            'ok' => true,
+            'status_code' => $statusCode,
+            'elapsed_ms' => (int) round((microtime(true) - $startedAt) * 1000),
+            'data' => $decoded,
+        ];
+    }
 }
 
 // Function to get user OS & device browser details
