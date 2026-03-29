@@ -299,6 +299,10 @@ $seoImageURL        = $seoRow['seoImageURL'];
     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/custom.css">
     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/responsive.css">
         <link rel="stylesheet" href="<?php echo $domainName; ?>/css/checkbox.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/platesfull-app.css">
      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <style>
         .select2-container--default .select2-selection--single { line-height: 48px; border: none; transition: 0.5s ease; }
@@ -320,9 +324,413 @@ $seoImageURL        = $seoRow['seoImageURL'];
             .slick-prev { left: 2px; z-index: 99; }
         }
     </style>
+    <style>
+        .profile-theme-v2 {
+            background: var(--color-bg);
+            color: var(--color-text);
+        }
+        .profile-theme-v2 .main.profile-page-modern {
+            padding-top: 1.25rem;
+        }
+        .profile-theme-v2 .modular-about-card {
+            border: 1px solid var(--color-border);
+            background: #fff;
+            padding: 0.75rem 0 0;
+            border-radius: 14px;
+        }
+        .profile-theme-v2 .chef-profile,
+        .profile-theme-v2 .chef-profile *,
+        .profile-theme-v2 .chef-about,
+        .profile-theme-v2 .chef-about * {
+            font-family: 'DM Sans', sans-serif;
+        }
+        .profile-theme-v2 .chef-profile-text h3 {
+            margin-bottom: 0.4rem;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+        .profile-theme-v2 .about-copy-wrap {
+            background: #fff;
+            border: 1px solid #e9dfc8;
+            border-radius: 10px;
+            padding: 0.8rem;
+            margin-bottom: 0;
+            line-height: 1.65;
+            color: var(--color-text-muted);
+            font-family: inherit;
+        }
+        .profile-theme-v2 .about-copy-wrap a {
+            color: var(--color-accent);
+            font-size: var(--font-small);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .profile-theme-v2 .about-copy-wrap a:hover {
+            text-decoration: underline;
+        }
+        .profile-theme-v2 .about-quote {
+            margin: 0;
+            color: var(--color-text);
+            font-size: 0.97rem;
+            line-height: 1.68;
+            font-style: italic;
+            font-weight: 500;
+        }
+        .profile-theme-v2 .about-read-link {
+            display: inline-block;
+            margin-top: 0.35rem;
+        }
+        .profile-theme-v2 #request.chef-details {
+            padding: 1rem;
+        }
+        .profile-theme-v2 #request .form-login {
+            margin-bottom: 0;
+        }
+        .profile-theme-v2 #request .form-title {
+            margin-bottom: 0.9rem;
+            padding: 0.85rem 0.9rem;
+            border: 1px solid #e7dfca;
+            border-radius: 12px;
+            background: #fff;
+        }
+        .profile-theme-v2 #request .form-title h1,
+        .profile-theme-v2 #request .form-title h4 {
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--color-text);
+        }
+        .profile-theme-v2 #request .form-title p {
+            margin-bottom: 0;
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+        .profile-theme-v2 #request .form-input,
+        .profile-theme-v2 #request .pricing-field {
+            margin-bottom: 0.75rem;
+        }
+        .profile-theme-v2 #request .form-input label,
+        .profile-theme-v2 #request .pricing-field h4,
+        .profile-theme-v2 #request .form-input .single-input {
+            color: var(--color-text);
+            font-size: 0.92rem;
+            font-weight: 600;
+            font-family: inherit;
+        }
+        .profile-theme-v2 #request .input-box {
+            border: none;
+            padding: 0;
+        }
+        .profile-theme-v2 #request .input-box input,
+        .profile-theme-v2 #request textarea,
+        .profile-theme-v2 #request .pricing-field-input select {
+            width: 100%;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            background: #fff;
+            color: var(--color-text);
+            padding: 0.7rem 0.75rem;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .profile-theme-v2 #request .input-box input:focus,
+        .profile-theme-v2 #request textarea:focus,
+        .profile-theme-v2 #request .pricing-field-input select:focus {
+            border-color: rgba(199, 145, 0, 0.45);
+            box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.15);
+            outline: none;
+        }
+        .profile-theme-v2 #request .pricing-field-input.booking-item-select {
+            display: grid;
+            gap: 0.45rem;
+        }
+        .profile-theme-v2 #request .pricing-field-input.booking-item-select label {
+            margin-bottom: 0;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            background: #fff;
+            padding: 0.45rem 0.55rem;
+        }
+        .profile-theme-v2 #request .pricing-field-input.booking-item-select label input:checked + p {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+        .profile-theme-v2 #request .cuisine-checkbox-group {
+            gap: 0.5rem;
+        }
+        .profile-theme-v2 #request .cuisine-checkbox-group .custom-checkbox {
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            padding: 0.38rem 0.65rem 0.38rem 2rem;
+            background: #fff;
+            font-size: 0.86rem;
+        }
+        .profile-theme-v2 #request .btn.btn-dark.btn-lg {
+            width: 100%;
+            min-height: 46px;
+            border-radius: 10px;
+            font-size: 0.97rem;
+        }
+        .profile-theme-v2 .chef-menus-item,
+        .profile-theme-v2 .chef-team-item,
+        .profile-theme-v2 .review-item {
+            border: 1px solid var(--color-border);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme {
+            border: 1px solid #e4dcc6;
+            border-radius: 14px;
+            background: #fff;
+            padding: 0.95rem;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme .chef-details-title {
+            margin-bottom: 0.75rem;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme .rating-summary {
+            margin: 0 0 0.7rem;
+            color: var(--color-text-muted);
+            font-size: 0.88rem;
+            font-family: inherit;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.6rem;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme ul li {
+            display: grid;
+            grid-template-columns: 130px 1fr auto;
+            gap: 0.6rem;
+            align-items: center;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme ul li p {
+            margin: 0;
+            color: var(--color-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme .rating-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #efe8d6;
+            overflow: hidden;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme .rating-track span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: #d89a12;
+        }
+        .profile-theme-v2 .chef-rating.rating-theme ul li > span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2.6rem;
+            padding: 0.16rem 0.45rem;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #e4dcc6;
+            color: var(--color-text);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .profile-theme-v2 #chef-reviews {
+            border: 1px solid #e4dcc6;
+            background: #fff;
+        }
+        .profile-theme-v2 .chef-details-title h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: var(--color-text);
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .chef-details-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            margin-bottom: 0.85rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .chef-details-title span {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid #e8dfc8;
+            background: #fff;
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-items {
+            display: grid;
+            gap: 0.75rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item {
+            border: 1px solid #eee3c9;
+            border-radius: 12px;
+            padding: 0.85rem;
+            background: #fff;
+            box-shadow: 0 6px 16px rgba(14, 25, 35, 0.04);
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title {
+            margin-bottom: 0.35rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title:first-child {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #f1e9d4;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title:first-child h5 {
+            margin: 0;
+            font-size: 0.97rem;
+            color: var(--color-text);
+            line-height: 1.3;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title:first-child small {
+            color: var(--color-text-muted);
+            font-size: 0.77rem;
+            white-space: nowrap;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title:not(:first-child) {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title p,
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title small {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.18rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-title ul li i {
+            color: #eca400;
+            font-size: 0.74rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-text {
+            margin-top: 0.6rem;
+            background: #faf8f3;
+            border: 1px solid #efe7d3;
+            border-radius: 10px;
+            padding: 0.58rem 0.65rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .review-item-text p {
+            margin: 0;
+            color: var(--color-text);
+            line-height: 1.55;
+            font-size: 0.9rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme .toggleBtn {
+            margin-top: 0.4rem;
+            border: none;
+            padding: 0;
+            background: transparent;
+            color: var(--color-accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme #reviewtoggle {
+            margin-top: 0.8rem;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme #carouselReview {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme #carouselReview .carousel-control-prev,
+        .profile-theme-v2 .chef-reviews.review-theme #carouselReview .carousel-control-next {
+            width: 10%;
+        }
+        .profile-theme-v2 .chef-reviews.review-theme #carouselReview .carousel-control-prev-icon,
+        .profile-theme-v2 .chef-reviews.review-theme #carouselReview .carousel-control-next-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 999px;
+            background-color: rgba(35, 35, 35, 0.55);
+            background-size: 52% 52%;
+        }
+        .profile-theme-v2 .chef-menus-item .p-2 {
+            background: rgba(44, 40, 37, 0.72);
+        }
+        .profile-theme-v2 .chef-menus-item .text-white {
+            color: #fff !important;
+        }
+        .profile-theme-v2 .chef-rating-number h4 {
+            color: var(--color-text);
+            font-family: var(--font-display);
+        }
+        .profile-theme-v2 .btn {
+            border-radius: var(--radius);
+            font-weight: 600;
+        }
+        .profile-theme-v2 .btn-dark {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        .profile-theme-v2 .btn-dark:hover {
+            background: var(--color-accent-hover);
+            border-color: var(--color-accent-hover);
+        }
+        .profile-theme-v2 .pricing-field-input input,
+        .profile-theme-v2 .pricing-field-input textarea,
+        .profile-theme-v2 .pricing-field-input select {
+            border-radius: var(--radius);
+            border: 1px solid var(--color-border);
+            background: var(--color-bg);
+            color: var(--color-text);
+        }
+        .profile-theme-v2 .carousel-item img,
+        .profile-theme-v2 .chef-intro iframe {
+            border-radius: 14px;
+            border: 1px solid var(--color-border);
+            width: 100%;
+            object-fit: cover;
+        }
+        @media (max-width: 767px) {
+            .profile-theme-v2 .chef-details {
+                padding: 0.9rem;
+            }
+            .profile-theme-v2 .chef-details-title h4 {
+                font-size: 1.2rem;
+            }
+            .profile-theme-v2 .chef-rating.rating-theme ul li {
+                grid-template-columns: 1fr;
+                gap: 0.35rem;
+            }
+            .profile-theme-v2 .chef-reviews.review-theme .review-item-title:not(:first-child) {
+                grid-template-columns: 1fr;
+                gap: 0.3rem;
+            }
+            .profile-theme-v2 .chef-reviews.review-theme .review-item-title:first-child {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 
-<body>
+<body class="profile-theme-v2">
     <!--Preloader-->
     <?php include('include-preloader.php'); ?>
     <!---->
@@ -332,10 +740,49 @@ $seoImageURL        = $seoRow['seoImageURL'];
     </div>
     <!---->
     <!-- Header -->
-    <?php include('include-header.php'); ?>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/" class="logo">
+                <span class="logo-text">Platesfull</span>
+            </a>
+            <nav id="main-nav" class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/our-chefs" class="nav-link">Our Chefs</a>
+                <a href="/our-menus" class="nav-link">Our Menus</a>
+                <a href="/customer-enquiry" class="nav-link">Book Now</a>
+                <a href="/pricing" class="nav-link">Pricing</a>
+                <a href="/faq" class="nav-link">FAQ</a>
+                <div class="nav-mobile-actions">
+                    <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                        <a href="/my-account" class="nav-link">
+                            Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                        </a>
+                        <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                    <?php else: ?>
+                        <a href="/user-login" class="nav-link">Login</a>
+                        <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                    <?php endif; ?>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                    <a href="/my-account" class="nav-link">
+                        Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                    </a>
+                    <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                <?php else: ?>
+                    <a href="/user-login" class="nav-link">Login</a>
+                    <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                <?php endif; ?>
+            </div>
+            <button type="button" class="header-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+                <span class="header-menu-icon"></span>
+            </button>
+        </div>
+    </header>
     <!---->
     <!-- Main -->
-    <main class="main">
+    <main class="main profile-page-modern">
         <!-- Section Chef Details -->
         <section class="section section-chef-details">
             <div class="container">
@@ -453,37 +900,34 @@ $seoImageURL        = $seoRow['seoImageURL'];
                                     </ul>
                                 </div>
                             </div>
-                            <?php
-                            $aboutTitle = ($chefInterestedIn === 'Chef') ? 'About Chef' : 'About Party Helper';
-                            ?>
-                            
-                            <div class="chef-about">
-                                <h4><?php echo $aboutTitle; ?></h4>
-
+                            <div class="chef-about modular-about-card">
                                 <?php
-                                // $totalLength = strlen($chefAboutSummary);
-                                // echo substr($chefAboutSummary, 0, 250);
                                 $wordLimit            = 60;
-                                $chefAboutSummarycount = explode(' ', $chefAboutSummary); 
+                                $chefAboutSummaryPlain = trim(strip_tags($chefAboutSummary));
+                                $aboutQuoteText = $chefAboutSummaryPlain !== '' ? $chefAboutSummaryPlain : 'Chef profile summary will be updated soon.';
+                                $chefAboutSummarycount = preg_split('/\s+/', $aboutQuoteText);
                                 $totalWords = count($chefAboutSummarycount);
-                                //$totalWords           = str_word_count($chefAboutSummary); //total words
-                                $chefAboutSummaryArr  = explode(' ', $chefAboutSummary); // Split the sentence into words
-                                $first10Words         = array_slice($chefAboutSummaryArr, 0, $wordLimit); 
+                                $first10Words         = array_slice($chefAboutSummarycount, 0, $wordLimit);
                                 $first10WordsStr      = implode(' ', $first10Words);
+
                                 ?>
-                                <div id="text-content-full" style="display:none;">
-                                    <?php echo $chefAboutSummary; ?>
-                                    <a style="cursor: pointer; color: var(--col-text); font-size: var(--font-small);" onclick="javascript:document.getElementById('text-content-full').style.display='none';document.getElementById('text-content-limit').style.display='block';">Read less</a>
+
+                                <div class="about-copy-wrap">
+                                    <div id="text-content-full" style="display:none;">
+                                        <p class="about-quote">"<?php echo htmlspecialchars($aboutQuoteText, ENT_QUOTES, 'UTF-8'); ?>"</p>
+                                        <a class="about-read-link" style="cursor: pointer;" onclick="javascript:document.getElementById('text-content-full').style.display='none';document.getElementById('text-content-limit').style.display='block';">Read less</a>
+                                    </div>
+                                    <div id="text-content-limit">
+                                        <?php if($totalWords < $wordLimit) { ?>
+                                        <p class="about-quote">"<?php echo htmlspecialchars($aboutQuoteText, ENT_QUOTES, 'UTF-8'); ?>"</p>
+                                        <?php } ?>
+                                        <?php if($totalWords > $wordLimit) { ?>
+                                        <p class="about-quote">"<?php echo htmlspecialchars($first10WordsStr, ENT_QUOTES, 'UTF-8'); ?>"</p>
+                                        <a class="about-read-link" style="cursor: pointer;" onclick="javascript:document.getElementById('text-content-full').style.display='block';document.getElementById('text-content-limit').style.display='none';">Read more</a>
+                                        <?php } ?>
+                                    </div>
                                 </div>
-                                <div id="text-content-limit">
-                                    <?php if($totalWords < $wordLimit) { ?>
-                                    <?php echo $chefAboutSummary; ?>
-                                    <?php } ?>
-                                    <?php if($totalWords > $wordLimit) { ?>
-                                    <?php echo $first10WordsStr; ?>
-                                    <a style="cursor: pointer; color: var(--col-text); font-size: var(--font-small);" onclick="javascript:document.getElementById('text-content-full').style.display='block';document.getElementById('text-content-limit').style.display='none';">... Read more</a>
-                                    <?php } ?>
-                                </div>
+
                             </div>
                         </div>
                       <?php
@@ -1008,7 +1452,7 @@ $seoImageURL        = $seoRow['seoImageURL'];
                         <?php } ?>
                         
                         <div class="chef-details">
-                            <div class="chef-rating">
+                            <div class="chef-rating rating-theme">
                                 <div class="chef-details-title d-flex align-items-center justify-content-between gap-1">
                                     <h4>Overall Rating</h4>
                                     <div class="chef-rating-number d-flex align-items-center gap-2">
@@ -1017,22 +1461,23 @@ $seoImageURL        = $seoRow['seoImageURL'];
                                             <?php echo number_format((float)$ratingPointsAvg, 1, '.', ''); ?></span>
                                     </div>
                                 </div>
+                                <p class="rating-summary">Based on <?php echo $ratingCheckCount; ?> verified reviews</p>
                                 <ul>
                                     <li>
                                         <p>Professionalism</p>
-                                        <div></div>
+                                        <div class="rating-track"><span style="width: <?php echo max(0, min(100, round(((float)$ratingCleanlinessAvg / 5) * 100))); ?>%;"></span></div>
                                         <span>
                                             <?php echo number_format((float)$ratingCleanlinessAvg, 1, '.', ''); ?></span>
                                     </li>
                                     <li>
                                         <p>Taste</p>
-                                        <div></div>
+                                        <div class="rating-track"><span style="width: <?php echo max(0, min(100, round(((float)$ratingCommunicationAvg / 5) * 100))); ?>%;"></span></div>
                                         <span>
                                             <?php echo number_format((float)$ratingCommunicationAvg, 1, '.', ''); ?></span>
                                     </li>
                                     <li>
                                         <p>Quality of Service</p>
-                                        <div></div>
+                                        <div class="rating-track"><span style="width: <?php echo max(0, min(100, round(((float)$ratingStorytellingAvg / 5) * 100))); ?>%;"></span></div>
                                         <span>
                                             <?php echo number_format((float)$ratingStorytellingAvg, 1, '.', ''); ?></span>
                                     </li>
@@ -1042,8 +1487,8 @@ $seoImageURL        = $seoRow['seoImageURL'];
 
                         <?php if($ratingCheckCount > 0) { ?>
                         <div class="chef-details" id="chef-reviews">
-                            <div class="chef-reviews d-none d-lg-block">
-                                <div class="chef-details-title">
+                            <div class="chef-reviews review-theme d-none d-lg-block">
+                                <div class="chef-details-title d-flex flex-row gap-2">
                                     <h4>Overall review</h4>
                                     <span>(
                                         <?php echo $ratingCheckCount; ?> reviews)</span>
@@ -1226,8 +1671,8 @@ $seoImageURL        = $seoRow['seoImageURL'];
                                 <?php } ?>
                             </div>
                             
-                            <div class="chef-reviews d-block d-lg-none">
-                                <div class="chef-details-title">
+                            <div class="chef-reviews review-theme d-block d-lg-none">
+                                <div class="chef-details-title d-flex flex-row gap-2">
                                     <h4>Overall review</h4>
                                     <span>(
                                         <?php echo $ratingCheckCount; ?> reviews)</span>
@@ -1479,9 +1924,9 @@ $seoImageURL        = $seoRow['seoImageURL'];
                                       <input type="hidden" id="chefID" name="chefID" value="<?php echo $chefID; ?>">
                                 <input type="hidden" id="chefUniqueID" name="chefUniqueID" value="<?php echo $chefUniqueID; ?>">
                                 <div class="form-title">
-                                    <h1>
+                                    <h4>
                                         Message <?php echo ($chefInterestedIn === 'Chef') ? 'Chef' : 'Party Helper'; ?>
-                                    </h1>
+                                    </h4>
                                     <p>Please enter below details</p>
                                 </div>
 
@@ -1703,7 +2148,48 @@ $seoImageURL        = $seoRow['seoImageURL'];
     <!-- Meal Prep modal end -->
     
     <!-- Footer -->
-    <?php include('include-footer.php'); ?>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div class="site-footer-brand">
+                    <a href="/" class="logo-text-footer">Platesfull</a>
+                    <p class="site-footer-tagline">Connecting chefs &amp; home cooks to consumers.</p>
+                    <div class="site-footer-contact">
+                        <a href="mailto:info@platesfull.com">info@platesfull.com</a>
+                        <a href="sms:+15122560732">+1 (512) 256-0732</a>
+                    </div>
+                </div>
+                <div class="site-footer-links">
+                    <p class="site-footer-heading">Explore</p>
+                    <a href="/">Home</a>
+                    <a href="/our-chefs">Our Chefs</a>
+                    <a href="/our-menus">Our Menus</a>
+                    <a href="/customer-enquiry">Book Now</a>
+                </div>
+                <div class="site-footer-links">
+                    <p class="site-footer-heading">Support</p>
+                    <a href="/faq">FAQ</a>
+                    <a href="/chef-signup">Become a Chef</a>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms of Use</a>
+                    <a href="/our-story">Our Story</a>
+                    <a href="https://giftup.app/place-order/985af9ca-623e-45dd-3a05-08dd210f130d?platform=hosted" target="_blank" rel="noopener noreferrer">Gift Card</a>
+                </div>
+                <div class="site-footer-cities">
+                    <p class="site-footer-heading">We're In</p>
+                    <p class="site-footer-cities-list">Austin, Cedar Park, Dripping Springs, Elgin, Georgetown, Leander, Liberty Hill, Pflugerville, Round Rock, Dallas, Houston, San Antonio, San Diego, New York</p>
+                    <div class="site-footer-social" aria-label="Social links">
+                        <a href="https://www.facebook.com/profile.php?id=61561139441687" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                        <a href="https://www.instagram.com/the.platesfull/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                        <a href="https://www.linkedin.com/company/platesfull/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LI</a>
+                    </div>
+                </div>
+            </div>
+            <p class="site-footer-copy">
+                &copy; <?php echo date('Y'); ?> Platesfull.com. All rights reserved.
+            </p>
+        </div>
+    </footer>
     <!---->
     <!-- Script -->
     <script src="<?php echo $domainName; ?>/js/jquery-3.6.0.min.js"></script>
@@ -1711,6 +2197,7 @@ $seoImageURL        = $seoRow['seoImageURL'];
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
     <script src="<?php echo $domainName; ?>/js/custom.js"></script>
+    <script src="<?php echo $domainName; ?>/js/platesfull-app.js"></script>
     <script src="<?php echo $domainName; ?>/js/slick.min.js"></script>
     <script src='https://www.google.com/recaptcha/api.js'></script>
 

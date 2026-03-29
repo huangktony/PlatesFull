@@ -19,12 +19,70 @@ include('include-config.php');
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="css/custom.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/platesfull-app.css">
+    <style>
+        body.booking-wizard-theme {
+            font-family: 'DM Sans', sans-serif;
+            background: radial-gradient(circle at top right, #f3efe8 0%, #fbfaf7 38%, #ffffff 100%);
+        }
+
+        body.booking-wizard-theme .section-event-booking {
+            padding-top: 16px;
+            padding-bottom: 40px;
+        }
+    </style>
 </head>
 
-<body>
+<body class="booking-wizard-theme">
 
     <!--Preloader-->
     <?php include('include-preloader.php'); ?>
+    <!---->
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/" class="logo">
+                <span class="logo-text">Platesfull</span>
+            </a>
+            <nav id="main-nav" class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/our-chefs" class="nav-link">Our Chefs</a>
+                <a href="/our-menus" class="nav-link">Our Menus</a>
+                <a href="/customer-enquiry" class="nav-link">Book Now</a>
+                <a href="/pricing" class="nav-link">Pricing</a>
+                <a href="/faq" class="nav-link">FAQ</a>
+                <div class="nav-mobile-actions">
+                    <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                        <a href="/my-account" class="nav-link">
+                            Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                        </a>
+                        <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                    <?php else: ?>
+                        <a href="/user-login" class="nav-link">Login</a>
+                        <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                    <?php endif; ?>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                    <a href="/my-account" class="nav-link">
+                        Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                    </a>
+                    <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                <?php else: ?>
+                    <a href="/user-login" class="nav-link">Login</a>
+                    <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                <?php endif; ?>
+            </div>
+            <button type="button" class="header-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+                <span class="header-menu-icon"></span>
+            </button>
+        </div>
+    </header>
     <!---->
 
     <!--Section Event Selector -->
@@ -404,11 +462,57 @@ include('include-config.php');
     </section>
     <!---->
 
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div class="site-footer-brand">
+                    <a href="/" class="logo-text-footer">Platesfull</a>
+                    <p class="site-footer-tagline">Connecting chefs &amp; home cooks to consumers.</p>
+                    <div class="site-footer-contact">
+                        <a href="mailto:info@platesfull.com">info@platesfull.com</a>
+                        <a href="sms:+15122560732">+1 (512) 256-0732</a>
+                    </div>
+                </div>
+                <div class="site-footer-links">
+                    <p class="site-footer-heading">Explore</p>
+                    <a href="/">Home</a>
+                    <a href="/our-chefs">Our Chefs</a>
+                    <a href="/our-menus">Our Menus</a>
+                    <a href="/customer-enquiry">Book Now</a>
+                </div>
+                <div class="site-footer-links">
+                    <p class="site-footer-heading">Support</p>
+                    <a href="/faq">FAQ</a>
+                    <a href="/chef-signup">Become a Chef</a>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms of Use</a>
+                    <a href="/our-story">Our Story</a>
+                    <a href="https://giftup.app/place-order/985af9ca-623e-45dd-3a05-08dd210f130d?platform=hosted" target="_blank" rel="noopener noreferrer">Gift Card</a>
+                </div>
+                <div class="site-footer-cities">
+                    <p class="site-footer-heading">We're In</p>
+                    <p class="site-footer-cities-list">Austin, Cedar Park, Dripping Springs, Elgin, Georgetown, Leander, Liberty Hill, Pflugerville, Round Rock, Dallas, Houston, San Antonio, San Diego, New York</p>
+                    <div class="site-footer-social" aria-label="Social links">
+                        <a href="https://www.facebook.com/profile.php?id=61561139441687" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                        <a href="https://www.instagram.com/the.platesfull/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                        <a href="https://www.linkedin.com/company/platesfull/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LI</a>
+                    </div>
+                </div>
+            </div>
+            <p class="site-footer-copy">
+                &copy; <?php echo date('Y'); ?> Platesfull.com. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <!---->
+
     <!-- Script -->
     <script src="js/jquery-3.6.0.min.js"></script>
     <script src="js/bootstrap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="js/custom.js"></script>
+    <script src="<?php echo $domainName; ?>/js/platesfull-app.js"></script>
 
     <script>
         // for multi day experience

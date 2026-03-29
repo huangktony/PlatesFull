@@ -238,6 +238,10 @@ $slotPageLink = $pgl_chef_1time_slot.'/party-menu/'.$chefLastNameUrl.'/'.$chefUn
      <link rel="stylesheet" href="<?php echo $domainName; ?>/css/slick-theme.css">
     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/custom.css">
     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/platesfull-app.css">
     <style>
         .lbImage { position: absolute; bottom: 30px; left: 16px; --bs-text-opacity: 1; color: rgba(var(--bs-white-rgb),var(--bs-text-opacity)) !important; }
         .lightbox-caption { background: var(--col-secondary); }
@@ -255,10 +259,117 @@ $slotPageLink = $pgl_chef_1time_slot.'/party-menu/'.$chefLastNameUrl.'/'.$chefUn
         	--bs-accordion-active-color: var(--col-white);
         	--bs-accordion-active-bg: var(--col-primary);
         }
+
+        body.party-menu-theme {
+            font-family: 'DM Sans', sans-serif;
+            background: radial-gradient(circle at top right, #f3efe8 0%, #fbfaf7 38%, #ffffff 100%);
+        }
+
+        .party-menu-main {
+            padding-top: 8px;
+        }
+
+        .party-menu-shell {
+            border-top: 0 !important;
+        }
+
+        .party-menu-shell > .container {
+            max-width: 1140px;
+            background: #ffffff;
+            border: 1px solid rgba(24, 44, 77, 0.12);
+            border-radius: 22px;
+            box-shadow: 0 16px 36px rgba(24, 44, 77, 0.08);
+            padding: 14px 22px 44px;
+        }
+
+        .party-menu-shell .display-5 {
+            font-family: 'Playfair Display', serif;
+            color: #172843;
+            font-size: clamp(2rem, 3.4vw, 2.9rem);
+        }
+
+        .party-menu-shell .chef-menu-items {
+            border: 1px solid rgba(24, 44, 77, 0.14);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+
+        .party-menu-shell .chef-menu-items-title {
+            background: linear-gradient(135deg, #182c4d 0%, #2a4d75 100%);
+            height: auto !important;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+        }
+
+        .party-menu-shell .chef-menu-items-title h4 {
+            color: #fff;
+            margin: 0;
+        }
+
+        .party-menu-shell .chef-menu-item {
+            padding: 8px 12px;
+        }
+
+        .party-menu-shell .menu-item {
+            border-bottom: 1px solid #e8edf5;
+            padding: 8px 0;
+        }
+
+        .party-menu-shell .menu-item:last-child {
+            border-bottom: 0;
+        }
+
+        .party-menu-shell .menu-item-count button {
+            border-radius: 999px;
+            width: 28px;
+            height: 28px;
+            border: 0;
+        }
+
+        .party-menu-shell .party-menu-tip {
+            background: #f8fbff !important;
+            border-left-color: #c79100 !important;
+            border-radius: 10px !important;
+        }
+
+        .party-menu-shell .pm-carousel-img {
+            border-radius: 14px;
+        }
+
+        .party-menu-shell .chef-details,
+        .party-menu-shell .alert.alert-light {
+            border: 1px solid rgba(24, 44, 77, 0.12);
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .party-menu-shell .btn.btn-dark {
+            background: #182c4d;
+            border-color: #182c4d;
+            color: #fff;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .party-menu-shell .btn.btn-dark:hover {
+            background: #0f1f37;
+            border-color: #0f1f37;
+        }
+
+        @media (max-width: 768px) {
+            .party-menu-shell > .container {
+                border-radius: 14px;
+                padding: 10px 12px 92px;
+            }
+        }
     </style>
 </head>
 
-<body>
+<body class="party-menu-theme">
     <!--Preloader-->
     <?php include('include-preloader.php'); ?>
     <!---->
@@ -268,13 +379,52 @@ $slotPageLink = $pgl_chef_1time_slot.'/party-menu/'.$chefLastNameUrl.'/'.$chefUn
     </div>
     <!---->
     <!-- Header -->
-    <?php include('include-header.php'); ?>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/" class="logo">
+                <span class="logo-text">Platesfull</span>
+            </a>
+            <nav id="main-nav" class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/our-chefs" class="nav-link">Our Chefs</a>
+                <a href="/our-menus" class="nav-link">Our Menus</a>
+                <a href="/customer-enquiry" class="nav-link">Book Now</a>
+                <a href="/pricing" class="nav-link">Pricing</a>
+                <a href="/faq" class="nav-link">FAQ</a>
+                <div class="nav-mobile-actions">
+                    <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                        <a href="/my-account" class="nav-link">
+                            Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                        </a>
+                        <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                    <?php else: ?>
+                        <a href="/user-login" class="nav-link">Login</a>
+                        <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                    <?php endif; ?>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                    <a href="/my-account" class="nav-link">
+                        Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                    </a>
+                    <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                <?php else: ?>
+                    <a href="/user-login" class="nav-link">Login</a>
+                    <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                <?php endif; ?>
+            </div>
+            <button type="button" class="header-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+                <span class="header-menu-icon"></span>
+            </button>
+        </div>
+    </header>
     <!---->
     <!-- Main -->
-    <main class="main">
+    <main class="main party-menu-main">
         <!-- Section Chef Details -->
-        <section class="section pt-3" style="border-top: 1px solid lightgrey;">
-            <div class="container" style="max-width: 1140px;">
+        <section class="section pt-3 party-menu-shell">
+            <div class="container">
                 
                 <div class="row my-3">
                     <div class="col-12">
@@ -708,12 +858,54 @@ $slotPageLink = $pgl_chef_1time_slot.'/party-menu/'.$chefLastNameUrl.'/'.$chefUn
     </main>
     <!---->
     <!-- Footer -->
-    <?php include('include-footer.php'); ?>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div class="site-footer-brand">
+                    <a href="/" class="logo-text-footer">Platesfull</a>
+                    <p class="site-footer-tagline">Connecting chefs &amp; home cooks to consumers.</p>
+                    <div class="site-footer-contact">
+                        <a href="mailto:info@platesfull.com">info@platesfull.com</a>
+                        <a href="sms:+15122560732">+1 (512) 256-0732</a>
+                    </div>
+                </div>
+                <div class="site-footer-links">
+                    <p class="site-footer-heading">Explore</p>
+                    <a href="/">Home</a>
+                    <a href="/our-chefs">Our Chefs</a>
+                    <a href="/our-menus">Our Menus</a>
+                    <a href="/customer-enquiry">Book Now</a>
+                </div>
+                <div class="site-footer-links">
+                    <p class="site-footer-heading">Support</p>
+                    <a href="/faq">FAQ</a>
+                    <a href="/chef-signup">Become a Chef</a>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms of Use</a>
+                    <a href="/our-story">Our Story</a>
+                    <a href="https://giftup.app/place-order/985af9ca-623e-45dd-3a05-08dd210f130d?platform=hosted" target="_blank" rel="noopener noreferrer">Gift Card</a>
+                </div>
+                <div class="site-footer-cities">
+                    <p class="site-footer-heading">We're In</p>
+                    <p class="site-footer-cities-list">Austin, Cedar Park, Dripping Springs, Elgin, Georgetown, Leander, Liberty Hill, Pflugerville, Round Rock, Dallas, Houston, San Antonio, San Diego, New York</p>
+                    <div class="site-footer-social" aria-label="Social links">
+                        <a href="https://www.facebook.com/profile.php?id=61561139441687" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                        <a href="https://www.instagram.com/the.platesfull/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                        <a href="https://www.linkedin.com/company/platesfull/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LI</a>
+                    </div>
+                </div>
+            </div>
+            <p class="site-footer-copy">
+                &copy; <?php echo date('Y'); ?> Platesfull.com. All rights reserved.
+            </p>
+        </div>
+    </footer>
     <!---->
     <!-- Script -->
     <script src="<?php echo $domainName; ?>/js/jquery-3.6.0.min.js"></script>
     <script src="<?php echo $domainName; ?>/js/bootstrap.min.js"></script>
     <script src="<?php echo $domainName; ?>/js/custom.js"></script>
+    <script src="<?php echo $domainName; ?>/js/platesfull-app.js"></script>
     <script src="<?php echo $domainName; ?>/js/slick.min.js"></script>
 
     <script>

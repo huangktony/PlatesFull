@@ -137,6 +137,10 @@ $seoImageURL        = $seoRow['seoImageURL'];
     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/custom.css?v=1.23">
     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/responsive.css">
     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/auto-suggestion.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/platesfull-app.css">
     
     <style>
         .slick-prev { left: -40px; }
@@ -207,7 +211,46 @@ $seoImageURL        = $seoRow['seoImageURL'];
     <!---->
 
     <!-- Header -->
-     <?php include('include-header.php'); ?>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/" class="logo">
+                <span class="logo-text">Platesfull</span>
+            </a>
+            <nav id="main-nav" class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/our-chefs" class="nav-link">Our Chefs</a>
+                <a href="/our-menus" class="nav-link">Our Menus</a>
+                <a href="/customer-enquiry" class="nav-link">Book Now</a>
+                <a href="/pricing" class="nav-link">Pricing</a>
+                <a href="/faq" class="nav-link">FAQ</a>
+                <div class="nav-mobile-actions">
+                    <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                        <a href="/my-account" class="nav-link">
+                            Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                        </a>
+                        <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                    <?php else: ?>
+                        <a href="/user-login" class="nav-link">Login</a>
+                        <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                    <?php endif; ?>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <?php if (isset($_SESSION['pf-customerDetails'])): ?>
+                    <a href="/my-account" class="nav-link">
+                        Welcome, <?php echo htmlspecialchars($_SESSION['pf-customerDetails']['customerFirstName']); ?>
+                    </a>
+                    <a href="/user-login/logout/clear" class="btn btn-primary btn-sm">Logout</a>
+                <?php else: ?>
+                    <a href="/user-login" class="nav-link">Login</a>
+                    <a href="/user-signup" class="btn btn-primary btn-sm">Sign Up</a>
+                <?php endif; ?>
+            </div>
+            <button type="button" class="header-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+                <span class="header-menu-icon"></span>
+            </button>
+        </div>
+    </header>
     <!---->
 
     <!-- Main -->
@@ -720,6 +763,7 @@ $seoImageURL        = $seoRow['seoImageURL'];
     <script src="<?php echo $domainName; ?>/js/bootstrap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="<?php echo $domainName; ?>/js/custom.js"></script>
+    <script src="<?php echo $domainName; ?>/js/platesfull-app.js"></script>
     <script src="<?php echo $domainName; ?>/js/slick.min.js"></script>
     <script src="<?php echo $domainName; ?>/js/ion.rangeSlider.min.js"></script>
     
