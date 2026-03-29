@@ -253,18 +253,126 @@ img { max-width: 100%; height: auto; display: block; }
 @media (min-width: 1000px) { .chef-grid { grid-template-columns: repeat(3, 1fr); } }
 .chef-card-link { text-decoration: none; color: inherit; display: block; }
 .chef-card-link:hover .chef-card-cta { color: var(--color-accent); }
-.chef-card-image-wrap { position: relative; aspect-ratio: 1; overflow: hidden; }
-.chef-card-image { width: 100%; height: 100%; object-fit: cover; }
+.chef-card-image-wrap { position: relative; aspect-ratio: 1 / 1.12; overflow: hidden; }
+.chef-card-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.chef-carousel-slide:hover .chef-card-image { transform: scale(1.04); }
 .chef-card-badge { position: absolute; bottom: var(--space-sm); left: var(--space-sm); font-size: 0.7rem; font-weight: 600; background: rgba(0,0,0,0.75); color: #fff; padding: 4px 10px; border-radius: 6px; }
-.chef-card-body { padding: var(--space-lg); }
-.chef-card-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin: 0 0 var(--space-xs); color: var(--color-text); }
+.chef-card-body { padding: 1.1rem 1.1rem 1.2rem; }
+.chef-card-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin: 0 0 var(--space-xs); color: var(--color-text); }
 .chef-card-title, .chef-card-tagline { font-size: 0.9rem; color: var(--color-text-muted); margin: 0 0 var(--space-sm); }
-.chef-card-location { font-size: 0.85rem; color: var(--color-accent); font-weight: 600; margin: 0 0 var(--space-sm); display: flex; align-items: center; gap: 4px; }
+.chef-card-location { font-size: 0.82rem; color: var(--color-accent); font-weight: 600; margin: 0 0 0.45rem; display: flex; align-items: center; gap: 4px; }
 .chef-card-cuisines { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm); }
 .chef-tag { font-size: 0.75rem; padding: var(--space-xs) var(--space-sm); background: var(--color-border); color: var(--color-text-muted); border-radius: 999px; font-weight: 500; }
-.chef-card-min { font-size: 0.9rem; margin: 0 0 var(--space-sm); color: var(--color-text-muted); }
-.chef-card-cta { font-size: 0.9rem; font-weight: 600; color: var(--color-accent); transition: color 0.2s; }
+.chef-card-min { font-size: 0.85rem; margin: 0 0 0.75rem; color: var(--color-text-muted); }
+.chef-card-cta { font-size: 0.85rem; font-weight: 600; color: var(--color-accent); transition: color 0.2s; }
 .stars { color: var(--color-accent); }
+
+/* ── Chef Carousel ─────────────────────────────────────────── */
+.chef-carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chef-carousel-track-wrap {
+  overflow: hidden;
+  flex: 1;
+  border-radius: var(--radius-lg);
+}
+.chef-carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.chef-carousel-slide {
+  flex: 0 0 calc((100% - 4.5rem) / 4);
+  min-width: 0;
+  display: block;
+}
+.chef-carousel-slide .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.chef-carousel-slide .chef-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.chef-carousel-slide .chef-card-cta {
+  margin-top: auto;
+}
+.chef-carousel-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  z-index: 2;
+}
+.chef-carousel-btn:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(196,92,62,0.25);
+}
+.chef-carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  box-shadow: none;
+}
+.chef-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1.25rem;
+}
+.chef-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-border);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s, transform 0.25s;
+}
+.chef-carousel-dot.active {
+  background: var(--color-accent);
+  transform: scale(1.25);
+}
+@media (max-width: 999px) {
+  .chef-carousel-slide {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .chef-carousel-slide {
+    flex: 0 0 100%;
+  }
+  .chef-carousel-track {
+    gap: 1rem;
+  }
+  .chef-carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
+}
 
 /* ── Value Cards ───────────────────────────────────────────── */
 .value-grid { display: grid; gap: var(--space-xl); grid-template-columns: 1fr; }
@@ -649,4 +757,3 @@ img { max-width: 100%; height: auto; display: block; }
 .oc-chef-card-link:hover .oc-chef-card-cta { text-decoration: underline; }
 
 .oc-no-results { text-align: center; color: var(--color-text-muted); padding: 3rem; }
-
