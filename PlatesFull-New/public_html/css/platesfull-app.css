@@ -131,17 +131,16 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   background: #f2efeb;
-  align-items: center;
-  min-height: 88vh;
+  min-height: 90vh;
 }
 
 /* ── Left panel ── */
 .hero-home .hero-content {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
   padding: 64px 56px;
-  background: #f2efeb;
 }
 .hero-home .hero-title {
   font-family: var(--font-display);
@@ -150,6 +149,13 @@ img { max-width: 100%; height: auto; display: block; }
   line-height: 1.15;
   color: #1a1210;
   margin: 0 0 20px;
+}
+.hero-home .hero-tagline {
+  font-size: 1rem;
+  color: #5a4d45;
+  margin: 0 0 28px;
+  max-width: 400px;
+  line-height: 1.65;
 }
 .hero-home .hero-availability {
   display: inline-flex;
@@ -161,18 +167,11 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1px solid #ddd5cb;
   font-size: 0.9rem;
   color: #1a1210;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 .hero-home .hero-availability .city-label { opacity: 0.7; }
-.hero-home .hero-availability .city-name  { font-weight: 700; color: var(--color-accent); min-width: 100px; transition: opacity 0.2s, transform 0.2s; }
+.hero-home .hero-availability .city-name { font-weight: 700; color: var(--color-accent); min-width: 80px; text-align: center; transition: opacity 0.2s, transform 0.2s; }
 .hero-home .hero-availability .city-name.fading { opacity: 0; transform: translateY(4px); }
-.hero-home .hero-tagline {
-  font-size: 1rem;
-  color: #5a4d45;
-  margin: 0 0 32px;
-  max-width: 400px;
-  line-height: 1.65;
-}
 .hero-home .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-home .hero-btn-primary {
   background: #c0604a;
@@ -199,42 +198,53 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .hero-home .hero-btn-ghost:hover { background: #d6cfc8; }
 
-/* ── Right panel — 3-col × 2-row mosaic ──
-   Each image lives inside a .collage-cell div (overflow:hidden + fixed height).
-   Grid: [sm][tall][sm]
-         [sm][tall][sm]                        */
+/* ── Right panel — 3-col × 2-row mosaic ── */
 .hero-home .hero-collage {
   display: grid;
-  grid-template-columns: 1fr 1.1fr 1fr;
-  grid-template-rows: 220px 220px;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  grid-template-rows: 1fr 1fr;
   gap: 10px;
-  padding: 40px 40px 40px 20px;
-  background: #f2efeb;
+  padding: 40px;
+  align-content: stretch;
 }
 .hero-home .collage-cell {
   overflow: hidden;
   border-radius: 16px;
   background: #ddd;
+  min-height: 0;
 }
-.hero-home .collage-cell--tall { grid-row: span 2; }
 .hero-home .collage-cell img {
   width: 100%;
-  height: 100% !important; /* beat global img{height:auto} */
+  height: 100%;
   object-fit: cover;
   display: block;
 }
+/* Explicit grid placement */
+.hero-home .collage-cell:nth-child(1) { grid-column: 1; grid-row: 1; }
+.hero-home .collage-cell:nth-child(2) { grid-column: 2; grid-row: 1 / -1; }
+.hero-home .collage-cell:nth-child(3) { grid-column: 3; grid-row: 1; }
+.hero-home .collage-cell:nth-child(4) { grid-column: 1; grid-row: 2; }
+.hero-home .collage-cell:nth-child(5) { grid-column: 3; grid-row: 2; }
 
-/* Responsive */
+/* Hero responsive */
 @media (max-width: 900px) {
   .hero-home { grid-template-columns: 1fr; min-height: auto; }
   .hero-home .hero-content { padding: 48px 32px; }
-  .hero-home .hero-collage { grid-template-rows: 160px 160px; padding: 0 24px 32px; }
+  .hero-home .hero-collage { grid-template-rows: 180px 180px; padding: 0 24px 32px; }
 }
 @media (max-width: 600px) {
   .hero-home .hero-content { padding: 36px 20px; align-items: center; text-align: center; }
   .hero-home .hero-ctas { justify-content: center; }
-  .hero-home .hero-collage { grid-template-columns: 1fr 1fr; grid-template-rows: 130px 130px; padding: 0 16px 24px; }
-  .hero-home .collage-cell--tall { grid-row: span 1; }
+  .hero-home .hero-collage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 150px 150px 150px;
+    padding: 0 16px 24px;
+  }
+  .hero-home .collage-cell:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .hero-home .collage-cell:nth-child(2) { grid-column: 2; grid-row: 1 / 3; }
+  .hero-home .collage-cell:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .hero-home .collage-cell:nth-child(4) { grid-column: 1; grid-row: 3; }
+  .hero-home .collage-cell:nth-child(5) { grid-column: 2; grid-row: 3; }
 }
 
 /* ── Chef Cards ────────────────────────────────────────────── */

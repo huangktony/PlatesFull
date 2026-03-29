@@ -177,27 +177,24 @@ include('include-header-new.php');
 
 <!-- ─── HERO ─── -->
 <section class="hero hero-home">
-    <!-- Left: Message -->
     <div class="hero-content">
         <h1 class="hero-title">Your chef. Your kitchen.<br>Your Rules.</h1>
+        <p class="hero-tagline">Chef-curated menus, grocery shopping, cooking, serving &amp; clean-up. Verified chefs in your city.</p>
         <div class="hero-availability">
             <span class="city-label">Now serving</span>
             <span class="city-name js-rotating-city">Austin</span>
         </div>
-        <p class="hero-tagline">Chef-curated menus, grocery shopping, cooking, serving &amp; clean-up. Verified chefs in your city.</p>
         <div class="hero-ctas">
             <a href="/customer-enquiry" class="btn hero-btn-primary">Get a free quote</a>
             <a href="/our-chefs" class="btn hero-btn-ghost">Browse chefs</a>
         </div>
     </div>
-    <!-- Right: Collage — 3-col × 2-row mosaic, each image in a wrapper div -->
-    <!-- Layout: [sm][tall][sm] / [sm][tall][sm] -->
     <div class="hero-collage" aria-hidden="true">
-        <div class="collage-cell"><img src="/dish-images/idish-7-3735.png"  alt=""></div>
-        <div class="collage-cell collage-cell--tall"><img src="/dish-images/idish-7-8819.png"  alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-7-3735.png" alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-7-8819.png" alt=""></div>
         <div class="collage-cell"><img src="/dish-images/idish-16-3770.jpg" alt=""></div>
-        <div class="collage-cell"><img src="/dish-images/idish-1-1844.png"  alt=""></div>
-        <div class="collage-cell"><img src="/dish-images/idish-1-3771.jpg"  alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-1-1844.png" alt=""></div>
+        <div class="collage-cell"><img src="/dish-images/idish-16-9983.jpg" alt=""></div>
     </div>
 </section>
 
