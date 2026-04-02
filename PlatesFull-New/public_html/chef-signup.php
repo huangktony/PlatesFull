@@ -170,540 +170,954 @@ if(isset($_POST['csignupsubmit'])) {
     }
 }
 
-$videoLinkArr = array();
-$l = 1;
-$linkSql = $mysqli->query("SELECT * FROM videos");
-While($linkRow = mysqli_fetch_array($linkSql)) {
-    $videoID        = $linkRow['videoID'];
-    $videoLinkArr[$l]      = $linkRow['videoLink'];
-    $l++;
-}
-?>
-<!doctype html>
-<html class="no-js" lang="en">
+if (!function_exists('pf_resolve_local_asset_url')) {
+    function pf_resolve_local_asset_url($url) {
+        $url = trim((string) $url);
+        if ($url === '') {
+            return '';
+        }
 
-<head>
-    <?php include('include-gtag.php'); ?>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Chef Signup | Platesfull</title>
-    <link rel="canonical" href="https://platesfull.com<?php echo $_SERVER['REQUEST_URI']; ?>" />
-    <meta name="description" content="Platesfull">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php if (isset($_GET['msg']) && $_GET['msg'] == 'success') {?>
-    <meta http-equiv = "refresh" content = "15; url = <?php echo $domainName; ?>" />
-    <?php } ?>
-
-    <link rel="shortcut icon" type="image/x-icon" href="<?php echo FAVICON; ?>">
-
-    <!-- CSS Plugins -->
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/custom.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/responsive.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/multi-select.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/assets/vendor/libs/bootstrap-select/bootstrap-select.css" />
-     <link rel="stylesheet" href="<?php echo $domainName; ?>/css/auto-suggestion.css">
-    <style>
-        .btn { border : var(--2px) solid var(--col-border);}
-        .btn:hover { color: var(--col-primary); background: var(--col-white); border: var(--2px) solid var(--col-primary); }
-        .dropdown-menu { --bs-dropdown-link-active-bg: var(--col-bg-primary-light) ; }
-        .bootstrap-select .dropdown-toggle::after { display: none; }
-        .filter-option-inner-inner { font-family: var(--font-heading); font-size: var(--font-normal); font-weight: var(--font-500); }
-        .bootstrap-select .dropdown-menu.inner a[aria-selected="true"] { background: var(--col-bg-primary-light) !important; }
-        .light-style .bootstrap-select .dropdown-toggle { height: var(--48px); color: var(--col-text); font-family: var(--font-heading); font-size: var(--font-normal); font-weight: var(--font-500); border: var(--2px) solid var(--col-border); }
-    </style>
-    
-<link rel="stylesheet" href="<?php echo $domainName; ?>/css/select2.min.css"/>
-    <style>
-        .select2-container--default .select2-selection--single { line-height: 48px; border: none; transition: 0.5s ease; }
-        .select2-container--default .select2-selection--single .select2-selection__arrow { display: none; }
-        .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--col-text); }
-        .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background-color: var(--col-text); color: white; }
-    </style>
-
-</head>
-
-<body>
-
-    <!--Preloader-->
-    <?php include('include-preloader.php'); ?>
-    <!---->
-
-    <!-- Scroll Top -->
-    <div class="scroll-top" data-target="html">
-        <i class="fas fa-chevron-up"></i>
-    </div>
-    <!---->
-
-    <!-- Header -->
-     <?php include('include-header.php'); ?>
-    <!---->
-
-    <!-- Main -->
-    <main class="main">
-
-        <!--Section Authentication -->
-        <section class="section section-auth">
-            <div class="container">
-                <div class="chef-register-page">
-                    <div class="adverdise-content mb-5">
-                        <div class="main-video">
-                            <video src="<?php echo $videoLinkArr[1]; ?>" controls muted autoplay></video>
-                        </div>
-                        <div class="videos">
-                            <div class="video active">
-                                <video src="<?php echo $videoLinkArr[1]; ?>" muted></video>
-                            </div>
-                            <div class="video">
-                                <video src="<?php echo $videoLinkArr[2]; ?>" muted></video>
-                            </div>
-                            <div class="video">
-                                <video src="<?php echo $videoLinkArr[3]; ?>" muted></video>
-                            </div>
-                            <div class="video">
-                                <video src="<?php echo $videoLinkArr[4]; ?>" muted></video>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-content">
-                    
-                        <?php if (isset($_GET['msg']) && $_GET['msg'] == 'existing') {?>
-                        <div class="alert alert-danger alert-container mb-3" role="alert">Email-ID already registered with us. Try again with another Email-ID !!</div>
-                        <?php } ?>
-
-                        <?php if (isset($_GET['msg']) && $_GET['msg'] == 'success') {?>
-                        <!--<div class="alert alert-success alert-container mb-3" role="alert">Thank you for signing up. Kindly await for your confirmation mail from Platesfull !!</div>-->
-                        <div class="col-lg-12">
-                            <div class="banner-text">
-                                <h2 class="mb-3">Welcome to Platesfull!!</h2>
-                                <h6 class="mb-3">Thank you for signing up with us and your request is under review.</h6>
-                                <p class="mb-2">Kindly await for your confirmation mail with a link to a registration form from Platesfull.</p>
-                                <small>You'll be re-directed to home page in <b>15 seconds</b>...</small>
-                            </div>
-                        </div>
-                        <?php } ?>
-
-                        <?php if (isset($_GET['msg']) && $_GET['msg'] == 'failed') { ?>
-                        <div class="alert alert-danger alert-container mb-3" role="alert">Something went wrong. Try Again !!</div>
-                        <?php } ?>
-
-                        <?php if( (!isset($_GET['msg'])) || (isset($_GET['msg']) && $_GET['msg'] != 'success') ) {?>
-
-                        <form class="form-chef-signup" name="form-signup" id="form-signup" action="<?php echo $pgl_chef_signup; ?>" method="POST" onsubmit="return checkPassword()">
-                            
-                            <div class="form-title">
-                                <h1>Want to join our team!</h1>
-                                <p>Please fill the below details to register</p>
-                                <p class="text-end fst-italic">* all fields are mandatory</p>
-                            </div>
-
-                            <div class="row row-cols-xl-2 align-items-center">
-                                <div class="form-input">
-                                    <label>First Name <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="input-box">
-                                        <input class="input" type="text" id="chefFirstName" name="chefFirstName" pattern="[a-zA-Z ]*" required>
-                                    </div>
-                                </div>
-                                <div class="form-input">
-                                    <label>Last Name <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="input-box">
-                                        <input class="input" type="text" id="chefLastName" name="chefLastName" pattern="[a-zA-Z ]*" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-input">
-                                <label>Gender <sup style="top: -1.25em;">*</sup></label>
-                                <div class="radio-input grid-3">
-                                    <label>
-                                        <input type="radio" name="chefGender" id="chefGenderM" value="Male" required checked>
-                                        <p>Male</p>
-                                    </label>
-                                    <label>
-                                        <input type="radio" name="chefGender" id="chefGenderF" value="Female">
-                                        <p>Female</p>
-                                    </label>
-                                    <label>
-                                        <input type="radio" name="chefGender" id="chefGenderO" value="Other">
-                                        <p>Other</p>
-                                    </label>
-                                </div> 
-                            </div>
-                            <div class="form-input">
-                                <label>Email Address <sup style="top: -1.25em;">*</sup></label>
-                                <div class="input-box">
-                                    <input class="input" type="text" name="chefEmail" id="chefEmail" required>
-                                </div>
-                                <span class="text-center text-danger text-center text-left help-block" id="chefEmailErr"></span>
-                            </div>
-                            <!-- <div class="row row-cols-xl-2 align-items-center">
-                             -->    <div class="form-input">
-                                    <label>Cell Number <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="input-group input-group-merge input-box">
-                                        <span class="input-group-text">(+1)</span>
-                                        <input type="tel" class="form-control" pattern="\d{10}" id="chefPhone" name="chefPhone" required>
-                                    </div>
-                                </div>
-                            <!-- </div> -->
-
-                            <div class="row row-cols-xl-2 align-items-center">
-
-                                <div class="form-input">
-                                    <label>City <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="input-box select">
-                                         <select type="text" class="input form-field"  id="chefCityID" name="chefCityID" style="appearance: none; -webkit-appearance: none; -moz-appearance: none;" required>
-                                            <option value=""></option>
-                                                <?php
-                                                $smDBNameCity    = 'sm_city'; $smFieldPrefix = 'city';
-                                                $fieldID     = $smFieldPrefix.'ID';
-                                                $fieldName   = $smFieldPrefix.'Name';
-                                                $fieldFlag   = $smFieldPrefix.'Flag'; 
-                                                $fieldStatus = $smFieldPrefix.'Status';
-                                                $a = 1;
-                                                $erpsmSqlEachTable = $mysqli->query("SELECT C.*, S.statecode FROM $smDBNameCity C inner join sm_state S on (C.stateID=S.stateID) WHERE $fieldFlag=1 AND $fieldStatus=1 AND cityForSignup=1  order by cityName" );
-                                                while($erpsmEachTableRow = mysqli_fetch_array($erpsmSqlEachTable)) {
-                                                    $smFieldName = $erpsmEachTableRow[$fieldName];
-                                                    $smFieldID = $erpsmEachTableRow[$fieldID];
-                                                       $statecode=$erpsmEachTableRow['statecode'];
-                                                    $displayText = $smFieldName;
-                                                            if (!empty($statecode)) {
-                                                            $displayText .= " - " . $statecode;}?>  
-                                            <option value="<?php echo $smFieldID; ?>"><?php echo $displayText; ?></option>
-                                            <?php } ?>
-                                            </select>
-                                    </div>
-                                </div>
-                                
-                                <div class="form-input">
-                                    <label>Postal Code <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="input-box select">
-                                          <input type="text" class="input form-field" id="chefPincode" name="chefPincode" placeholder="Enter Postal Code" autocomplete="off"  disabled required>
-                                        <div id="suggestionsBox" class="suggestions-box"></div>
-                                        <!-- Suggestions will be populated here -->
-                                        <input type="hidden" id="reqEventLocation" name="reqEventLocation">
-                                        <!-- <select type="text" class="input form-field" id="chefPincode" name="chefPincode" style="appearance: none; -webkit-appearance: none; -moz-appearance: none;" required>
-                                            <option value="" data-group="SHOW">---</option>
-                                            <?php $postalcodeSql = $mysqli->query("SELECT * FROM sm_postal_code WHERE postalcodeFlag=1");
-                                            while($postalcodeRow   = mysqli_fetch_array($postalcodeSql)) {
-                                                $postalcodeIDVal   = $postalcodeRow['postalcodeID'];
-                                                $postalcodeNameVal = $postalcodeRow['postalcodeName'];
-                                                $postalcodeArea = $postalcodeRow['postalcodeArea'];
-                                                $pccityID = $postalcodeRow['cityID']; ?>
-                                            <option data-group='<?php echo $pccityID; ?>' value="<?php echo $postalcodeIDVal; ?>"><?php echo $postalcodeNameVal; ?></option>
-                                          <?php } ?>
-                                        </select> -->
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row row-cols-xl-2 align-items-center" style="display: none;">
-                                <div class="form-input">
-                                <label>State <sup style="top: -1.25em;">*</sup></label> 
-                                <div class="input-box select">
-                                    <select type="text" class="input form-field" name="chefState" id="chefState">
-                                        <!-- <option value="">Select</option> -->
-                                        <?php $stateSql = $mysqli->query("SELECT * FROM sm_state WHERE stateFlag=1");
-                                            while($stateRow   = mysqli_fetch_array($stateSql)) {
-                                                $stateIDVal   = $stateRow['stateID'];
-                                                $stateNameVal = $stateRow['stateName']; ?>
-                                            <option value="<?php echo $stateIDVal; ?>" <?php if($stateIDVal == 43) { echo 'selected'; } ?>><?php echo $stateNameVal; ?></option>
-                                          <?php } ?>
-                                    </select>
-                                </div>
-                                 <span style='color:var(--col-secondary);' id="customerStateErr"></span>
-                            </div>
-                                <div class="form-input">
-                                    <label for="country">Country <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="input-box">
-                                        <select class="input form-field fs-6" aria-label="addr-country"  id="chefCountry" name="chefCountry" >
-                                            <?php $countrySql = $mysqli->query("SELECT * FROM sm_country WHERE countryFlag=1");
-                                            while($countryRow   = mysqli_fetch_array($countrySql)) {
-                                                $countryIDVal   = $countryRow['countryID'];
-                                                $countryNameVal = $countryRow['countryName']; ?>
-                                            <option value="<?php echo $countryIDVal; ?>"><?php echo $countryNameVal; ?></option>
-                                          <?php } ?>
-                                        </select>
-                                    </div>
-                                     <span style='color:var(--col-secondary);' id="customerCountryErr"></span>
-                                </div>
-                            </div>
-
-                            <div class="row row-cols-xl-2 align-items-center">
-                                <div class="form-input">
-                                    <label>Culinary Degree <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="radio-input grid-2">
-                                        <label>
-                                            <input type="radio" name="chefCulinaryDegree" id="chefCulinaryDegree" value="Yes" checked required>
-                                            <p>Yes</p>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="chefCulinaryDegree" id="chefCulinaryDegree" value="No">
-                                            <p>No</p>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="form-input">
-                                    <label>Years of Experience <sup style="top: -1.25em;">*</sup></label>
-                                    <div class="input-box">
-                                        <input class="input" type="number" name="chefExperience" id="chefExperience" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-input">
-                                <label>Interested in <sup style="top: -1.25em;">*</sup></label>
-                                <div class="radio-input grid-2">
-                                    <label>
-                                        <input type="radio" name="chefInterestedIn" id="chefInterestedIn" value="Chef" checked required>
-                                        <p data-bs-toggle="tooltip" data-bs-placement="top" title="Someone who has culinary degree/restaurant experience">Chef</p>
-                                    </label>
-                                    <label>
-                                        <input type="radio" name="chefInterestedIn" id="chefInterestedIn" value="Party Helper">
-                                        <p data-bs-toggle="tooltip" title="Someone who has home party experience">Party Helper</p>
-                                    </label>
-                                </div>
-                            </div>
-                             <div class="form-input">
-                                <label>Service Type <sup style="top: -1.25em;">*</sup></label>
-                                <select id="chefAreaExpertise" name="chefAreaExpertise[]" class="selectpicker w-100 input" data-style="btn-default" multiple data-icon-base="ti" data-tick-icon="ti-check text-primary" title=" --- " required>
-                                    <?php
-                                    $smDBName = 'sm_areas_of_expertise'; $smFieldPrefix = 'areasofexpertise';
-                                    $fieldID  = $smFieldPrefix.'ID';
-                                    $fieldName = $smFieldPrefix.'Name';
-                                    $fieldFlag = $smFieldPrefix.'Flag'; 
-                                    $a = 1; $erpsmSqlEachTable = $mysqli->query("SELECT * FROM $smDBName WHERE $fieldFlag=1 order by areasofexpertiseName");
-                                    while($erpsmEachTableRow = mysqli_fetch_array($erpsmSqlEachTable)) {
-                                        $smFieldName = $erpsmEachTableRow[$fieldName];
-                                        $smFieldID = $erpsmEachTableRow[$fieldID]; ?>  
-                                    <option value="<?php echo $smFieldID; ?>"><?php echo $smFieldName; ?></option>
-                                    <?php } ?>
-                                </select>
-                            </div> 
-
-                            <div class="form-input">
-                                <label>Service Setup <sup style="top: -1.25em;">*</sup></label>
-                                <div class="input-box select">
-                                    <select type="text" class="input form-field" id="chefType" name="chefType" style="appearance: none; -webkit-appearance: none; -moz-appearance: none;" required>
-                                        <option value="">---</option>
-                                            <?php $cheftypeSql = $mysqli->query("SELECT * FROM sm_chef_type WHERE cheftypeFlag=1");
-                                            while($cheftypeRow   = mysqli_fetch_array($cheftypeSql)) {
-                                                $cheftypeIDVal   = $cheftypeRow['cheftypeID'];
-                                                $cheftypeNameVal = $cheftypeRow['cheftypeName']; ?>
-                                            <option value="<?php echo $cheftypeIDVal; ?>"><?php echo $cheftypeNameVal; ?></option>
-                                          <?php } ?>
-                                    </select>
-                                </div>
-                            </div>
-                          
-                            <div class="form-checkbox">
-                                <input type="checkbox" required>
-                                <span>I agree to online <a href="terms.php">Terms & Condition</a>. <sup style="top: -0.6em;">*</sup></span>
-                            </div>
-                            
-                            <div class="row row-cols-xl-2">
-                                <div class="d-flex flex-column gap-2 mt-lg-0 mt-3">
-                                    <label for="recaptcha"></label>
-                                    <div class="g-recaptcha" id="g-recaptcha" data-sitekey="<?php echo SITE_KEY; ?>"></div>
-                                    <span class="text-center text-danger text-center text-left help-block" id="errMsg"></span>
-                                </div>
-                            </div>
-                            
-                            <div class="form-input">
-                                <!--<div></div>-->
-                                <button type="submit" id="csignupsubmit" name="csignupsubmit" class="btn btn-dark">Signup</button>
-                            </div>
-                        </form>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!---->
-
-    </main>
-    <!---->
-
-    <!-- Footer -->
-    <?php include('include-footer.php'); ?>
-    <!---->
-
-    <!-- Script -->
-    <script src="<?php echo $domainName; ?>/js/jquery-3.6.0.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/bootstrap.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/mulit-select.js"></script>
-    <script src="<?php echo $domainName; ?>/assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
-    <script src="<?php echo $domainName; ?>/js/custom.js"></script>
-    <script src="<?php echo $domainName; ?>/js/select2.min.js"></script>
-    <!---->
-
-        <script> 
- $(function(){
-    $('#chefCityID').on('change', function(){
-        var val = $(this).val();
-        var sub = $('#chefPincode');
-
-        $('option', sub).filter(function(){
-            if (
-                 $(this).attr('data-group') === val 
-              || $(this).attr('data-group') === 'SHOW'
-            ) {
-              if ($(this).parent('span').length) {
-                $(this).unwrap();
-              }
-            } else {
-              if (!$(this).parent('span').length) {
-                $(this).wrap( "<span>" ).parent().hide();
-              }
-            }
-        });
-
-    });
-    $('#chefCityID').trigger('change');
-});
-</script>
-
-    <script type="text/javascript">
-        function checkPassword() {
-             var regEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-             var chefEmail = document.getElementById("chefEmail").value;
-             if(!regEmail.test(chefEmail)) {
-                document.getElementById("chefEmailErr").innerHTML = "Invalid Email ID...!";
-                document.getElementById("chefEmail").focus();
-                return false;
-            } 
-            if(regEmail.test(chefEmail)) {
-                document.getElementById("chefEmailErr").innerHTML = "";
-            }
-
-            var googleResponse = document.getElementById('g-recaptcha-response').value;
-            if (!googleResponse || googleResponse == '' || empty(googleResponse)) {
-                document.getElementById('errMsg').innerHTML = 'Please Check Captcha...!';
-                return false;
-            } else if (googleResponse != '' || !empty(googleResponse)) {
-                document.getElementById('errMsg').innerHTML = '';
-               // return true;
+        $parsed = @parse_url($url);
+        if (!empty($parsed['path'])) {
+            $localPath = __DIR__ . $parsed['path'];
+            if (is_file($localPath)) {
+                return $parsed['path'];
             }
         }
-    </script>
-    
-    <script>
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-          return new bootstrap.Tooltip(tooltipTriggerEl)
-        })
-    </script>
 
+        return $url;
+    }
+}
 
-       <script>
-        window.onload = function() {
-            const chefCity1             = document.getElementById('chefCityID');
-            const reqEventLocationInput = document.getElementById('chefPincode');
-            const suggestionsBox        = document.getElementById('suggestionsBox');
-            const hiddenPincodeID       = document.getElementById('reqEventLocation');
-            
-            // Fetch all postal codes and store them for later use
-            const postalCodes = [];
-            
-            <?php 
-            // PHP to fetch all pin codes with cityID data
-            $postalcodeSql = $mysqli->query("SELECT * FROM sm_postal_code WHERE postalcodeFlag=1");
-            while($postalcodeRow = mysqli_fetch_array($postalcodeSql)) {
-                $postalcodeIDVal = $postalcodeRow['postalcodeID'];
-                $postalcodeNameVal = $postalcodeRow['postalcodeName'];
-                $pccityID = $postalcodeRow['cityID'];
-                echo "postalCodes.push({ id: '$postalcodeIDVal', name: '$postalcodeNameVal', cityID: '$pccityID' });";
-            }
-            ?>
-        
-            // Function to handle filtering and displaying auto-suggestions
-            function filterSuggestions() {
-                const searchTerm = reqEventLocationInput.value.toLowerCase();
-                const selectedCity = chefCity1.value;
-        
-                // Clear current suggestions
-                suggestionsBox.innerHTML = '';
-                suggestionsBox.style.display = 'none';
-        
-                if (searchTerm === '') return;
-        
-                // Filter postal codes based on search term and selected city
-                const filteredPostalCodes = postalCodes.filter(postalCode => 
-                    postalCode.name.toLowerCase().includes(searchTerm) && 
-                    (selectedCity === '' || postalCode.cityID === selectedCity)
-                );
-        
-                // Show the suggestions box 
-                suggestionsBox.style.display = 'block';
+if (!function_exists('pf_decode_stored_entities')) {
+    function pf_decode_stored_entities($value) {
+        return html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+}
 
-                 if (filteredPostalCodes.length === 0) {
-                    const noResult = document.createElement('div');
-                    noResult.classList.add('suggestion-item', 'no-result');
-                    noResult.textContent = 'No location found';
-                    suggestionsBox.appendChild(noResult);
-                    // Clear hidden and dataset value
-                    hiddenPincodeID.value = '';
-                    reqEventLocationInput.value = '';
-                    reqEventLocationInput.dataset.value = '';
-                    return;
-                }
-        
-                // Populate the suggestions box
-                filteredPostalCodes.forEach(postalCode => {
-                    const option = document.createElement('div');
-                    option.classList.add('suggestion-item');
-                    option.textContent = postalCode.name;
-                    option.dataset.value = postalCode.id;
-                    option.dataset.cityid = postalCode.cityID;
-        
-                    // When clicked, populate the input field and hide the suggestions box
-                    option.addEventListener('click', function() {
-                        reqEventLocationInput.value = postalCode.name;
-                        reqEventLocationInput.dataset.value = postalCode.id;
-                        hiddenPincodeID.value = postalCode.id; // Set the hidden field with Postal Code ID
-                        suggestionsBox.innerHTML = '';
-                        suggestionsBox.style.display = 'none';
-                    });
-        
-                    suggestionsBox.appendChild(option);
-                });
-            }
-        
-            // Trigger the filter function on input
-            reqEventLocationInput.addEventListener('input', filterSuggestions);
-        
-            // Clear suggestions when clicking outside the suggestions box
-            document.addEventListener('click', function(event) {
-                if (!suggestionsBox.contains(event.target) && event.target !== reqEventLocationInput) {
-                    suggestionsBox.innerHTML = '';
-                    suggestionsBox.style.display = 'none';
-                }
-            });
-        
-            // Enable or disable Postal Code input based on city selection
-            chefCity1.addEventListener('change', function() {
-                if (chefCity1.value) {
-                    reqEventLocationInput.disabled = false; // Enable Postal Code input
-                    reqEventLocationInput.value = ''; // Reset Postal Code value
-                    suggestionsBox.innerHTML = '';
-                    suggestionsBox.style.display = 'none';
-                    hiddenPincodeID.value = ''; // Clear the hidden Postal Code ID field
-                } else {
-                    reqEventLocationInput.disabled = true; // Disable Postal Code input
-                    reqEventLocationInput.value = ''; // Reset Postal Code value
-                    suggestionsBox.innerHTML = '';
-                    suggestionsBox.style.display = 'none';
-                    hiddenPincodeID.value = ''; // Clear the hidden Postal Code ID field
-                }
-            });
-        
-            // Trigger the city change event on page load to initialize state
-            chefCity1.dispatchEvent(new Event('change'));
-        };
-    </script>
+$defaultMediaThumb = '/assets/img/others/chef1.png';
+$promoVideoPoster = is_file(__DIR__ . '/assets/videos/sample-poster.jpg')
+    ? '/assets/videos/sample-poster.jpg'
+    : $defaultMediaThumb;
 
+$primaryVideoSource = '';
+$linkSql = $mysqli->query("SELECT videoLink FROM videos WHERE videoID=1 LIMIT 1");
+if ($linkSql && ($linkRow = mysqli_fetch_array($linkSql))) {
+    $primaryVideoSource = pf_resolve_local_asset_url($linkRow['videoLink']);
+}
 
-    <script src='https://www.google.com/recaptcha/api.js'></script>
-    <script src="<?php echo $domainName; ?>/js/gcaptcha.js"></script>
+$cityOptions = array();
+$citySql = $mysqli->query("SELECT C.cityID, C.cityName, C.stateID, S.statecode FROM sm_city C INNER JOIN sm_state S ON C.stateID = S.stateID WHERE C.cityFlag=1 AND C.cityStatus=1 AND C.cityForSignup=1 ORDER BY C.cityName");
+while ($cityRow = mysqli_fetch_array($citySql)) {
+    $displayText = $cityRow['cityName'];
+    if (!empty($cityRow['statecode'])) {
+        $displayText .= ' - ' . $cityRow['statecode'];
+    }
 
+    $cityOptions[] = array(
+        'id' => (string) $cityRow['cityID'],
+        'name' => $cityRow['cityName'],
+        'stateID' => (string) $cityRow['stateID'],
+        'displayText' => $displayText,
+    );
+}
 
-</body>
-</html>
+$stateOptions = array();
+$defaultStateID = '43';
+$hasDefaultState = false;
+$stateSql = $mysqli->query("SELECT * FROM sm_state WHERE stateFlag=1 ORDER BY stateName");
+while ($stateRow = mysqli_fetch_array($stateSql)) {
+    $stateIDVal = (string) $stateRow['stateID'];
+    if ($stateIDVal === $defaultStateID) {
+        $hasDefaultState = true;
+    }
+
+    $stateOptions[] = array(
+        'id' => $stateIDVal,
+        'name' => $stateRow['stateName'],
+    );
+}
+if (!$hasDefaultState && !empty($stateOptions)) {
+    $defaultStateID = $stateOptions[0]['id'];
+}
+
+$countryOptions = array();
+$defaultCountryID = '';
+$countrySql = $mysqli->query("SELECT * FROM sm_country WHERE countryFlag=1 ORDER BY countryName");
+while ($countryRow = mysqli_fetch_array($countrySql)) {
+    $countryIDVal = (string) $countryRow['countryID'];
+    $countryNameVal = $countryRow['countryName'];
+
+    if ($defaultCountryID === '' && preg_match('/united states|usa/i', $countryNameVal)) {
+        $defaultCountryID = $countryIDVal;
+    }
+
+    $countryOptions[] = array(
+        'id' => $countryIDVal,
+        'name' => $countryNameVal,
+    );
+}
+if ($defaultCountryID === '' && !empty($countryOptions)) {
+    $defaultCountryID = $countryOptions[0]['id'];
+}
+
+$expertiseOptions = array();
+$expertiseSql = $mysqli->query("SELECT * FROM sm_areas_of_expertise WHERE areasofexpertiseFlag=1 ORDER BY areasofexpertiseName");
+while ($expertiseRow = mysqli_fetch_array($expertiseSql)) {
+    $expertiseOptions[] = array(
+        'id' => (string) $expertiseRow['areasofexpertiseID'],
+        'name' => pf_decode_stored_entities($expertiseRow['areasofexpertiseName']),
+    );
+}
+
+$chefTypeOptions = array();
+$chefTypeSql = $mysqli->query("SELECT * FROM sm_chef_type WHERE cheftypeFlag=1 ORDER BY cheftypeName");
+while ($chefTypeRow = mysqli_fetch_array($chefTypeSql)) {
+    $chefTypeOptions[] = array(
+        'id' => (string) $chefTypeRow['cheftypeID'],
+        'name' => $chefTypeRow['cheftypeName'],
+    );
+}
+
+$postalOptions = array();
+$postalcodeSql = $mysqli->query("SELECT postalcodeID, postalcodeName, cityID FROM sm_postal_code WHERE postalcodeFlag=1 ORDER BY postalcodeName");
+while ($postalcodeRow = mysqli_fetch_array($postalcodeSql)) {
+    $postalOptions[] = array(
+        'id' => (string) $postalcodeRow['postalcodeID'],
+        'name' => $postalcodeRow['postalcodeName'],
+        'cityID' => (string) $postalcodeRow['cityID'],
+    );
+}
+
+$pageTitle = 'Become a Chef | Platesfull';
+$pageDescription = 'Apply to join the Platesfull chef network and start receiving Platesfull opportunities in your city.';
+$statusMessage = isset($_GET['msg']) ? $_GET['msg'] : '';
+
+ob_start();
+include('include-gtag.php');
+?>
+<link rel="canonical" href="https://platesfull.com<?php echo htmlspecialchars($_SERVER['REQUEST_URI'] ?? '/', ENT_QUOTES); ?>">
+<?php if ($statusMessage === 'success') { ?>
+<meta http-equiv="refresh" content="15; url=<?php echo htmlspecialchars($domainName, ENT_QUOTES); ?>">
+<?php } ?>
+<style>
+  .chef-signup-layout {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .chef-signup-layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+  }
+  .chef-signup-media,
+  .chef-signup-form-card {
+    padding: clamp(1.25rem, 2vw, 2rem);
+  }
+  @media (min-width: 980px) {
+    .chef-signup-media {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+  .chef-signup-kicker {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(196, 92, 62, 0.12);
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .chef-signup-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    line-height: 1.15;
+    margin: 1rem 0 0.75rem;
+  }
+  .chef-signup-copy {
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem;
+    max-width: 42rem;
+  }
+  .chef-signup-points {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  .chef-signup-point {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    color: var(--color-text-muted);
+  }
+  .chef-signup-point strong {
+    color: var(--color-text);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .chef-signup-point-badge {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(196, 92, 62, 0.12);
+    color: var(--color-accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .chef-video-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #14110f;
+    aspect-ratio: 16 / 10;
+    margin-top: 1.5rem;
+    position: relative;
+  }
+  .chef-video-frame video,
+  .chef-video-frame iframe,
+  .chef-video-thumb img,
+  .chef-video-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .chef-video-frame iframe {
+    border: 0;
+    background: #14110f;
+  }
+  .chef-media-hidden {
+    display: none !important;
+  }
+  .chef-video-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .chef-video-grid {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    margin-top: 1rem;
+  }
+  .chef-video-thumb {
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 0;
+    overflow: hidden;
+    background: var(--color-surface);
+    aspect-ratio: 16 / 10;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .chef-video-thumb:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-accent);
+  }
+  .chef-video-thumb.active {
+    border-color: var(--color-accent);
+    box-shadow: 0 10px 24px rgba(196, 92, 62, 0.16);
+  }
+  .chef-video-thumb-label {
+    position: absolute;
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    z-index: 1;
+    padding: 0.3rem 0.45rem;
+    border-radius: 8px;
+    background: rgba(20, 17, 15, 0.78);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .chef-video-note {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    margin: 0.85rem 0 0;
+  }
+  .chef-form-header {
+    margin-bottom: 1.5rem;
+  }
+  .chef-form-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    margin: 0 0 0.5rem;
+  }
+  .chef-form-subtitle,
+  .form-help {
+    color: var(--color-text-muted);
+  }
+  .chef-form-required {
+    font-size: 0.86rem;
+    color: var(--color-text-muted);
+    margin-top: 0.35rem;
+  }
+  .chef-alert {
+    margin-bottom: 1rem;
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+  }
+  .chef-alert-error {
+    background: rgba(194, 34, 34, 0.08);
+    border-color: rgba(194, 34, 34, 0.2);
+    color: #a12a2a;
+  }
+  .chef-success {
+    padding: 0.5rem 0;
+  }
+  .chef-success h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    margin: 0 0 0.75rem;
+  }
+  .chef-success p {
+    color: var(--color-text-muted);
+    margin: 0 0 0.85rem;
+  }
+  .chef-success small {
+    display: block;
+    color: var(--color-text-muted);
+    margin-top: 1rem;
+  }
+  .form-grid-2 {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 680px) {
+    .form-grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .choice-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choice-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .choice-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .choice-card:has(input:checked) {
+    border-color: var(--color-accent);
+    background: rgba(196, 92, 62, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(196, 92, 62, 0.08);
+  }
+  .choice-card input {
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+  .choice-card strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-text);
+  }
+  .choice-card small {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--color-text-muted);
+  }
+  .form-phone-wrap {
+    display: flex;
+    gap: var(--space-sm);
+  }
+  .form-phone-prefix {
+    width: 4.5rem;
+    flex-shrink: 0;
+  }
+  .postal-field {
+    position: relative;
+  }
+  .postal-field .form-input[disabled] {
+    cursor: not-allowed;
+    opacity: 0.75;
+  }
+  .suggestions-box {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    right: 0;
+    display: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 30;
+  }
+  .suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    color: var(--color-text);
+    transition: background 0.15s, color 0.15s;
+  }
+  .suggestion-item:hover,
+  .suggestion-item.is-active {
+    background: rgba(196, 92, 62, 0.08);
+    color: var(--color-accent);
+  }
+  .suggestion-item.no-result {
+    cursor: default;
+    color: var(--color-text-muted);
+  }
+  .field-err {
+    display: block;
+    min-height: 1.15rem;
+    color: #b23b30;
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+  }
+  .service-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .service-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .service-chip:has(input:checked) {
+    border-color: var(--color-accent);
+    background: rgba(196, 92, 62, 0.08);
+    color: var(--color-accent);
+  }
+  .service-chip input {
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+  .form-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .form-checkbox-row input {
+    margin-top: 0.25rem;
+    accent-color: var(--color-accent);
+  }
+  .recaptcha-wrap {
+    margin-top: 1.25rem;
+  }
+  .submit-row {
+    margin-top: 1.5rem;
+  }
+  .btn-block-mobile {
+    width: 100%;
+  }
+  @media (min-width: 640px) {
+    .btn-block-mobile {
+      width: auto;
+      min-width: 180px;
+    }
+  }
+  .visually-hidden-panel {
+    display: none;
+  }
+</style>
+<?php
+$extraHead = ob_get_clean();
+
+ob_start();
+?>
+<script>
+window.chefSignupConfig = <?php echo json_encode(array(
+    'postalCodes' => $postalOptions,
+    'defaultStateId' => $defaultStateID,
+    'defaultCountryId' => $defaultCountryID,
+), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
+</script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+(function() {
+  var config = window.chefSignupConfig || {};
+  var mainVideo = document.getElementById('chef-signup-main-video');
+  var form = document.getElementById('chef-signup-form');
+  var citySelect = document.getElementById('chefCityID');
+  var stateSelect = document.getElementById('chefState');
+  var countrySelect = document.getElementById('chefCountry');
+  var postalInput = document.getElementById('chefPincode');
+  var postalHidden = document.getElementById('reqEventLocation');
+  var suggestionsBox = document.getElementById('suggestionsBox');
+  var phoneInput = document.getElementById('chefPhone');
+
+  function setError(id, message) {
+    var node = document.getElementById(id);
+    if (node) {
+      node.textContent = message || '';
+    }
+  }
+
+  function clearErrors() {
+    ['chefEmailErr', 'chefPhoneErr', 'postalErr', 'expertiseErr', 'errMsg'].forEach(function(id) {
+      setError(id, '');
+    });
+  }
+
+  function hideSuggestions() {
+    if (!suggestionsBox) return;
+    suggestionsBox.innerHTML = '';
+    suggestionsBox.style.display = 'none';
+  }
+
+  function resetPostal() {
+    if (!postalInput || !postalHidden) return;
+    postalInput.value = '';
+    postalHidden.value = '';
+    hideSuggestions();
+  }
+
+  function syncStateWithCity() {
+    if (!citySelect || !stateSelect) return;
+    var selected = citySelect.options[citySelect.selectedIndex];
+    var stateId = selected ? selected.getAttribute('data-state-id') : '';
+    if (stateId) {
+      stateSelect.value = stateId;
+    } else if (config.defaultStateId) {
+      stateSelect.value = config.defaultStateId;
+    }
+  }
+
+  function togglePostalField() {
+    if (!citySelect || !postalInput) return;
+    var hasCity = citySelect.value !== '';
+    postalInput.disabled = !hasCity;
+    postalInput.placeholder = hasCity ? 'Start typing a postal code' : 'Select a city first';
+    resetPostal();
+  }
+
+  function renderSuggestions() {
+    if (!citySelect || !postalInput || !suggestionsBox) return;
+
+    var searchTerm = postalInput.value.trim().toLowerCase();
+    var selectedCity = citySelect.value;
+
+    hideSuggestions();
+    if (!searchTerm || !selectedCity) {
+      return;
+    }
+
+    var matches = (config.postalCodes || []).filter(function(postal) {
+      return postal.cityID === selectedCity && postal.name.toLowerCase().indexOf(searchTerm) !== -1;
+    }).slice(0, 8);
+
+    suggestionsBox.style.display = 'block';
+
+    if (!matches.length) {
+      var noResult = document.createElement('div');
+      noResult.className = 'suggestion-item no-result';
+      noResult.textContent = 'No postal code found';
+      suggestionsBox.appendChild(noResult);
+      postalHidden.value = '';
+      return;
+    }
+
+    matches.forEach(function(postal) {
+      var option = document.createElement('div');
+      option.className = 'suggestion-item';
+      option.textContent = postal.name;
+      option.addEventListener('click', function() {
+        postalInput.value = postal.name;
+        postalHidden.value = postal.id;
+        hideSuggestions();
+        setError('postalErr', '');
+      });
+      suggestionsBox.appendChild(option);
+    });
+  }
+
+  function validateForm() {
+    clearErrors();
+    if (!form) return true;
+
+    var valid = true;
+    var emailInput = document.getElementById('chefEmail');
+    var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    var phoneDigits = phoneInput ? phoneInput.value.replace(/\D+/g, '') : '';
+    var expertiseChecked = document.querySelectorAll('input[name="chefAreaExpertise[]"]:checked');
+    var captchaValue = document.getElementById('g-recaptcha-response');
+
+    if (emailInput && !emailPattern.test(emailInput.value.trim())) {
+      setError('chefEmailErr', 'Enter a valid email address.');
+      emailInput.focus();
+      valid = false;
+    }
+
+    if (phoneInput && phoneDigits.length !== 10) {
+      setError('chefPhoneErr', 'Enter a 10-digit phone number.');
+      if (valid) {
+        phoneInput.focus();
+      }
+      valid = false;
+    }
+
+    if (citySelect && citySelect.value && postalHidden && !postalHidden.value) {
+      setError('postalErr', 'Select a postal code from the suggestions.');
+      if (valid) {
+        postalInput.focus();
+      }
+      valid = false;
+    }
+
+    if (!expertiseChecked.length) {
+      setError('expertiseErr', 'Choose at least one service type.');
+      valid = false;
+    }
+
+    if (!captchaValue || !captchaValue.value) {
+      setError('errMsg', 'Please complete the captcha.');
+      valid = false;
+    }
+
+    if (valid) {
+      syncStateWithCity();
+    }
+
+    return valid;
+  }
+
+  window.checkPassword = validateForm;
+
+  if (citySelect) {
+    citySelect.addEventListener('change', function() {
+      syncStateWithCity();
+      togglePostalField();
+      setError('postalErr', '');
+    });
+  }
+
+  if (postalInput) {
+    postalInput.addEventListener('input', function() {
+      if (postalHidden) {
+        postalHidden.value = '';
+      }
+      renderSuggestions();
+    });
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function() {
+      phoneInput.value = phoneInput.value.replace(/\D+/g, '').slice(0, 10);
+      setError('chefPhoneErr', '');
+    });
+  }
+
+  document.addEventListener('click', function(event) {
+    if (!suggestionsBox || !postalInput) return;
+    if (!suggestionsBox.contains(event.target) && event.target !== postalInput) {
+      hideSuggestions();
+    }
+  });
+
+  if (countrySelect && config.defaultCountryId && !countrySelect.value) {
+    countrySelect.value = config.defaultCountryId;
+  }
+
+  syncStateWithCity();
+  togglePostalField();
+})();
+</script>
+<?php
+$extraScripts = ob_get_clean();
+
+include('include-header-new.php');
+?>
+
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Become a Chef</h1>
+    <p class="page-subtitle">Join the Platesfull network and get matched with families looking for trusted chefs and party helpers.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="chef-signup-layout">
+      <aside class="card chef-signup-media">
+        <span class="chef-signup-kicker">Chef Community</span>
+        <h2 class="chef-signup-heading">Cook for real people, on your schedule, with Platesfull behind you.</h2>
+        <p class="chef-signup-copy">We help chefs and party helpers connect with local bookings, clearer expectations, and a polished client experience from the very first match.</p>
+
+        <div class="chef-signup-points">
+          <div class="chef-signup-point">
+            <span class="chef-signup-point-badge">1</span>
+            <div>
+              <strong>Tell us how you work</strong>
+              Share your city, experience, and service strengths so we can route the right opportunities your way.
+            </div>
+          </div>
+          <div class="chef-signup-point">
+            <span class="chef-signup-point-badge">2</span>
+            <div>
+              <strong>Our team reviews every signup</strong>
+              We manually review each application before sending the next registration step.
+            </div>
+          </div>
+          <div class="chef-signup-point">
+            <span class="chef-signup-point-badge">3</span>
+            <div>
+              <strong>Move into active opportunities</strong>
+              Once approved, you can continue onboarding and start receiving Platesfull requests.
+            </div>
+          </div>
+        </div>
+
+        <div class="chef-video-frame">
+          <?php if ($primaryVideoSource !== '') { ?>
+          <video
+            id="chef-signup-main-video"
+            src="<?php echo htmlspecialchars($primaryVideoSource, ENT_QUOTES); ?>"
+            poster="<?php echo htmlspecialchars($promoVideoPoster, ENT_QUOTES); ?>"
+            controls
+            muted
+            autoplay
+            playsinline
+            preload="metadata"></video>
+          <?php } else { ?>
+          <div class="chef-video-placeholder">
+            <div>
+              <strong>Chef stories coming soon</strong>
+              <p>We are refreshing this page with new signup videos.</p>
+            </div>
+          </div>
+          <?php } ?>
+        </div>
+
+        <p class="chef-video-note">Questions before you apply? Email <a href="mailto:info@platesfull.com">info@platesfull.com</a> and our team will help you out.</p>
+      </aside>
+
+      <div class="card chef-signup-form-card">
+        <?php if ($statusMessage === 'existing') { ?>
+        <div class="chef-alert chef-alert-error">That email address is already registered with us. Try again with a different email.</div>
+        <?php } ?>
+
+        <?php if ($statusMessage === 'failed') { ?>
+        <div class="chef-alert chef-alert-error">Something went wrong while submitting your application. Please try again.</div>
+        <?php } ?>
+
+        <?php if ($statusMessage === 'success') { ?>
+        <div class="chef-success">
+          <span class="chef-signup-kicker">Application Received</span>
+          <h2>Welcome to Platesfull.</h2>
+          <p>Thank you for signing up. Your request is under review and our team will follow up with the next registration step by email.</p>
+          <p>You will be redirected to the homepage in about <strong>15 seconds</strong>.</p>
+          <a class="btn btn-primary" href="/">Back to Home</a>
+          <small>Keep an eye on your inbox for a confirmation email from Platesfull.</small>
+        </div>
+        <?php } else { ?>
+        <div class="chef-form-header">
+          <h2 class="chef-form-title">Apply to join our team</h2>
+          <p class="chef-form-subtitle">Fill out the details below and we will review your profile for onboarding.</p>
+          <div class="chef-form-required">All fields are required unless noted otherwise.</div>
+        </div>
+
+        <form name="form-signup" id="chef-signup-form" action="<?php echo htmlspecialchars($pgl_chef_signup, ENT_QUOTES); ?>" method="POST" onsubmit="return checkPassword()">
+          <div class="form-row">
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label" for="chefFirstName">First Name</label>
+                <input class="form-input" type="text" id="chefFirstName" name="chefFirstName" pattern="[A-Za-z ]*" required>
+              </div>
+              <div>
+                <label class="form-label" for="chefLastName">Last Name</label>
+                <input class="form-input" type="text" id="chefLastName" name="chefLastName" pattern="[A-Za-z ]*" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">Gender</label>
+            <div class="choice-grid choice-grid-3">
+              <label class="choice-card">
+                <input type="radio" name="chefGender" value="Male" required checked>
+                <span>Male</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="chefGender" value="Female">
+                <span>Female</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="chefGender" value="Other">
+                <span>Other</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="chefEmail">Email Address</label>
+            <input class="form-input" type="email" id="chefEmail" name="chefEmail" required>
+            <span class="field-err" id="chefEmailErr"></span>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="chefPhone">Cell Number</label>
+            <div class="form-phone-wrap">
+              <input class="form-input form-phone-prefix" type="text" value="+1" aria-label="Country code" readonly>
+              <input class="form-input" type="tel" id="chefPhone" name="chefPhone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
+            </div>
+            <span class="field-err" id="chefPhoneErr"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label" for="chefCityID">City</label>
+                <select class="form-select" id="chefCityID" name="chefCityID" required>
+                  <option value="">Select a city</option>
+                  <?php foreach ($cityOptions as $cityOption) { ?>
+                  <option value="<?php echo htmlspecialchars($cityOption['id'], ENT_QUOTES); ?>" data-state-id="<?php echo htmlspecialchars($cityOption['stateID'], ENT_QUOTES); ?>">
+                    <?php echo htmlspecialchars($cityOption['displayText'], ENT_QUOTES); ?>
+                  </option>
+                  <?php } ?>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="chefPincode">Postal Code</label>
+                <div class="postal-field">
+                  <input class="form-input" type="text" id="chefPincode" name="chefPincode" placeholder="Select a city first" autocomplete="off" disabled required>
+                  <div id="suggestionsBox" class="suggestions-box"></div>
+                  <input type="hidden" id="reqEventLocation" name="reqEventLocation">
+                </div>
+                <div class="form-help">Choose a city first, then select a postal code from the list.</div>
+                <span class="field-err" id="postalErr"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="visually-hidden-panel">
+            <select id="chefState" name="chefState">
+              <?php foreach ($stateOptions as $stateOption) { ?>
+              <option value="<?php echo htmlspecialchars($stateOption['id'], ENT_QUOTES); ?>"<?php echo $stateOption['id'] === $defaultStateID ? ' selected' : ''; ?>>
+                <?php echo htmlspecialchars($stateOption['name'], ENT_QUOTES); ?>
+              </option>
+              <?php } ?>
+            </select>
+            <select id="chefCountry" name="chefCountry">
+              <?php foreach ($countryOptions as $countryOption) { ?>
+              <option value="<?php echo htmlspecialchars($countryOption['id'], ENT_QUOTES); ?>"<?php echo $countryOption['id'] === $defaultCountryID ? ' selected' : ''; ?>>
+                <?php echo htmlspecialchars($countryOption['name'], ENT_QUOTES); ?>
+              </option>
+              <?php } ?>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label">Culinary Degree</label>
+                <div class="choice-grid">
+                  <label class="choice-card">
+                    <input type="radio" name="chefCulinaryDegree" value="Yes" required checked>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="chefCulinaryDegree" value="No">
+                    <span>No</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="form-label" for="chefExperience">Years of Experience</label>
+                <input class="form-input" type="number" id="chefExperience" name="chefExperience" min="0" step="1" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">Interested In</label>
+            <div class="choice-grid">
+              <label class="choice-card">
+                <input type="radio" name="chefInterestedIn" value="Chef" required checked>
+                <span>
+                  <strong>Chef</strong>
+                  <small>Culinary degree or restaurant experience</small>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="chefInterestedIn" value="Party Helper">
+                <span>
+                  <strong>Party Helper</strong>
+                  <small>Home event and party support experience</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">Service Type</label>
+            <div class="service-chip-grid">
+              <?php foreach ($expertiseOptions as $expertiseOption) { ?>
+              <label class="service-chip" for="chefAreaExpertise-<?php echo htmlspecialchars($expertiseOption['id'], ENT_QUOTES); ?>">
+                <input type="checkbox" id="chefAreaExpertise-<?php echo htmlspecialchars($expertiseOption['id'], ENT_QUOTES); ?>" name="chefAreaExpertise[]" value="<?php echo htmlspecialchars($expertiseOption['id'], ENT_QUOTES); ?>">
+                <span><?php echo htmlspecialchars($expertiseOption['name'], ENT_QUOTES); ?></span>
+              </label>
+              <?php } ?>
+            </div>
+            <span class="field-err" id="expertiseErr"></span>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="chefType">Service Setup</label>
+            <select class="form-select" id="chefType" name="chefType" required>
+              <option value="">Select a service setup</option>
+              <?php foreach ($chefTypeOptions as $chefTypeOption) { ?>
+              <option value="<?php echo htmlspecialchars($chefTypeOption['id'], ENT_QUOTES); ?>">
+                <?php echo htmlspecialchars($chefTypeOption['name'], ENT_QUOTES); ?>
+              </option>
+              <?php } ?>
+            </select>
+          </div>
+
+          <div class="form-checkbox-row">
+            <input type="checkbox" id="chefTermsAgree" required>
+            <label for="chefTermsAgree">I agree to the online <a href="/terms">Terms &amp; Conditions</a>.</label>
+          </div>
+
+          <div class="recaptcha-wrap">
+            <div class="g-recaptcha" id="g-recaptcha" data-sitekey="<?php echo SITE_KEY; ?>"></div>
+            <span class="field-err" id="errMsg"></span>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" id="csignupsubmit" name="csignupsubmit" class="btn btn-primary btn-block-mobile">Submit Application</button>
+          </div>
+        </form>
+        <?php } ?>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php include('include-footer-new.php'); ?>

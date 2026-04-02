@@ -1,82 +1,91 @@
 <?php
 include('include-config.php');
+
+$pageTitle = 'Our Story | Platesfull';
+$pageDescription = 'Learn how Platesfull started and the mission behind connecting chefs and home cooks with families.';
+
+ob_start();
+include('include-gtag.php');
+$gtagOutput = ob_get_clean();
+
+$extraHead = $gtagOutput . <<<HTML
+<style>
+  .story-wrap { padding-bottom: var(--space-3xl); }
+  .story-card {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .story-media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 320px;
+    background: var(--color-border);
+  }
+  .story-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .story-copy h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin: 0 0 0.75rem;
+  }
+  .story-copy p {
+    color: var(--color-text-muted);
+    line-height: 1.75;
+    margin: 0 0 1rem;
+  }
+  .story-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(196, 92, 62, 0.08);
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 900px) {
+    .story-card { grid-template-columns: 1fr; }
+    .story-media { min-height: 260px; }
+  }
+</style>
+HTML;
+
+include('include-header-new.php');
 ?>
-<!doctype html>
-<html class="no-js" lang="en">
 
-<head>
-    <?php include('include-gtag.php'); ?>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Our Story | Platesfull</title>
-    <meta name="description" content="Platesfull">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="shortcut icon" type="image/x-icon" href="<?php echo FAVICON; ?>">
-
-    <!-- CSS Plugins -->
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/custom.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/responsive.css">
-</head>
-
-<body>
-
-    <!--Preloader-->
-    <?php include('include-preloader.php'); ?>
-    <!---->
-
-    <!-- Scroll Top -->
-    <div class="scroll-top" data-target="html">
-        <i class="fas fa-chevron-up"></i>
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Our Story</h1>
+        <p class="page-subtitle">Why Platesfull exists, and how we’re making chef-led dining more accessible at home.</p>
     </div>
-    <!---->
+</section>
 
-    <!-- Header -->
-     <?php include('include-header.php'); ?>
-    <!---->
-
-    <!-- Main -->
-    <main class="main">
-
-        <!--Section About -->
-        <section class="section section-about">
-            <div class="container">
-                <div class="row align-items-end gx-5">
-                    <div class="col-xl-6">
-                        <div class="about-content-img">
-                            <img src="<?php echo $domainName; ?>/assets/img/others/chef1.png">
-                        </div>
-                    </div>
-                    <div class="col-xl-6">
-                        <div class="about-content-text">
-                            <h1>Our Story</h1>
-                            <h4>Welcome to Platesfull!</h4>
-                            <p>A cutting-edge online platform headquartered in Austin-Texas, that links passionate chefs and skilled home cooks (referred to as Cook Genies) with individuals and families seeking daily, healthy, and affordable home-cooked meals prepared in their own kitchens. Founded by Sheela Sharon, a prominent personality in Austin's real estate sector, Platesfull aims to streamline access to chefs while empowering culinary professionals in Austin.</p>
-                            <p>Platesfull began its journey in 2019 when Sheela Sharon and her husband identified a gap in Austin's culinary landscape while searching for high-quality chef services. Platesfull was paused due to COVID-19 and Sheela's intensive focus on expanding her real estate venture. However, her steadfast determination and passion for cooking drove her to revive the Platesfull initiative in 2023.</p>
-                            <p>Platesfull strives to be the one-stop platform for consumers to have easy access to Chefs and Cook Genies. Leveraging Sheela's marketing background and MBA, alongside her experience in culinary entrepreneurship with ventures like Sweet Zions Bakehouse, Platesfull is positioned to exceed expectations by offering a personalized & affordable Chef platform.</p>
-                            <p>More than a business endeavor, Platesfull embodies Sheela Sharon's commitment to bridging the gap between talented culinary artisans and discerning consumers. It fosters a community where a passion for food and exceptional service converge to create memorable dining experiences, reflecting Sheela's vision for a more accessible, affordable and enriching culinary landscape.</p>
-                            <br><br>
-                        </div>
-                    </div>
-                </div>
+<section class="section story-wrap">
+    <div class="container">
+        <article class="card story-card">
+            <div class="story-media">
+                <img src="<?php echo $domainName; ?>/assets/img/others/chef1.png" alt="Platesfull chef preparing food">
             </div>
-        </section>
-        <!---->
+            <div class="story-copy">
+                <div class="story-tag">Founded in Austin, Texas</div>
+                <h2>Welcome to Platesfull</h2>
+                <p>Platesfull is a modern platform that connects passionate chefs and skilled home cooks with individuals and families seeking healthy, affordable, and memorable meals prepared in their own kitchens.</p>
+                <p>Founded by Sheela Sharon, a well-known Austin real estate entrepreneur, Platesfull began in 2019 after she and her husband saw how difficult it was to find high-quality chef services that felt both personal and accessible.</p>
+                <p>The company paused during COVID-19 while Sheela focused on growing her real estate business, but the original idea stayed alive. In 2023, Platesfull was revived with a clearer mission: make it easier for people to access talented culinary professionals while creating meaningful opportunities for chefs and home cooks.</p>
+                <p>With a background in marketing, an MBA, and hands-on food business experience through ventures like Sweet Zions Bakehouse, Sheela built Platesfull to be more than a booking site. It is designed as a trusted bridge between culinary talent and the households looking for a better dining experience.</p>
+                <p>At its core, Platesfull is about creating memorable meals, supporting independent culinary professionals, and making elevated in-home dining feel practical, welcoming, and personal.</p>
+            </div>
+        </article>
+    </div>
+</section>
 
-    </main>
-    <!---->
-
-    <!-- Footer -->
-    <?php include('include-footer.php'); ?>
-    <!---->
-
-    <!-- Script -->
-    <script src="<?php echo $domainName; ?>/js/jquery-3.6.0.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/bootstrap.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/custom.js"></script>
-    <!---->
-
-</body>
-</html>
+<?php include('include-footer-new.php'); ?>

@@ -128,5 +128,6 @@
   window.addEventListener('resize', init);
 })();
 </script>
+<?php if (isset($extraScripts)) echo $extraScripts; ?>
 </body>
 </html>

@@ -1,81 +1,70 @@
 <?php
 include('include-config.php');
+
+$pageTitle = 'Terms of Use | Platesfull';
+$pageDescription = 'Read the terms and conditions that govern the use of the Platesfull platform.';
+
+ob_start();
+include('include-gtag.php');
+$gtagOutput = ob_get_clean();
+
+$extraHead = $gtagOutput . '
+<link rel="canonical" href="https://platesfull.com' . htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8') . '" />
+<style>
+  .legal-wrap { max-width: 980px; margin: 0 auto; }
+  .legal-card { padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .legal-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(196, 92, 62, 0.08);
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .policy-content h4,
+  .policy-content h5,
+  .policy-content h6 {
+    color: var(--color-text);
+    margin-top: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .policy-content h4 { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.55rem); }
+  .policy-content h5 { font-size: 1rem; }
+  .policy-content h6 { font-size: 0.92rem; }
+  .policy-content p,
+  .policy-content li {
+    color: var(--color-text-muted);
+    line-height: 1.72;
+  }
+  .policy-content ul {
+    margin: 0.6rem 0 1rem 1.25rem;
+    padding: 0;
+  }
+  .policy-content li { margin-bottom: 0.45rem; }
+  .list-style ul { margin-left: 1.25rem; }
+</style>';
+
+include('include-header-new.php');
 ?>
-<!doctype html>
-<html class="no-js" lang="en">
 
-<head>
-    <?php include('include-gtag.php'); ?>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Terms of Use | Platesfull</title>
-    <link rel="canonical" href="https://platesfull.com<?php echo $_SERVER['REQUEST_URI']; ?>" />
-    <meta name="description" content="Platesfull">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="shortcut icon" type="image/x-icon" href="<?php echo FAVICON; ?>">
-
-    <!-- CSS Plugins -->
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/custom.css">
-    <link rel="stylesheet" href="<?php echo $domainName; ?>/css/responsive.css">
-    <!--Internal css-->
-    <style>
-        .policy-content>h4 {
-            font-size: 18px;
-        }
-
-        .policy-content>h5 {
-            font-size: 16px;
-        }
-
-        .policy-content>h6 {
-            font-size: 14px;
-            margin: 15px auto;
-        }
-
-        .policy-content>ul>li {
-            margin: 10px auto;
-        }
-
-        .policy-content>ul {
-            margin: 15px auto;
-        }
-
-        .list-style>ul>li {
-            margin: 10px auto;
-        }
-
-        .policy-content>p {
-            margin: 15px auto;
-        }
-    </style>
-</head>
-
-<body>
-
-    <!--Preloader-->
-    <?php include('include-preloader.php'); ?>
-    <!---->
-
-    <!-- Scroll Top -->
-    <div class="scroll-top" data-target="html">
-        <i class="fas fa-chevron-up"></i>
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Terms of Use</h1>
+        <p class="page-subtitle">The terms, responsibilities, and policies that govern use of the Platesfull marketplace.</p>
     </div>
-    <!---->
+</section>
 
-    <!-- Header -->
-    <?php include('include-header.php'); ?>
-    <!---->
-
-    <!-- Main -->
-    <main class="main">
-
-        <!--Section Document -->
-        <section class="section section-document">
-            <div class="container policy-content">
-                <h1>Platesfull Terms and Conditions</h1>
+<section class="section">
+    <div class="container legal-wrap">
+        <article class="card legal-card">
+            <div class="legal-meta">Last Updated: Feb 2025</div>
+            <div class="policy-content">
                 <h4>1. Introduction</h4>
                 <p>These Website Terms and Conditions ("Terms") constitute a legally binding agreement between you and Platesfull, LLC ("Platesfull," "we," "us," or "our"). These Terms govern your access to and use of our website at www.platesfull.com and our mobile application (collectively, the "Platform").</p>
                 <h4>These Terms apply differently to three categories of individuals:</h4>
@@ -286,24 +275,9 @@ Reasons for removal may include, but are not limited to: poor performance, Clien
                 <p>We reserve the right to modify these Terms at any time. We will provide notice of any material changes by posting the updated Terms on the Platform. Your continued use of the Platform after such changes constitutes your acceptance of the new Terms.</p>
                 <h4 class="mt-4">12. Contact Us</h4>
                 <p>If you have any questions about these Terms, please contact us as designated on PlatesFull’s Website or App.</p>
-                <p>Last Updated: Feb 2025</p>
             </div>
-        </section>
-        <!---->
+        </article>
+    </div>
+</section>
 
-    </main>
-    <!---->
-
-    <!-- Footer -->
-    <?php include('include-footer.php'); ?>
-    <!---->
-
-    <!-- Script -->
-    <script src="<?php echo $domainName; ?>/js/jquery-3.6.0.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/bootstrap.min.js"></script>
-    <script src="<?php echo $domainName; ?>/js/custom.js"></script>
-    <!---->
-
-</body>
-
-</html>
+<?php include('include-footer-new.php'); ?>
