@@ -175,7 +175,7 @@ $services = [
         'title' => 'Signature Luxury',
         'eyebrow' => 'White-glove dining',
         'serviceStyle' => null,
-        'summaryHtml' => 'Food cooked and <strong>plated</strong> with table <strong>service</strong>. An elevated private chef experience with premium presentation, standout menus, and a memorable in-home atmosphere.',
+        'summaryHtml' => 'Food cooked <strong>and plated with table service</strong>. An elevated private chef experience with premium presentation, standout menus, and a memorable in-home atmosphere.',
         'pricing' => ['2 from $150+ Per person', '3-6 from $125+ Per person', '6-10 from $110+ Per person', '10+ from $100+ Per person'],
         'detail' => 'Perfect for milestone events and luxury private dining.',
         'image' => '/dish-images/idish-7-3735.png',
@@ -255,7 +255,7 @@ include('include-header-new.php');
 <section class="section section-alt fade-in-section">
     <div class="container">
         <h2 class="section-title">Book Your Personal Chef in <span style="color:var(--color-accent)" class="js-rotating-city">Austin</span></h2>
-        <p class="section-subtitle">Fine Dining at Home — Your personal chef. A truly private experience.</p>
+        <p class="section-subtitle">Fine dining at home with a personal chef. A truly refined experience.</p>
 
         <div class="chef-carousel-wrap">
             <button class="chef-carousel-btn chef-carousel-prev" aria-label="Previous">&#8249;</button>
@@ -342,7 +342,7 @@ include('include-header-new.php');
 <section class="section section-alt fade-in-section">
     <div class="container">
         <h2 class="section-title">Party Helper Packages</h2>
-        <p class="section-subtitle">Party Helpers to setup, serve, and clean — so you can enjoy with your guests.</p>
+        <p class="section-subtitle">Party helpers setup, serve, and clean so you can focus on your guests.</p>
         <div class="party-grid">
             <?php foreach ($partyHelpers as $pkg): ?>
             <div class="card party-card">
