@@ -151,9 +151,36 @@ $howItWorks = [
 
 // ── Services ──────────────────────────────────────────────────
 $services = [
-    ['title' => 'Casual Comfort', 'image' => $domainName.'/assets/img/services/5.webp', 'alt' => 'Casual comfort dining at home'],
-    ['title' => 'Elevated Gourmet', 'image' => $domainName.'/assets/img/services/6.webp', 'alt' => 'Elevated gourmet dining at home'],
-    ['title' => 'Signature Luxury', 'image' => $domainName.'/assets/img/services/7.webp', 'alt' => 'Signature luxury dining at home'],
+    [
+        'title' => 'Casual Comfort',
+        'eyebrow' => 'Relaxed hosting',
+        'serviceStyle' => 'Family Style',
+        'summaryHtml' => 'Food cooked in <strong>buffet style or family style</strong>. Approachable chef-crafted menus designed for easy entertainment or effortlessly hosting family-style dinners and cozy nights in.',
+        'pricing' => ['2 from $125+ Per person', '3-6 from $70+ Per person', '6-10 from $65+ Per person', '10+ from $60+ Per person'],
+        'detail' => 'Best for weeknight hosting, birthdays, and laid-back celebrations.',
+        'image' => '/dish-images/idish-16-9983.jpg',
+        'alt' => 'Luxury plated private chef dish presented for an intimate dinner',
+    ],
+    [
+        'title' => 'Elevated Gourmet',
+        'eyebrow' => 'Special occasions',
+        'serviceStyle' => 'Hybrid Style',
+        'summaryHtml' => 'Food cooked in a <strong>mix of family style and plated service</strong>. A multi-course experience with thoughtful pacing, refined plating, and restaurant-quality execution at home.',
+        'pricing' => ['2 from $150+ Per person', '3-6 from $90+ Per person', '6-10 from $85+ Per person', '10+ from $75+ Per person'],
+        'detail' => 'Ideal for anniversaries, client dinners, and intimate celebrations.',
+        'image' => '/dish-images/idish-16-3770.jpg',
+        'alt' => 'Chef-plated hors d oeuvre presentation for an elevated dinner',
+    ],
+    [
+        'title' => 'Signature Luxury',
+        'eyebrow' => 'White-glove dining',
+        'serviceStyle' => null,
+        'summaryHtml' => 'Food cooked and <strong>plated</strong> with table <strong>service</strong>. An elevated private chef experience with premium presentation, standout menus, and a memorable in-home atmosphere.',
+        'pricing' => ['2 from $150+ Per person', '3-6 from $125+ Per person', '6-10 from $110+ Per person', '10+ from $100+ Per person'],
+        'detail' => 'Perfect for milestone events and luxury private dining.',
+        'image' => '/dish-images/idish-7-3735.png',
+        'alt' => 'Colorful plated gourmet dinner spread for a luxury at-home experience',
+    ],
 ];
 
 // ── Party Helpers ─────────────────────────────────────────────
@@ -185,7 +212,7 @@ include('include-header-new.php');
             <span class="city-name js-rotating-city">Austin</span>
         </div>
         <div class="hero-ctas">
-            <a href="/customer-enquiry" class="btn hero-btn-primary">Get a free quote</a>
+            <a href="/customer-enquiry" class="btn hero-btn-primary">Book Now</a>
             <a href="/our-chefs" class="btn hero-btn-ghost">Browse chefs</a>
         </div>
     </div>
@@ -207,15 +234,15 @@ include('include-header-new.php');
             <?php foreach ($howItWorks as $step): ?>
             <div class="card how-card">
                 <div class="how-card-img-wrap">
-                    <img src="<?php echo $step['image']; ?>" alt="<?php echo htmlspecialchars($step['title']); ?>" loading="lazy">
+                    <img src="<?php echo $step['image']; ?>" alt="<?php echo htmlspecialchars($step['title']); ?>" class="how-card-photo" loading="lazy">
                     <?php if (!empty($step['badge'])): ?>
                     <img src="<?php echo $step['badge']; ?>" alt="" class="how-card-badge">
                     <?php endif; ?>
                 </div>
                 <div class="how-card-body">
                     <div class="how-step-num"><?php echo $step['step']; ?></div>
-                    <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.35rem"><?php echo htmlspecialchars($step['title']); ?></h3>
-                    <p style="color:var(--color-text-muted);font-size:0.9rem;margin:0;line-height:1.5"><?php echo htmlspecialchars($step['text']); ?></p>
+                    <h3 class="how-card-title"><?php echo htmlspecialchars($step['title']); ?></h3>
+                    <p class="how-card-text"><?php echo htmlspecialchars($step['text']); ?></p>
                 </div>
             </div>
             <?php endforeach; ?>
@@ -266,8 +293,8 @@ include('include-header-new.php');
 
         <div class="chef-carousel-dots"></div>
 
-        <div style="text-align:center;margin-top:2rem">
-            <a href="/customer-enquiry" class="btn btn-primary btn-lg" style="margin-right:0.75rem">Get Started</a>
+        <div class="homepage-cta-group">
+            <a href="/customer-enquiry" class="btn btn-primary btn-lg">Get Started</a>
             <a href="/our-chefs" class="btn btn-secondary">Browse Chefs</a>
         </div>
     </div>
@@ -279,11 +306,30 @@ include('include-header-new.php');
 <section class="section fade-in-section">
     <div class="container">
         <h2 class="section-title">Chef Packages</h2>
-        <p class="section-subtitle">From casual meals to luxury dining at home</p>
+        <p class="section-subtitle section-subtitle-tight">From casual meals to luxury dining at home.</p>
+        <p class="section-subtitle section-subtitle-compact">Chefs cook onsite. Groceries included. Kitchen clean up.</p>
         <div class="services-grid">
             <?php foreach ($services as $svc): ?>
             <div class="card service-card">
-                <img src="<?php echo $svc['image']; ?>" alt="<?php echo htmlspecialchars($svc['alt']); ?>" loading="lazy">
+                <div class="service-card-media">
+                    <img src="<?php echo $svc['image']; ?>" alt="<?php echo htmlspecialchars($svc['alt']); ?>" loading="lazy">
+                </div>
+                <div class="service-card-body">
+                    <div class="service-card-meta">
+                        <p class="service-card-eyebrow"><?php echo htmlspecialchars($svc['eyebrow']); ?></p>
+                        <?php if (!empty($svc['serviceStyle'])): ?>
+                        <p class="service-card-style"><?php echo htmlspecialchars($svc['serviceStyle']); ?></p>
+                        <?php endif; ?>
+                    </div>
+                    <h3 class="service-card-title"><?php echo htmlspecialchars($svc['title']); ?></h3>
+                    <p class="service-card-summary"><?php echo $svc['summaryHtml']; ?></p>
+                    <ul class="service-card-pricing">
+                        <?php foreach ($svc['pricing'] as $tier): ?>
+                        <li><?php echo htmlspecialchars($tier); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <p class="service-card-detail"><?php echo htmlspecialchars($svc['detail']); ?></p>
+                </div>
             </div>
             <?php endforeach; ?>
         </div>
