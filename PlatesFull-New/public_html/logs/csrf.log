@@ -401,3 +401,11 @@
 [2026-03-29 16:56:45] REQ | method=GET | host=localhost:8888 | uri=/profile/john/jbvza | ip=::1 | sid=sobcnld4fic8r9kgu419df96t6 | cookie=sobcnld4fic8r9kgu419df96t6
 [2026-04-01 16:35:42] REQ | method=GET | host=localhost:8888 | uri=/chef-signup | ip=::1 | sid=sobcnld4fic8r9kgu419df96t6 | cookie=sobcnld4fic8r9kgu419df96t6
 [2026-04-01 19:58:34] REQ | method=GET | host=localhost:8888 | uri=/ | ip=::1 | sid=sobcnld4fic8r9kgu419df96t6 | cookie=sobcnld4fic8r9kgu419df96t6
+[2026-04-04 14:01:36] SESSION_STARTED | session_id= | IP=UNKNOWN | HOST=UNKNOWN | UA=UNKNOWN
+[2026-04-04 14:01:36] SESSION_STARTED | session_id= | IP=UNKNOWN | HOST=UNKNOWN | UA=UNKNOWN
+[2026-04-04 14:01:36] CSRF_TOKEN_CREATED | session_id=
+[2026-04-04 14:01:36] CSRF_TOKEN_CREATED | session_id=
+[2026-04-04 14:05:46] SESSION_STARTED | session_id= | IP=UNKNOWN | HOST=UNKNOWN | UA=UNKNOWN
+[2026-04-04 14:05:46] CSRF_TOKEN_CREATED | session_id=
+[2026-04-04 14:11:48] REQ | method=GET | host=localhost:8888 | uri=/our-menus | ip=::1 | sid=4lkjbtcg21o20qmput84jdjlmv | cookie=4lkjbtcg21o20qmput84jdjlmv
+[2026-04-08 16:16:56] REQ | method=GET | host=localhost:8888 | uri=/our-menus | ip=::1 | sid=4lkjbtcg21o20qmput84jdjlmv | cookie=4lkjbtcg21o20qmput84jdjlmv
