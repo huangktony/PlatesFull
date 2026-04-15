@@ -12,9 +12,10 @@ Control flow for POST /match-chefs:
 """
 
 import json
+import sys
 import traceback
 from functools import lru_cache
-from typing import Any
+from typing import Any, Iterator
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request
@@ -163,6 +164,164 @@ def serialize_match(chef: ChefRecord, similarity: float) -> dict[str, Any]:
         "similarity": round(similarity, 6),
     }
 
+### REMBEDDING INCREMENTALLY ###
+
+REEMBED_BATCH_SIZE = 64
+
+
+def _join_list(values: Any) -> str:
+    if not values:
+        return ""
+    if isinstance(values, str):
+        return values
+    return ", ".join(str(v) for v in values if v)
+
+
+def build_chef_text(chef: ChefRecord) -> str:
+    """Reconstruct the canonical embedding text for a chef.
+
+    Format: "Cuisines: ... | Expertise: ... | Specialties: ... | Dietary: ... | <about>"
+    Empty sections are omitted.
+    """
+    parts: list[str] = []
+
+    cuisines = _join_list(chef.cuisines)
+    if cuisines:
+        parts.append(f"Cuisines: {cuisines}")
+
+    expertise = _join_list(chef.areas_of_expertise)
+    if expertise:
+        parts.append(f"Expertise: {expertise}")
+
+    # "Specialties" is sourced from chefUSP (sm_chef_usp).
+    specialties = _join_list(chef.usp)
+    if specialties:
+        parts.append(f"Specialties: {specialties}")
+
+    dietary = _join_list(chef.dietary_support)
+    if dietary:
+        parts.append(f"Dietary: {dietary}")
+
+    about = (chef.about_summary or "").strip()
+    if about:
+        parts.append(about)
+
+    return " | ".join(parts)
+
+
+def chunked(seq: list, size: int) -> Iterator[list]:
+    for i in range(0, len(seq), size):
+        yield seq[i : i + size]
+
+
+def fetch_existing_row_ids() -> list[Any]:
+    """Return every current embedding row id using the configured Supabase key column."""
+    settings = get_settings()
+    supabase = get_supabase_client()
+    table = settings.supabase_vector_table
+    id_col = settings.supabase_vector_id_column
+
+    row_ids: list[Any] = []
+    page_size = 1000
+    start = 0
+    while True:
+        resp = (
+            supabase.table(table)
+            .select(id_col)
+            .range(start, start + page_size - 1)
+            .execute()
+        )
+        rows = resp.data or []
+        for row in rows:
+            row_id = row.get(id_col)
+            if row_id is None:
+                continue
+            row_ids.append(row_id)
+        if len(rows) < page_size:
+            break
+        start += page_size
+    return row_ids
+
+
+def insert_embedding_rows(rows: list[dict[str, Any]]) -> None:
+    if not rows:
+        return
+    settings = get_settings()
+    supabase = get_supabase_client()
+    supabase.table(settings.supabase_vector_table).insert(rows).execute()
+
+
+def delete_embedding_rows_by_ids(row_ids: list[Any]) -> None:
+    """Delete existing embedding rows in batches before rebuilding the table."""
+    if not row_ids:
+        return
+
+    settings = get_settings()
+    supabase = get_supabase_client()
+    supabase.table(settings.supabase_vector_table).delete().in_(
+        settings.supabase_vector_id_column, row_ids
+    ).execute()
+
+
+def run_reembed() -> dict[str, int]:
+    """Rebuild the Supabase embeddings table from the current active chef catalog."""
+    settings = get_settings()
+    model = get_model()
+    catalog = get_catalog()
+
+    existing_row_ids = fetch_existing_row_ids()
+    rebuilt_rows: list[tuple[ChefRecord, str]] = []
+    skipped_empty_content = 0
+    for chef in catalog.chefs:
+        fresh_text = build_chef_text(chef)
+        if not fresh_text:
+            skipped_empty_content += 1
+            continue
+        rebuilt_rows.append((chef, fresh_text))
+
+    deleted = 0
+    for batch in chunked(existing_row_ids, 500):
+        delete_embedding_rows_by_ids(batch)
+        deleted += len(batch)
+
+    processed = 0
+    for batch in chunked(rebuilt_rows, REEMBED_BATCH_SIZE):
+        texts = [text for _, text in batch]
+        vectors = model.encode(texts, normalize_embeddings=True).tolist()
+
+        rows: list[dict[str, Any]] = []
+        for (chef, text), vector in zip(batch, vectors):
+            rows.append(
+                {
+                    settings.supabase_vector_id_column: candidate_lookup_value(chef),
+                    "chef_id": chef.chef_id,
+                    "chef_unique_id": chef.chef_unique_id,
+                    "chef_name": chef.display_name,
+                    "content": text,
+                    settings.supabase_vector_embedding_column: vector,
+                }
+            )
+        insert_embedding_rows(rows)
+        processed += len(rows)
+        print(f"  inserted {processed}/{len(rebuilt_rows)}")
+
+    summary = {
+        "total_chefs": len(catalog.chefs),
+        "deleted_existing_rows": deleted,
+        "inserted": processed,
+        "skipped_empty_content": skipped_empty_content,
+    }
+    print(f"reembed summary: {summary}")
+    return summary
+
+@app.post("/reembed")
+def reembed_route():
+    try:
+        summary = run_reembed()
+        return jsonify({"status": "ok", **summary}), 200
+    except Exception as exc:
+        traceback.print_exc()
+        return jsonify({"error": str(exc)}), 500
 
 @app.get("/health")
 def healthcheck():
@@ -175,7 +334,6 @@ def healthcheck():
             "vector_table": settings.supabase_vector_table,
         }
     )
-
 
 @app.post("/match-chefs")
 def match_chefs():
@@ -232,5 +390,8 @@ def match_chefs():
 
 
 if __name__ == "__main__":
-    settings = get_settings()
-    app.run(host=settings.flask_host, port=settings.flask_port)
+    if len(sys.argv) > 1 and sys.argv[1] == "reembed":
+        run_reembed()
+    else:
+        settings = get_settings()
+        app.run(host=settings.flask_host, port=settings.flask_port)
