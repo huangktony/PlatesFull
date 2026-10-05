@@ -36,6 +36,7 @@ class Settings:
     embedding_model_name: str
     flask_host: str
     flask_port: int
+    chef_webhook_secret: str
 
 
 def resolve_sql_dump_path() -> Path:
@@ -76,4 +77,5 @@ def get_settings() -> Settings:
         embedding_model_name=os.getenv("EMBEDDING_MODEL", "Supabase/gte-small").strip(),
         flask_host=os.getenv("FLASK_HOST", "0.0.0.0").strip(),
         flask_port=int(os.getenv("FLASK_PORT", "4242")),
+        chef_webhook_secret=os.getenv("CHEF_WEBHOOK_SECRET", "").strip(),
     )

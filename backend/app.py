@@ -11,6 +11,7 @@ Control flow for POST /match-chefs:
 6. Score with cosine similarity and return the top 5 matches.
 """
 
+import hmac
 import json
 import sys
 import traceback
@@ -319,6 +320,110 @@ def reembed_route():
     try:
         summary = run_reembed()
         return jsonify({"status": "ok", **summary}), 200
+    except Exception as exc:
+        traceback.print_exc()
+        return jsonify({"error": str(exc)}), 500
+
+### SINGLE-CHEF SYNC (called by PHP when a chef is saved/deleted) ###
+
+# The text column the existing writers (run_reembed, generate_embeddings) populate.
+EMBEDDING_TEXT_COLUMN = "content"
+
+
+def _str_list(value: Any) -> list[str]:
+    if not value:
+        return []
+    if isinstance(value, str):
+        return [value]
+    return [str(v) for v in value if v]
+
+
+def chef_from_message(payload: dict[str, Any]) -> ChefRecord:
+    """Build a minimal ChefRecord from the fields PHP sends; only embedding inputs matter."""
+    return ChefRecord(
+        chef_id=payload["chef_id"],
+        chef_unique_id=str(payload.get("chef_unique_id") or ""),
+        first_name="",
+        last_name="",
+        display_name=str(payload.get("display_name") or ""),
+        interested_in=str(payload.get("interested_in") or ""),
+        city_name="",
+        postal_codes=[],
+        cuisines=_str_list(payload.get("cuisines")),
+        dietary_support=_str_list(payload.get("dietary_support")),
+        languages=[],
+        areas_of_expertise=_str_list(payload.get("areas_of_expertise")),
+        usp=_str_list(payload.get("usp")),
+        hourly_charges=0.0,
+        minimum_spend=0.0,
+        about_summary=str(payload.get("about_summary") or ""),
+        raw={},
+    )
+
+
+def upsert_chef_embedding(chef: ChefRecord, text: str) -> None:
+    settings = get_settings()
+    id_col = settings.supabase_vector_id_column
+    row = {
+        id_col: candidate_lookup_value(chef),
+        "chef_id": chef.chef_id,
+        "chef_unique_id": chef.chef_unique_id,
+        "chef_name": chef.display_name,
+        EMBEDDING_TEXT_COLUMN: text,
+        settings.supabase_vector_embedding_column: embed_text(text),
+    }
+    get_supabase_client().table(settings.supabase_vector_table).upsert(
+        row, on_conflict=id_col
+    ).execute()
+
+
+def delete_chef_embedding(chef_id: int, chef_unique_id: Any) -> int:
+    """Remove the chef's row; returns how many rows were deleted."""
+    settings = get_settings()
+    id_col = settings.supabase_vector_id_column
+    key = chef_unique_id if settings.supabase_vector_lookup_key == "chef_unique_id" else chef_id
+    if key in (None, ""):
+        raise ValueError("chef_unique_id is required for delete with this lookup key")
+    resp = (
+        get_supabase_client()
+        .table(settings.supabase_vector_table)
+        .delete()
+        .eq(id_col, key)
+        .execute()
+    )
+    return len(resp.data or [])
+
+
+@app.post("/chef-changed")
+def chef_changed_route():
+    # Fail closed: an unset secret must never let every caller through.
+    expected = get_settings().chef_webhook_secret
+    provided = request.headers.get("X-Webhook-Secret", "")
+    if not expected or not hmac.compare_digest(provided, expected):
+        return jsonify({"error": "unauthorized"}), 401
+
+    try:
+        payload = request.get_json(silent=True) or {}
+        event = payload.get("event")
+        chef_id = payload.get("chef_id")
+        if event not in ("upsert", "delete"):
+            raise ValueError("event must be 'upsert' or 'delete'")
+        if not isinstance(chef_id, int) or isinstance(chef_id, bool):
+            raise ValueError("chef_id must be an integer")
+
+        if event == "delete":
+            deleted = delete_chef_embedding(chef_id, payload.get("chef_unique_id"))
+            return jsonify({"status": "ok", "event": event, "chef_id": chef_id, "deleted": deleted}), 200
+
+        chef = chef_from_message(payload)
+        text = build_chef_text(chef) or chef.display_name
+        if not text:
+            raise ValueError("chef has no embeddable text")
+        upsert_chef_embedding(chef, text)
+        return jsonify({"status": "ok", "event": event, "chef_id": chef_id}), 200
+
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
     except Exception as exc:
         traceback.print_exc()
         return jsonify({"error": str(exc)}), 500
